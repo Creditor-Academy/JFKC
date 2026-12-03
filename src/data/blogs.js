@@ -8,6 +8,7 @@ import customizeShelfBanner from '../assets/blogs/customize-off-the-shelf-elearn
 import monthEndCloseBanner from '../assets/blogs/month-end-close-checklist.webp';
 import elearningLocalizationBanner from '../assets/blogs/elearning-localization-guide.webp';
 import outsourcedBookkeepingBanner from '../assets/blogs/outsourced-bookkeeping-what-to-expect.webp';
+import chooseCompanyBanner from '../assets/blogs/how-to-choose-an-elearning-development-company.webp';
 
 export const blogCategories = [
   'Bookkeeping',
@@ -3271,6 +3272,208 @@ export const blogs = [
       {
         type: 'p',
         text: 'JF Knowledge Centre offers [bookkeeping and accounting services](/services/cpa-bookkeeping) for small and medium businesses and startups, covering monthly bookkeeping, accounts payable and receivable, bank reconciliations, financial reporting and year-end support. If you would like to talk through what your business needs, [book a free consultation](/contact).',
+      },
+    ],
+  },
+  {
+    slug: "how-to-choose-an-elearning-development-company",
+    title: "How to Choose an eLearning Development Company: 12 Questions to Ask",
+    excerpt:
+      "Hiring a partner to build custom eLearning? 12 practical questions to ask about process, instructional design, authoring tools, LMS compatibility, accessibility, pricing and ownership.",
+    subtitle:
+      "Choosing an eLearning development partner is less about finding the flashiest demo and more about finding a team whose process fits yours.",
+    category: "E-Learning",
+    date: "December 23, 2026",
+    readTime: "6 min",
+    image: chooseCompanyBanner,
+    imageAlt:
+      "How to Choose an eLearning Development Company: 12 Questions to Ask — JF Knowledge Centre",
+    metaTitle: "How to Choose an eLearning Development Company | JFKC",
+    metaDescription:
+      "Hiring a partner to build custom eLearning? 12 practical questions to ask about process, instructional design, authoring tools, LMS compatibility, accessibility, pricing and ownership.",
+    metaKeywords:
+      "how to choose an elearning development company, elearning development company, custom elearning vendor, elearning vendor selection, questions to ask an elearning vendor, elearning outsourcing",
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: "Once you have decided that ready-made courses will not cover what your team needs, the next decision is who will build the custom training. If you are still weighing that choice, start with our guide to [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training).",
+      },
+      {
+        type: 'p',
+        text: "Choosing an eLearning development partner is less about finding the flashiest demo and more about finding a team whose process fits yours. The questions below help you compare proposals on the things that decide whether a project lands on time, works in your LMS and actually changes how people do their jobs.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about fit and understanding",
+      },
+      {
+        type: 'h3',
+        text: "1. How will you learn about our business and our learners?",
+      },
+      {
+        type: 'p',
+        text: "A good partner asks before they quote. Expect questions about your audience (roles, locations, languages, devices), the behaviour you want to change, and how you will measure it. If a proposal arrives without any of these questions being asked, the course will likely be built around content, not around performance. Our post on [aligning custom eLearning with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals) covers what that discovery stage should produce.",
+      },
+      {
+        type: 'h3',
+        text: "2. Can we see work from a similar context?",
+      },
+      {
+        type: 'p',
+        text: "Ask for samples from your industry or a comparable one, and for work at the level of interactivity you are considering. Look at how scenarios are written, how feedback is given and whether the visual style can be adapted to your brand. If confidentiality limits what they can show, a short sample module or a storyboard extract is a reasonable request.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about process",
+      },
+      {
+        type: 'h3',
+        text: "3. What does your development process look like, step by step?",
+      },
+      {
+        type: 'p',
+        text: "Most custom projects follow a similar path: analysis, design document, storyboard or script, prototype, full build, review rounds and delivery. Ask the vendor to walk you through theirs, including what you approve at each stage. Approving a storyboard before anything is built is far cheaper than changing a finished module.",
+      },
+      {
+        type: 'h3',
+        text: "4. Who will work on our project?",
+      },
+      {
+        type: 'p',
+        text: "Find out who does the instructional design, writing, visual design, development and quality checks, and who your day-to-day contact will be. Ask whether a subject-matter expert from your side is expected to join reviews, and roughly how much of their time that takes.",
+      },
+      {
+        type: 'h3',
+        text: "5. How many review rounds are included, and what counts as a change?",
+      },
+      {
+        type: 'p',
+        text: "Review cycles are where timelines slip. Agree up front how many rounds are included at each stage, how feedback should be submitted (one consolidated document works better than scattered emails), and what happens if you add new content after sign-off.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about design quality",
+      },
+      {
+        type: 'h3',
+        text: "6. How do you make training practical rather than just informative?",
+      },
+      {
+        type: 'p',
+        text: "Strong eLearning puts learners in realistic situations: scenarios, branching decisions, simulations and practice with feedback. Ask how the vendor would turn your policies or procedures into activities, and how they decide when a simple page of information is enough.",
+      },
+      {
+        type: 'h3',
+        text: "7. How do you handle accessibility?",
+      },
+      {
+        type: 'p',
+        text: "Ask which accessibility standard they design to, and how they test for it: keyboard navigation, screen-reader labels, captions and transcripts for audio and video, colour contrast and readable font sizes. Accessibility is much easier to build in from the start than to retrofit.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about technology",
+      },
+      {
+        type: 'h3',
+        text: "8. Which authoring tools and output formats will you use?",
+      },
+      {
+        type: 'p',
+        text: "The tool matters less than the output. Confirm the course will be published in a standard your LMS supports, such as SCORM or xAPI, and that it works on the devices your learners actually use, including phones if your team is not desk-based.",
+      },
+      {
+        type: 'h3',
+        text: "9. Will it work in our LMS, and who tests that?",
+      },
+      {
+        type: 'p',
+        text: "Ask the vendor to test a short pilot package in your LMS early in the project, not at the end. Check completion tracking, scoring, bookmarking and how the course behaves on slower connections. If you do not have an LMS yet, ask what they recommend you look for.",
+      },
+      {
+        type: 'h3',
+        text: "10. Can you deliver in other languages?",
+      },
+      {
+        type: 'p',
+        text: "If your teams work in more than one country, ask whether translation and localization are handled in-house or by a third party, and whether the course is designed from the start with text expansion, right-to-left languages and local examples in mind. Our [eLearning localization guide](/blog/elearning-localization-guide) explains what that involves.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about cost and ownership",
+      },
+      {
+        type: 'h3',
+        text: "11. How is the project priced, and what is not included?",
+      },
+      {
+        type: 'p',
+        text: "Pricing usually depends on course length, interactivity level, media (custom illustration, animation, voice-over, video) and number of languages. Ask for a breakdown, not just a total, and check what is excluded: stock media licences, voice talent, translation, LMS setup and post-launch updates are common extras.",
+      },
+      {
+        type: 'h3',
+        text: "12. Who owns the source files, and what happens after launch?",
+      },
+      {
+        type: 'p',
+        text: "Make sure you receive the editable source files, not only the published package, so you can update the course later with any team. Ask about support after launch: fixing bugs, updating content when a policy changes, and how quickly they respond.",
+      },
+      {
+        type: 'h2',
+        text: "Red flags to watch for",
+      },
+      {
+        type: 'ul',
+        items: [
+          "A fixed quote before anyone has asked about your learners or goals.",
+          "No storyboard or prototype stage, so the first thing you see is a finished build.",
+          "Vague answers about review rounds or change requests.",
+          "No plan to test in your LMS until the very end.",
+          "Source files not included, or only available for an extra fee you learn about late.",
+        ],
+      },
+      {
+        type: 'h2',
+        text: "A simple way to compare proposals",
+      },
+      {
+        type: 'p',
+        text: "Put the shortlisted proposals side by side and score each one on the same points: understanding of your goals, relevant samples, clarity of process, review terms, accessibility approach, LMS testing, language support, price breakdown and ownership of source files. The cheapest proposal is not always the lowest-cost project once change requests and rework are counted.",
+      },
+      {
+        type: 'h2',
+        text: "Frequently Asked Questions",
+      },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: "How long does it take to develop a custom eLearning course?",
+            a: "It depends on length, interactivity, media and how quickly reviews come back. A short module with simple interactions moves much faster than a long course with branching scenarios, custom animation and several languages. Ask each vendor for a timeline that shows their stages and the time they assume for your reviews.",
+          },
+          {
+            q: "Should we hire an eLearning company or build training in-house?",
+            a: "In-house teams know the business best but may not have instructional design, media and development skills, or the capacity to take on a large project. Many organisations use a partner for the initial build and keep editable source files so their own team can make later updates.",
+          },
+          {
+            q: "What should we prepare before contacting an eLearning development company?",
+            a: "A short brief helps: who the learners are, what they need to do differently, any existing material (slides, manuals, videos), your LMS and the output format it needs, languages, deadline and a budget range. Even a rough brief leads to more comparable proposals.",
+          },
+          {
+            q: "Can an eLearning company update our existing courses?",
+            a: "Usually, yes, if you have the source files or the content is simple enough to rebuild. Older courses built in outdated formats often need to be republished in a current standard so they work on modern browsers and mobile devices.",
+          },
+        ],
+      },
+      {
+        type: 'h2',
+        text: "Talk to us about your project",
+      },
+      {
+        type: 'p',
+        text: "JF Knowledge Centre designs and builds custom eLearning, from instructional design and [content design](/services/content-design) to [eLearning development](/services/elearning-digital-innovation) and [translation and localization](/services/data-translation-localization). You can see examples by industry in our [portfolio](/portfolio). If you are planning a training project, [contact us](/contact) and tell us what your learners need to do differently.",
       },
     ],
   },

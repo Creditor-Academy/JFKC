@@ -9,6 +9,7 @@ import monthEndCloseBanner from '../assets/blogs/month-end-close-checklist.webp'
 import elearningLocalizationBanner from '../assets/blogs/elearning-localization-guide.webp';
 import outsourcedBookkeepingBanner from '../assets/blogs/outsourced-bookkeeping-what-to-expect.webp';
 import chooseCompanyBanner from '../assets/blogs/how-to-choose-an-elearning-development-company.webp';
+import classroomToElearningBanner from '../assets/blogs/convert-classroom-training-to-elearning.webp';
 
 export const blogCategories = [
   'Bookkeeping',
@@ -3474,6 +3475,200 @@ export const blogs = [
       {
         type: 'p',
         text: "JF Knowledge Centre designs and builds custom eLearning, from instructional design and [content design](/services/content-design) to [eLearning development](/services/elearning-digital-innovation) and [translation and localization](/services/data-translation-localization). You can see examples by industry in our [portfolio](/portfolio). If you are planning a training project, [contact us](/contact) and tell us what your learners need to do differently.",
+      },
+    ],
+  },
+  {
+    slug: "convert-classroom-training-to-elearning",
+    title: "How to Convert Classroom Training to eLearning: A Step-by-Step Guide",
+    excerpt:
+      "Moving instructor-led training online? A practical 8-step guide to auditing your material, redesigning for self-paced learning, choosing a format and testing before launch.",
+    subtitle:
+      "Conversion is not the same as uploading slides.",
+    category: "E-Learning",
+    date: "December 30, 2026",
+    readTime: "6 min",
+    image: classroomToElearningBanner,
+    imageAlt:
+      "How to Convert Classroom Training to eLearning: A Step-by-Step Guide — JF Knowledge Centre",
+    metaTitle: "How to Convert Classroom Training to eLearning | JFKC",
+    metaDescription:
+      "Moving instructor-led training online? A practical 8-step guide to auditing your material, redesigning for self-paced learning, choosing a format and testing before launch.",
+    metaKeywords:
+      "convert classroom training to elearning, convert instructor-led training to elearning, ILT to elearning conversion, classroom to online training, blended learning",
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: "Many organisations already have good training. It lives in slide decks, trainer notes, handouts and the heads of experienced facilitators. The problem is that it only works when everyone is in the same room at the same time. Converting that classroom training into eLearning lets new hires, remote staff and teams in other regions learn on their own schedule, without losing what made the original session useful.",
+      },
+      {
+        type: 'p',
+        text: "Conversion is not the same as uploading slides. A deck that supported a live trainer rarely works on its own, because the trainer supplied the stories, the questions and the feedback. The steps below show how to keep that value when the trainer is no longer there.",
+      },
+      {
+        type: 'p',
+        text: "If you are still deciding whether to build custom courses at all, read [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training) first.",
+      },
+      {
+        type: 'h2',
+        text: "Step 1: Audit what you already have",
+      },
+      {
+        type: 'p',
+        text: "Gather every piece of the existing course: slides, facilitator guides, handouts, activity sheets, assessments, recordings and any job aids. Then talk to the people who deliver it. Ask them:",
+      },
+      {
+        type: 'ul',
+        items: [
+          "Which parts do learners struggle with most?",
+          "Which questions come up every single session?",
+          "Which activities do learners remember weeks later?",
+          "What do you say out loud that is not written anywhere?",
+        ],
+      },
+      {
+        type: 'p',
+        text: "That last question matters most. Much of a classroom course is unwritten, and if it is not captured now it will be lost in the conversion.",
+      },
+      {
+        type: 'h2',
+        text: "Step 2: Restate the goal as on-the-job behaviour",
+      },
+      {
+        type: 'p',
+        text: "Classroom agendas are often organised by topic. eLearning works better when it is organised by what people need to do differently after the course. Rewrite each learning objective as an observable action, such as \"process a refund request using the correct approval path\" rather than \"understand the refund policy\".",
+      },
+      {
+        type: 'p',
+        text: "This also tells you what to cut. Content that does not support one of those actions can move to a reference document instead of the course. Our post on [aligning custom eLearning with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals) goes deeper on this step.",
+      },
+      {
+        type: 'h2',
+        text: "Step 3: Decide what stays live",
+      },
+      {
+        type: 'p',
+        text: "Not everything should move online. A blended approach often works best:",
+      },
+      {
+        type: 'ul',
+        items: [
+          "Self-paced eLearning for knowledge, procedures, policies and practice that learners can repeat.",
+          "Live virtual or in-person sessions for discussion, role-play, coaching and questions that need an expert.",
+          "Job aids and checklists for steps people only need at the moment of use.",
+        ],
+      },
+      {
+        type: 'p',
+        text: "Deciding this early keeps the online modules focused and stops them from trying to replace every part of the live experience.",
+      },
+      {
+        type: 'h2',
+        text: "Step 4: Break the content into short modules",
+      },
+      {
+        type: 'p',
+        text: "A full-day workshop does not become a full-day online course. Split the content into short modules, each built around one task or decision, so learners can finish one in a single sitting and return to it later as a refresher. Short modules are also easier to update when a process changes, because you only rebuild the part that changed.",
+      },
+      {
+        type: 'h2',
+        text: "Step 5: Replace the trainer's voice with design",
+      },
+      {
+        type: 'p',
+        text: "In the classroom, the facilitator kept people engaged. Online, that job moves to the design. Useful techniques include:",
+      },
+      {
+        type: 'ul',
+        items: [
+          "Scenarios that put the learner in a realistic situation and ask them to choose what to do next.",
+          "Worked examples that show an expert thinking through a problem step by step.",
+          "Knowledge checks with feedback that explain why an answer is right or wrong, the way a trainer would.",
+          "Stories and short video drawn from the facilitator's real examples captured in Step 1.",
+        ],
+      },
+      {
+        type: 'p',
+        text: "Avoid long screens of text and \"click next\" pages with nothing to do. If a screen asks nothing of the learner, ask whether it needs to be in the course.",
+      },
+      {
+        type: 'h2',
+        text: "Step 6: Choose the right format for each module",
+      },
+      {
+        type: 'p',
+        text: "Different content suits different formats. A short procedure may work best as a simulation or a step-by-step walkthrough. A conversation skill may need branching scenarios. A product overview may be a short video with a quick check. See our [training modules](/training-modules) and [content design](/services/content-design) pages for the kinds of courses we build.",
+      },
+      {
+        type: 'p',
+        text: "Make sure every module can be published in a standard package your learning platform accepts, and check how it will report completions and scores before development starts.",
+      },
+      {
+        type: 'h2',
+        text: "Step 7: Plan for accessibility and other languages",
+      },
+      {
+        type: 'p',
+        text: "Converting a course is a good moment to make it work for everyone. Add captions and transcripts to audio and video, make sure the course can be used with a keyboard, use enough colour contrast and write alternative text for meaningful images.",
+      },
+      {
+        type: 'p',
+        text: "If the training is for teams in several countries, design with translation in mind from the start: leave room for text expansion, avoid text baked into images and keep examples culturally neutral where you can. Our [eLearning localization guide](/blog/elearning-localization-guide) covers this in detail.",
+      },
+      {
+        type: 'h2',
+        text: "Step 8: Pilot, measure and refine",
+      },
+      {
+        type: 'p',
+        text: "Before rolling out, run a pilot with a small group that matches your real audience, ideally including people who took the classroom version. Watch where they get stuck, ask what was unclear and check whether the assessments measure the behaviour from Step 2. Fix what you find, then launch.",
+      },
+      {
+        type: 'p',
+        text: "After launch, keep an eye on completion, assessment results and feedback from managers. These tell you which modules need another pass.",
+      },
+      {
+        type: 'h2',
+        text: "Do it in-house or work with a partner?",
+      },
+      {
+        type: 'p',
+        text: "Small conversions can often be handled in-house if you have someone with instructional design experience and an authoring tool. Larger programmes, tight deadlines or courses that need scenarios, animation or several languages are where an external team helps. If you are comparing partners, use our [12 questions to ask an eLearning development company](/blog/how-to-choose-an-elearning-development-company).",
+      },
+      {
+        type: 'p',
+        text: "JF Knowledge Centre helps organisations turn existing classroom material into custom eLearning, from the content audit to storyboards, development and [delivery](/training-delivery). See our [eLearning and digital innovation services](/services/elearning-digital-innovation) or [contact us](/contact) to talk through your course.",
+      },
+      {
+        type: 'h2',
+        text: "Frequently Asked Questions",
+      },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: "How long does it take to convert classroom training to eLearning?",
+            a: "It depends on the length of the course, how complete the existing material is and how interactive the result needs to be. A short module built from well-documented content moves faster than a full programme where much of the knowledge still sits with the trainer. A content audit (Step 1) gives you the information needed for a realistic estimate.",
+          },
+          {
+            q: "Can I just record the classroom session and put it online?",
+            a: "A recording can be a useful reference, but it is rarely effective as training on its own. Learners cannot ask questions, there is no practice or feedback, and long recordings are hard to search. It works better to reuse the best parts of a recording as short clips inside a designed module.",
+          },
+          {
+            q: "Should all classroom training move online?",
+            a: "No. Knowledge, procedures and repeatable practice usually suit eLearning well. Discussion, coaching and complex role-play often work better live. Many teams use a blended approach that combines both.",
+          },
+          {
+            q: "What do I need to provide to an eLearning partner?",
+            a: "Your existing slides, facilitator notes, handouts and assessments, access to a subject matter expert for questions and reviews, your brand guidelines, and details of the learning platform the course will run on.",
+          },
+          {
+            q: "Will converted courses work in our learning management system?",
+            a: "They should, as long as the course is published in a standard package format that your platform supports. Confirm the format and how completions are tracked before development starts, and test one module in your platform early.",
+          },
+        ],
       },
     ],
   },

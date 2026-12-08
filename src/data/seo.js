@@ -2,7 +2,7 @@ export const seo = {
   home: {
     title: 'Custom eLearning Company in India | JF Knowledge Centre',
     description:
-      'JF Knowledge Centre builds custom eLearning, instructional design, immersive learning and LMS solutions for corporate teams in the US, UK, Gulf and worldwide.',
+      'JF Knowledge Centre builds custom eLearning, instructional design, immersive learning and LMS solutions for corporate teams in India and worldwide.',
     keywords:
       'JF Knowledge Centre, e-learning solutions, LMS development, digital learning, instructional design, corporate training',
     path: '/',
@@ -18,7 +18,7 @@ export const seo = {
   contact: {
     title: 'Contact JF Knowledge Centre | Custom eLearning Enquiries',
     description:
-      'Contact JF Knowledge Centre to discuss custom eLearning, instructional design, LMS or training projects. Share your brief and we will get back to you.',
+      'Contact JF Knowledge Centre to discuss custom eLearning, instructional design, LMS or training projects. Share your brief and our team will get back to you.',
     keywords:
       'contact JF Knowledge Centre, e-learning consultation, business enquiries, corporate training services, learning solutions contact',
     path: '/contact',

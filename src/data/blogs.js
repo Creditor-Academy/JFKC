@@ -4,6 +4,12 @@ import hybridModelBanner from '../assets/blogs/How the JFKC Hybrid Model Works.w
 import delayedReportingBanner from '../assets/jfkc blog banner 23 oct.webp';
 import customLearningBanner from '../assets/JFKC blog banner 6 nov (2).webp';
 import alignTrainingBanner from '../assets/blogs/10_nov_blog.webp';
+import customizeShelfBanner from '../assets/blogs/customize-off-the-shelf-elearning.webp';
+import monthEndCloseBanner from '../assets/blogs/month-end-close-checklist.webp';
+import elearningLocalizationBanner from '../assets/blogs/elearning-localization-guide.webp';
+import outsourcedBookkeepingBanner from '../assets/blogs/outsourced-bookkeeping-what-to-expect.webp';
+import chooseCompanyBanner from '../assets/blogs/how-to-choose-an-elearning-development-company.webp';
+import classroomToElearningBanner from '../assets/blogs/convert-classroom-training-to-elearning.webp';
 
 export const blogCategories = [
   'Bookkeeping',
@@ -2647,6 +2653,1134 @@ export const blogs = [
           {
             label: 'U.S. Government Accountability Office — Artificial Intelligence: Use and Oversight in Financial Services',
             href: 'https://www.gao.gov/products/gao-25-107197',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'customize-off-the-shelf-elearning',
+    title: 'How to Customize Off-the-Shelf eLearning Courses for Your Team',
+    excerpt:
+      "Bought a ready-made eLearning course that doesn't quite fit? A practical guide to customizing off-the-shelf training: branding, scenarios, policies, localization and LMS setup.",
+    subtitle:
+      'This guide covers what you can change, in what order, and when customization stops being worth it.',
+    category: 'E-Learning',
+    date: 'December 2, 2026',
+    readTime: '6 min',
+    image: customizeShelfBanner,
+    imageAlt:
+      'How to Customize Off-the-Shelf eLearning Courses for Your Team — JF Knowledge Centre',
+    metaTitle: 'How to Customize Off-the-Shelf eLearning Courses | JFKC',
+    metaDescription:
+      "Bought a ready-made eLearning course that doesn't quite fit? A practical guide to customizing off-the-shelf training: branding, scenarios, policies, localization and LMS setup.",
+    metaKeywords:
+      'customize off the shelf elearning, off the shelf elearning content, off the shelf training courses, tailor elearning courses, adapt ready-made training',
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: "Off-the-shelf eLearning is a sensible starting point. Ready-made courses on topics like compliance, workplace safety, customer service or software basics can be rolled out quickly and cost less than building from scratch. The catch is fit. A generic course uses generic examples, generic policies and someone else's look and feel, and learners notice.",
+      },
+      {
+        type: 'p',
+        text: 'The good news is that you rarely have to choose between "use it as-is" and "rebuild everything". Most ready-made courses can be adapted so they feel like your training. This guide covers what you can change, in what order, and when customization stops being worth it. If you are still deciding between the two approaches, start with our comparison of [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training).',
+      },
+      { type: 'h2', text: 'First, check what the licence allows' },
+      {
+        type: 'p',
+        text: 'Before planning any changes, confirm what you are allowed to edit. Off-the-shelf content usually arrives in one of three forms:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Locked packages (for example a SCORM or xAPI file you can upload but not open). You can change how it is delivered, but not what is inside.',
+          'Editable source files from an authoring tool. You can change text, images, audio and structure.',
+          'Template libraries designed to be rebranded and rewritten.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Read the licence for limits on editing, translating, the number of learners and use after the subscription ends. Many customization plans fail simply because the source files were never part of the purchase.',
+      },
+      { type: 'h2', text: 'Level 1: Branding and look and feel' },
+      {
+        type: 'p',
+        text: 'The quickest win is making the course look like it belongs to your organisation:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Replace the logo, colours and fonts with your brand set.',
+          'Swap stock images for photos of your own workplace, uniforms and equipment where possible.',
+          'Add a short branded intro screen that explains why this course matters at your company.',
+          'Match button labels and navigation to what learners already see in your other training.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Branding alone will not make content more relevant, but it removes the "this was bought in" feeling that can lower attention from the first screen.',
+      },
+      { type: 'h2', text: 'Level 2: Your policies, processes and terminology' },
+      {
+        type: 'p',
+        text: 'This is where off-the-shelf courses most often fall short. A generic course might describe a reporting process, an escalation path or a safety rule that does not match yours. Learners then have to translate it in their heads, or worse, learn the wrong steps.',
+      },
+      {
+        type: 'p',
+        text: 'Go through the course with a subject matter expert and mark every place where:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'a policy, threshold or rule differs from your own;',
+          'a job title, team name or system name is different from what your people use;',
+          'a process step is missing, extra, or in a different order.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Then update the text, add a short "how we do it here" screen after generic sections, or link to your internal policy document. Keep a simple change log so you know what to re-check when the vendor releases an update.',
+      },
+      { type: 'h2', text: 'Level 3: Scenarios and examples that match real jobs' },
+      {
+        type: 'p',
+        text: 'People learn faster when the situations on screen look like their own day. Replace generic scenarios with ones drawn from your workplace:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'a retail course that uses your store layout and product categories;',
+          'a finance or BFSI course that uses the documents and approvals your teams handle;',
+          'a logistics course built around your warehouse or delivery routines;',
+          'a healthcare course that reflects your clinical workflows.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Branching scenarios, where the learner chooses a response and sees the result, are especially effective here. Even two or three well-chosen scenarios can make a generic course feel written for your team.',
+      },
+      { type: 'h2', text: 'Level 4: Assessments that test what matters' },
+      {
+        type: 'p',
+        text: 'Ready-made quizzes tend to check recall of general facts. Rewrite or add questions so they test the decisions your people actually make. Good questions describe a short situation and ask what the learner would do next. Set pass marks and retake rules that match how important the topic is for your organisation.',
+      },
+      { type: 'h2', text: 'Level 5: Localization for global teams' },
+      {
+        type: 'p',
+        text: 'If your teams work across regions, translation is only part of the job. Localization also covers:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'examples, names and currencies that make sense in each market;',
+          'local regulations where they differ;',
+          'right-to-left layouts for languages such as Arabic;',
+          'voice-over or subtitles, and on-screen text that still fits after translation.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Plan localization after the content is final in one language, so you are not translating the same changes several times.',
+      },
+      { type: 'h2', text: 'Level 6: Delivery, tracking and follow-up in your LMS' },
+      {
+        type: 'p',
+        text: 'How the course is delivered matters as much as what is in it. When you load it into your learning management system:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'group it with your own short modules, policies or job aids into a learning path;',
+          'assign it by role, team or location instead of to everyone;',
+          'set reminders and due dates that fit the topic;',
+          'report on completion and quiz results by group, so managers can follow up.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'An LMS such as [Athena LMS](https://lmsathena.com/) lets you combine bought-in courses with your own content in one learner journey and track results in one place.',
+      },
+      { type: 'h2', text: 'When customization stops making sense' },
+      {
+        type: 'p',
+        text: 'Customization has limits. It may be time to build custom content instead when:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'you are changing most of the screens and scenarios anyway;',
+          'the topic is central to how your business competes, such as your own products, services or methods;',
+          'the licence does not allow the edits you need;',
+          'updates from the vendor keep overwriting your changes.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'In those cases a custom course, designed around your goals from the start, is often simpler to maintain. Our guide to [custom eLearning solutions that align training with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals) explains how that process works.',
+      },
+      { type: 'h2', text: 'A simple order of work' },
+      {
+        type: 'ul',
+        items: [
+          '1. Confirm the licence and get source files if you need them.',
+          '2. Review the course with a subject matter expert and list required changes.',
+          '3. Fix policies, processes and terminology first.',
+          '4. Add your scenarios and rewrite key assessments.',
+          '5. Apply branding.',
+          '6. Localize once the master version is approved.',
+          '7. Set up delivery, assignments and reporting in your LMS.',
+          '8. Collect learner feedback after the first run and adjust.',
+        ],
+      },
+      { type: 'h2', text: 'Need help adapting ready-made training?' },
+      {
+        type: 'p',
+        text: 'JF Knowledge Centre designs and develops eLearning for teams across industries, from adapting existing courses to building new ones. If you have off-the-shelf content that does not quite fit, [contact us](/contact) and share one module. We will suggest what to change and what to keep.',
+      },
+      { type: 'h2', text: 'Frequently Asked Questions' },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: 'Can you customize off-the-shelf eLearning courses?',
+            a: 'Usually, yes. How much you can change depends on the licence and on whether you have editable source files. Locked packages can be wrapped with your own intro, policies and follow-up modules, while editable files can be rewritten, rebranded and localized.',
+          },
+          {
+            q: 'What should be customized first in a ready-made course?',
+            a: 'Start with anything that is wrong for your organisation, such as policies, process steps and terminology. Branding and new scenarios come next, then localization.',
+          },
+          {
+            q: 'Is customizing off-the-shelf training cheaper than building a custom course?',
+            a: 'Often, when the changes are limited to branding, policies and a few scenarios. If you end up changing most of the course, building custom content can be simpler to maintain.',
+          },
+          {
+            q: 'Can off-the-shelf courses be translated for global teams?',
+            a: 'If the licence allows it, yes. Good localization also adapts examples, names, currencies and layouts, not just the words.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'month-end-close-checklist',
+    title: 'Month-End Close Checklist for Small Businesses',
+    excerpt:
+      'A practical month-end close checklist for small businesses: bank and card reconciliations, receivables, payables, accruals, payroll, inventory, review and reporting.',
+    subtitle:
+      'The month-end close is the routine of checking, correcting and locking your books for the month that just ended.',
+    category: 'Bookkeeping',
+    date: 'December 5, 2026',
+    readTime: '6 min',
+    image: monthEndCloseBanner,
+    imageAlt: 'Month-End Close Checklist for Small Businesses — JF Knowledge Centre',
+    metaTitle: 'Month-End Close Checklist for Small Businesses | JFKC',
+    metaDescription:
+      'A practical month-end close checklist for small businesses: bank and card reconciliations, receivables, payables, accruals, payroll, inventory, review and reporting.',
+    metaKeywords:
+      'month end close checklist, month end closing process, month end close process steps, small business bookkeeping checklist, monthly accounting close',
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: 'The month-end close is the routine of checking, correcting and locking your books for the month that just ended. Done well, it turns a pile of bank lines, invoices and receipts into numbers you can trust for decisions, tax filings and conversations with lenders or investors. Done late or skipped, it is one of the main reasons [financial reports arrive too late to be useful](/blog/delayed-financial-reporting-ca-ai).',
+      },
+      {
+        type: 'p',
+        text: 'This checklist is written for owner-managed and growing businesses that keep their books in accounting software, with or without an outside bookkeeper or accountant. Adjust it to your business, then use the same list every month.',
+      },
+      { type: 'h2', text: 'Before you start: set up for a repeatable close' },
+      {
+        type: 'ul',
+        items: [
+          'Pick a close calendar. Decide which working day each step happens on, and who does it.',
+          'Use one shared checklist. A simple spreadsheet or task list with a sign-off column for each step is enough.',
+          'Agree a cut-off. Tell your team the date by which receipts, expense claims and supplier invoices for the month must be submitted.',
+          'Keep documents in one place. Receipts, invoices, statements and contracts should be easy to find when a number needs checking.',
+        ],
+      },
+      { type: 'h2', text: 'Step 1: Record everything for the month' },
+      {
+        type: 'ul',
+        items: [
+          'Enter or import all sales invoices issued in the month.',
+          'Enter supplier bills and receipts received by the cut-off.',
+          'Approve and record employee expense claims.',
+          'Make sure cash sales, online payment settlements and refunds are recorded.',
+        ],
+      },
+      { type: 'h2', text: 'Step 2: Reconcile bank, card and payment accounts' },
+      {
+        type: 'p',
+        text: 'Reconcile every account that holds or moves money: bank accounts, credit cards, loan accounts and payment platforms. For each one:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'match the closing balance in your books to the statement;',
+          'clear or explain every unmatched item;',
+          'record bank fees, interest and charges that only appear on the statement;',
+          'check that transfers between your own accounts appear on both sides.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Reconciliations are the backbone of the close. If the cash is right, many other errors become easier to spot.',
+      },
+      { type: 'h2', text: 'Step 3: Review accounts receivable' },
+      {
+        type: 'ul',
+        items: [
+          'Compare the receivables ledger to the balance sheet control account.',
+          'Review the aged receivables report and follow up on overdue invoices.',
+          'Apply customer payments to the right invoices.',
+          "Decide whether any balances are doubtful and need a provision, following your accountant's guidance.",
+        ],
+      },
+      { type: 'h2', text: 'Step 4: Review accounts payable' },
+      {
+        type: 'ul',
+        items: [
+          'Compare the payables ledger to the balance sheet control account.',
+          'Check that every bill received is recorded once, and only once.',
+          'Confirm supplier statements agree with your records for key suppliers.',
+          'Plan upcoming payments so due dates are not missed.',
+        ],
+      },
+      { type: 'h2', text: 'Step 5: Record accruals, prepayments and deferrals' },
+      {
+        type: 'p',
+        text: 'Month-end numbers should reflect the period the income or cost belongs to, not just when cash moved.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Accruals: costs incurred in the month but not yet billed, such as utilities or contractor work.',
+          'Prepayments: costs paid in advance, such as annual insurance or software subscriptions, spread across the months they cover.',
+          'Deferred income: money received for work or services not yet delivered.',
+          'Depreciation: the monthly charge for equipment and other fixed assets.',
+        ],
+      },
+      { type: 'h2', text: 'Step 6: Payroll and taxes' },
+      {
+        type: 'ul',
+        items: [
+          'Check that payroll for the month is recorded, including employer taxes and contributions.',
+          'Reconcile payroll liability accounts to what was paid or is due.',
+          'Review sales tax, VAT or GST accounts so the balances match what you expect to file.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Rules differ by country and state, so confirm the specifics with a qualified accountant.',
+      },
+      { type: 'h2', text: 'Step 7: Inventory and cost of sales (if you hold stock)' },
+      {
+        type: 'ul',
+        items: [
+          'Count or spot-check stock, or confirm the system quantities.',
+          'Adjust for damaged, obsolete or missing items.',
+          'Make sure cost of sales reflects what was actually sold in the month.',
+        ],
+      },
+      { type: 'h2', text: 'Step 8: Review the numbers' },
+      {
+        type: 'p',
+        text: 'Before you lock the month, look at the results as a whole:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Compare profit and loss to last month and the same month last year. Ask why any line moved a lot.',
+          'Scan the balance sheet for balances that look wrong, such as negative cash, old suspense items or unexplained clearing accounts.',
+          'Check that every balance sheet account has a reconciliation or a short explanation.',
+          'Have someone other than the preparer review and sign off.',
+        ],
+      },
+      { type: 'h2', text: 'Step 9: Close the period and report' },
+      {
+        type: 'ul',
+        items: [
+          'Lock the period in your accounting software so it cannot be changed by accident.',
+          'Produce your standard reports: profit and loss, balance sheet and cash flow, plus any KPIs you track.',
+          'Write two or three lines on what changed and why. This short note is often what owners and managers read first.',
+          "File the reports and the signed checklist with the month's documents.",
+        ],
+      },
+      { type: 'h2', text: 'Common reasons the close runs late' },
+      {
+        type: 'ul',
+        items: [
+          'Receipts and bills arrive after the cut-off.',
+          'Bank feeds break and no one notices until month end.',
+          'Reconciliations are left until the end instead of being done weekly.',
+          'The process lives in one person\'s head, so it stalls when they are away.',
+          'Questions to the owner or managers sit unanswered.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Most of these are fixed by a clear calendar, a shared checklist and steady weekly bookkeeping, so month end is a review rather than a rush.',
+      },
+      { type: 'h2', text: 'When to bring in help' },
+      {
+        type: 'p',
+        text: 'If the close keeps slipping, or the books need catching up before a tax deadline, a loan application or a fundraise, outside support can help. Our guide to [CPA services for small businesses](/blog/cpa-services-for-small-businesses) explains what an accountant can take on, and our [CPA and bookkeeping services](/services/cpa-bookkeeping) page shows how JF Knowledge Centre supports businesses with bookkeeping and month-end reporting under qualified accountant oversight. [Contact us](/contact) to talk through your current close.',
+      },
+      { type: 'h2', text: 'Frequently Asked Questions' },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: 'What is a month-end close?',
+            a: 'It is the monthly process of recording all transactions, reconciling accounts, making adjustments such as accruals and depreciation, reviewing the results and locking the period so the financial reports can be relied on.',
+          },
+          {
+            q: 'What should be on a month-end close checklist?',
+            a: 'At a minimum: recording all invoices, bills and expenses; reconciling bank, card and payment accounts; reviewing receivables and payables; posting accruals, prepayments and depreciation; checking payroll and tax accounts; reviewing the reports; and locking the period.',
+          },
+          {
+            q: 'How long should a month-end close take?',
+            a: 'It depends on the size and complexity of the business and how up to date the books are during the month. Keeping bookkeeping current every week usually makes the close much shorter.',
+          },
+          {
+            q: 'Who should do the month-end close in a small business?',
+            a: 'The owner, an in-house bookkeeper or an outside bookkeeping and accounting team can prepare it. Ideally someone other than the preparer reviews and signs off the results.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'elearning-localization-guide',
+    title: 'eLearning Localization: Translating Training for Global Teams',
+    excerpt:
+      'How to localize eLearning for teams in other countries: what to translate, what to adapt, right-to-left languages, voice-over, testing and a step-by-step process.',
+    subtitle:
+      'A course written for one office rarely works as-is for a team in another region.',
+    category: 'E-Learning',
+    date: 'December 9, 2026',
+    readTime: '6 min',
+    image: elearningLocalizationBanner,
+    imageAlt:
+      'eLearning Localization: Translating Training for Global Teams — JF Knowledge Centre',
+    metaTitle: 'eLearning Localization: Translating for Global Teams | JFKC',
+    metaDescription:
+      'How to localize eLearning for teams in other countries: what to translate, what to adapt, right-to-left languages, voice-over, testing and a step-by-step process.',
+    metaKeywords:
+      'elearning localization services, elearning translation, course localization process, translating training materials, localize online training, multilingual elearning',
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: 'When a business hires, sells or operates in more than one country, its training has to travel too. A course written for one office rarely works as-is for a team in another region. Words need translating, but so do examples, images, units, regulations and even the way a quiz question is phrased. That wider job is called eLearning localization.',
+      },
+      {
+        type: 'p',
+        text: 'This guide explains what localization covers, how it differs from plain translation, and a practical process for localizing an existing course or building a new one with several languages in mind. If you are still deciding whether to build training from scratch at all, start with [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training).',
+      },
+      { type: 'h2', text: 'Translation vs localization: what is the difference?' },
+      {
+        type: 'p',
+        text: 'Translation changes the words from one language to another.',
+      },
+      {
+        type: 'p',
+        text: "Localization adapts the whole learning experience so it feels written for the learner's own market. On top of translation it usually includes:",
+      },
+      {
+        type: 'ul',
+        items: [
+          'examples, names and scenarios that match local workplaces;',
+          'currencies, dates, number formats, units and addresses;',
+          'local laws, policies and compliance references where they differ;',
+          'images, icons and colours that read the same way in the target culture;',
+          'layout changes for languages that run longer, or right to left;',
+          'voice-over, subtitles and on-screen text in the target language.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A translated course can be accurate and still feel foreign. A localized course aims to feel native.',
+      },
+      { type: 'h2', text: 'When does a course need localization?' },
+      {
+        type: 'p',
+        text: 'Localization is worth planning when:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'learners will take the course in a language other than the one it was written in;',
+          'the content refers to rules, processes or products that differ by country;',
+          'the course is customer-facing or partner-facing in a new market;',
+          'learners are expected to apply the content on the job, not just pass a quiz.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'For short internal updates, subtitles or a translated summary may be enough. For onboarding, compliance, safety and product training, full localization is usually the safer choice.',
+      },
+      { type: 'h2', text: 'What to localize in an eLearning course' },
+      {
+        type: 'p',
+        text: 'Make an inventory before anything is translated. A typical course contains:',
+      },
+      {
+        type: 'table',
+        headers: ['Element', 'What to check'],
+        rows: [
+          ['On-screen text and buttons', 'Length after translation, fonts that support the script'],
+          ['Narration and video', 'Re-record, dub or subtitle; lip-sync or presenter changes'],
+          ['Images and screenshots', 'Text inside images, local dress, settings and gestures'],
+          ['Scenarios and characters', 'Names, job titles, workplace situations'],
+          ['Assessments', 'Wording that stays fair and clear after translation'],
+          ['Documents and job aids', 'PDFs, handouts, certificates'],
+          ['Metadata', 'Course titles, descriptions and LMS catalogue entries'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Text locked inside images or animations is usually the slowest part to change, so it is worth flagging early.',
+      },
+      { type: 'h2', text: 'Right-to-left and longer languages' },
+      {
+        type: 'p',
+        text: 'Arabic and Hebrew read right to left, so menus, progress bars, arrows and timelines often need to be mirrored, not just translated. Languages such as German and Turkish often need more space than English for the same message, which can break buttons and fixed-size text boxes. Designing layouts with flexible space from the start makes every later language easier.',
+      },
+      { type: 'h2', text: 'A step-by-step localization process' },
+      {
+        type: 'ul',
+        items: [
+          '1. Agree the scope. List target languages and markets, and which parts are translated, adapted or rewritten.',
+          '2. Prepare the source. Finalize the source course first. Every change after translation starts is repeated in every language.',
+          '3. Build a glossary and style guide. Fix how key terms, product names and job titles are translated, and the tone to use.',
+          '4. Extract the text. Export on-screen text, narration scripts and quiz items into a translation-friendly file instead of copying screen by screen.',
+          '5. Translate and adapt. Use qualified translators who know the subject, and ask them to flag examples that will not work locally.',
+          '6. Review in context. A reviewer from the target market checks the content inside the course, not only in a spreadsheet.',
+          '7. Record audio and update media. Re-record narration, replace images and rebuild any text inside graphics.',
+          '8. Rebuild and test. Check layout, fonts, mirrored screens, links, quizzes and tracking in the learning platform.',
+          '9. Pilot with real learners. A small group in each market can spot confusing wording before a full rollout.',
+          '10. Keep versions in sync. When the source course changes, update every language version from the same change list.',
+        ],
+      },
+      { type: 'h2', text: 'Designing new courses for easier localization' },
+      {
+        type: 'p',
+        text: 'If a course will be localized later, a few choices at the design stage save rework:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'keep text out of images where you can;',
+          'write short, plain sentences and avoid idioms and wordplay;',
+          'leave extra space in layouts for longer languages;',
+          'use templates that support right-to-left mirroring;',
+          'keep narration scripts and on-screen text in editable files;',
+          'choose a learning platform that can host and report on several language versions.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'These choices also make the course easier to update in the original language. They connect closely to [aligning custom eLearning with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals): decide early which markets the training must serve.',
+      },
+      { type: 'h2', text: 'Who should review localized training?' },
+      {
+        type: 'p',
+        text: 'Good reviewers know both the language and the job. For compliance or technical training, include a subject expert from the target market as well as a language reviewer. For customer-facing content, a local sales or support lead can confirm the examples feel natural to buyers.',
+      },
+      { type: 'h2', text: 'Frequently Asked Questions' },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: 'Is subtitling enough, or should we re-record narration?',
+            a: "Subtitles can work for short or optional content. For core training, many teams prefer recorded narration in the learner's language, because reading subtitles while watching on-screen actions splits attention.",
+          },
+          {
+            q: 'Can machine translation be used?',
+            a: 'It can speed up a first draft, but training content should still be reviewed and edited by a qualified human translator, especially for compliance, safety and technical terms.',
+          },
+          {
+            q: 'Should each country get its own course?',
+            a: 'Not always. Many organizations keep one core course and localize only the parts that differ by market, such as policies, examples and contact details.',
+          },
+          {
+            q: 'How do we keep language versions up to date?',
+            a: 'Keep one source version, log every change, and push the same changes to each language version on a regular schedule.',
+          },
+        ],
+      },
+      { type: 'h2', text: 'Plan your localized training with JFKC' },
+      {
+        type: 'p',
+        text: 'JF Knowledge Centre designs eLearning modules and offers [data translation and localization services](/services/data-translation-localization) alongside [content design](/services/content-design). If you are taking training to teams in new countries, [contact us](/contact) to talk through your languages, markets and the courses you want to adapt.',
+      },
+    ],
+  },
+  {
+    slug: 'outsourced-bookkeeping-what-to-expect',
+    title: 'Outsourced Bookkeeping: What Small Businesses Should Expect',
+    excerpt:
+      'What outsourced bookkeeping services cover, how onboarding and the monthly routine work, what you still own, and the questions to ask before you choose a provider.',
+    subtitle:
+      'Outsourcing your bookkeeping means a team outside your business keeps your financial records up to date.',
+    category: 'Bookkeeping',
+    date: 'December 16, 2026',
+    readTime: '6 min',
+    image: outsourcedBookkeepingBanner,
+    imageAlt:
+      'Outsourced Bookkeeping: What Small Businesses Should Expect — JF Knowledge Centre',
+    metaTitle: 'Outsourced Bookkeeping Services: What to Expect | JFKC',
+    metaDescription:
+      'What outsourced bookkeeping services cover, how onboarding and the monthly routine work, what you still own, and the questions to ask before you choose a provider.',
+    metaKeywords:
+      'outsourced bookkeeping services, outsource bookkeeping for small business, what does an outsourced bookkeeper do, remote bookkeeping services, bookkeeping provider questions',
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: 'Outsourcing your bookkeeping means a team outside your business keeps your financial records up to date: recording transactions, reconciling accounts and preparing regular reports. For many owner-managed businesses and startups, it is a way to get reliable books without hiring a full-time accountant or doing the work yourself late at night.',
+      },
+      {
+        type: 'p',
+        text: 'If you have never worked with an outside bookkeeper, it can be hard to know what you are actually signing up for. This guide walks through what outsourced bookkeeping services usually cover, how the first few weeks and the monthly routine work, what stays your responsibility, and the questions worth asking before you choose a provider.',
+      },
+      { type: 'h2', text: 'What outsourced bookkeeping usually covers' },
+      {
+        type: 'p',
+        text: 'Scope varies between providers, so always confirm it in writing. A typical monthly service includes:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Recording transactions. Sales, purchases, expenses and other money movements entered and categorised in your accounting software.',
+          'Accounts payable. Supplier bills recorded, due dates tracked, and a clear view of what you owe and when.',
+          'Accounts receivable. Customer invoices tracked and overdue balances flagged, so you know who owes you money.',
+          'Bank and card reconciliations. Your books matched to every bank, card and payment account each month, with unexplained items followed up.',
+          'Monthly reports. A profit and loss statement, balance sheet and, where useful, a cash view, delivered on an agreed schedule.',
+          'Year-end support. Organised records and supporting schedules handed to whoever prepares your annual accounts and tax returns.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Some providers also offer payroll processing, sales tax or VAT returns, management reporting and budgeting. These are often priced separately, so check which ones you need.',
+      },
+      { type: 'h2', text: 'What usually stays with you' },
+      {
+        type: 'p',
+        text: 'Outsourcing the bookkeeping does not mean handing over the business. You still:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'approve payments and decide which bills to pay;',
+          'send or upload receipts, invoices and statements on time;',
+          'answer questions about unusual transactions;',
+          'own your tax filings and legal obligations, even when someone else prepares them;',
+          'make the business decisions the reports are meant to inform.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The clearer this split is at the start, the smoother the relationship tends to be.',
+      },
+      { type: 'h2', text: 'How onboarding works' },
+      {
+        type: 'p',
+        text: 'The first month is mostly about setting things up properly. Expect a provider to:',
+      },
+      {
+        type: 'ul',
+        items: [
+          '1. Learn how your business runs. How you sell, who your main suppliers are, which countries you trade in, and what you want to see in your reports. Our post on [CA + AI bookkeeping for international businesses](/blog/ca-ai-bookkeeping-international-business) explains why this step matters more when you operate across borders.',
+          '2. Get access to your systems. Usually read access to bank feeds and payment platforms, and user access to your accounting software. You should be able to remove access at any time.',
+          '3. Review your existing books. Opening balances, the chart of accounts and any backlog. If your records are behind, catch-up work is often quoted separately.',
+          '4. Agree a calendar. When you send documents, when reconciliations are finished, and when reports arrive.',
+          '5. Agree how you communicate. A named contact, a shared folder for documents, and one channel for questions.',
+        ],
+      },
+      { type: 'h2', text: 'What the monthly routine looks like' },
+      {
+        type: 'p',
+        text: 'Once set up, most months follow the same rhythm:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'During the month: you upload receipts and invoices as they come in, and transactions are recorded and categorised.',
+          'After month-end: accounts are reconciled, accruals and adjustments are posted, and open questions are sent to you in one batch.',
+          'Reporting: once your questions are answered, the month is closed and reports are delivered, ideally with a short note on anything that changed or needs attention.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'If you want to see what a good close involves step by step, our [month-end close checklist](/blog/month-end-close-checklist) sets it out in detail.',
+      },
+      { type: 'h2', text: 'Signs it may be time to outsource' },
+      {
+        type: 'ul',
+        items: [
+          'Your books are regularly weeks or months behind.',
+          'You find out about cash problems from the bank, not from your reports.',
+          'Reconciliations are skipped because nobody has time.',
+          'Year-end is a scramble to find documents.',
+          'You are spending evenings on data entry instead of running the business.',
+          'You are growing into new markets, currencies or entities and the existing setup is straining.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'None of these means something is wrong with your business. They are common signs that the bookkeeping has outgrown the time you can give it.',
+      },
+      { type: 'h2', text: 'Questions to ask before choosing a provider' },
+      {
+        type: 'ul',
+        items: [
+          'What exactly is included each month, and what costs extra?',
+          'Who reviews the work? Ask whether a qualified accountant checks the books, not only who enters them. Our post on the [JFKC hybrid model](/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight) explains how automation and professional review fit together.',
+          'Which accounting software do you work in, and who owns the file? You should keep ownership of your data and your accounting file.',
+          'How is access and data security handled? Look for named users, limited permissions and a clear process for removing access.',
+          'What is the reporting calendar? Agree dates, not "as soon as possible".',
+          'How do you handle questions and exceptions? One batched list each month is easier than a stream of messages.',
+          'Do you have experience with businesses like mine? Industry, size, and the countries you trade in all matter.',
+          'What happens if we part ways? Records and access should transfer back to you cleanly.',
+        ],
+      },
+      { type: 'h2', text: 'Common mistakes to avoid' },
+      {
+        type: 'ul',
+        items: [
+          'Unclear scope. "Bookkeeping" means different things to different providers. Write down what is in and out.',
+          'Late documents. Even a strong provider can only work with what they receive. Set a cut-off date and stick to it.',
+          'Ignoring the reports. The value is in reading them. Set aside time each month to review them and ask questions.',
+          'No single source of truth. Keep receipts, invoices and statements in one shared place rather than scattered across inboxes.',
+        ],
+      },
+      { type: 'h2', text: 'Frequently Asked Questions' },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: 'What is the difference between a bookkeeper and an accountant?',
+            a: 'A bookkeeper records and reconciles day-to-day transactions. An accountant typically reviews the books, prepares financial statements and tax returns, and gives advice. Many outsourced services combine both, with bookkeeping done routinely and an accountant reviewing the results.',
+          },
+          {
+            q: 'Can outsourced bookkeeping work if my business operates in more than one country?',
+            a: 'Yes, but ask how the provider handles multiple currencies, entities and local tax rules, and whether they work with local tax advisers where needed.',
+          },
+          {
+            q: 'Will I lose control of my finances?',
+            a: 'You should not. You keep ownership of your accounting file and bank accounts, approve payments, and can see your records at any time. A good provider makes your numbers easier to see, not harder.',
+          },
+          {
+            q: 'How much does outsourced bookkeeping cost?',
+            a: 'It depends on transaction volume, the number of accounts and entities, how far behind the books are, and which extra services you need. Ask for a written quote based on your actual activity.',
+          },
+        ],
+      },
+      { type: 'h2', text: 'Talk to us about your books' },
+      {
+        type: 'p',
+        text: 'JF Knowledge Centre offers [bookkeeping and accounting services](/services/cpa-bookkeeping) for small and medium businesses and startups, covering monthly bookkeeping, accounts payable and receivable, bank reconciliations, financial reporting and year-end support. If you would like to talk through what your business needs, [book a free consultation](/contact).',
+      },
+    ],
+  },
+  {
+    slug: "how-to-choose-an-elearning-development-company",
+    title: "How to Choose an eLearning Development Company: 12 Questions to Ask",
+    excerpt:
+      "Hiring a partner to build custom eLearning? 12 practical questions to ask about process, instructional design, authoring tools, LMS compatibility, accessibility, pricing and ownership.",
+    subtitle:
+      "Choosing an eLearning development partner is less about finding the flashiest demo and more about finding a team whose process fits yours.",
+    category: "E-Learning",
+    date: "December 23, 2026",
+    readTime: "6 min",
+    image: chooseCompanyBanner,
+    imageAlt:
+      "How to Choose an eLearning Development Company: 12 Questions to Ask — JF Knowledge Centre",
+    metaTitle: "How to Choose an eLearning Development Company | JFKC",
+    metaDescription:
+      "Hiring a partner to build custom eLearning? 12 practical questions to ask about process, instructional design, authoring tools, LMS compatibility, accessibility, pricing and ownership.",
+    metaKeywords:
+      "how to choose an elearning development company, elearning development company, custom elearning vendor, elearning vendor selection, questions to ask an elearning vendor, elearning outsourcing",
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: "Once you have decided that ready-made courses will not cover what your team needs, the next decision is who will build the custom training. If you are still weighing that choice, start with our guide to [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training).",
+      },
+      {
+        type: 'p',
+        text: "Choosing an eLearning development partner is less about finding the flashiest demo and more about finding a team whose process fits yours. The questions below help you compare proposals on the things that decide whether a project lands on time, works in your LMS and actually changes how people do their jobs.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about fit and understanding",
+      },
+      {
+        type: 'h3',
+        text: "1. How will you learn about our business and our learners?",
+      },
+      {
+        type: 'p',
+        text: "A good partner asks before they quote. Expect questions about your audience (roles, locations, languages, devices), the behaviour you want to change, and how you will measure it. If a proposal arrives without any of these questions being asked, the course will likely be built around content, not around performance. Our post on [aligning custom eLearning with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals) covers what that discovery stage should produce.",
+      },
+      {
+        type: 'h3',
+        text: "2. Can we see work from a similar context?",
+      },
+      {
+        type: 'p',
+        text: "Ask for samples from your industry or a comparable one, and for work at the level of interactivity you are considering. Look at how scenarios are written, how feedback is given and whether the visual style can be adapted to your brand. If confidentiality limits what they can show, a short sample module or a storyboard extract is a reasonable request.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about process",
+      },
+      {
+        type: 'h3',
+        text: "3. What does your development process look like, step by step?",
+      },
+      {
+        type: 'p',
+        text: "Most custom projects follow a similar path: analysis, design document, storyboard or script, prototype, full build, review rounds and delivery. Ask the vendor to walk you through theirs, including what you approve at each stage. Approving a storyboard before anything is built is far cheaper than changing a finished module.",
+      },
+      {
+        type: 'h3',
+        text: "4. Who will work on our project?",
+      },
+      {
+        type: 'p',
+        text: "Find out who does the instructional design, writing, visual design, development and quality checks, and who your day-to-day contact will be. Ask whether a subject-matter expert from your side is expected to join reviews, and roughly how much of their time that takes.",
+      },
+      {
+        type: 'h3',
+        text: "5. How many review rounds are included, and what counts as a change?",
+      },
+      {
+        type: 'p',
+        text: "Review cycles are where timelines slip. Agree up front how many rounds are included at each stage, how feedback should be submitted (one consolidated document works better than scattered emails), and what happens if you add new content after sign-off.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about design quality",
+      },
+      {
+        type: 'h3',
+        text: "6. How do you make training practical rather than just informative?",
+      },
+      {
+        type: 'p',
+        text: "Strong eLearning puts learners in realistic situations: scenarios, branching decisions, simulations and practice with feedback. Ask how the vendor would turn your policies or procedures into activities, and how they decide when a simple page of information is enough.",
+      },
+      {
+        type: 'h3',
+        text: "7. How do you handle accessibility?",
+      },
+      {
+        type: 'p',
+        text: "Ask which accessibility standard they design to, and how they test for it: keyboard navigation, screen-reader labels, captions and transcripts for audio and video, colour contrast and readable font sizes. Accessibility is much easier to build in from the start than to retrofit.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about technology",
+      },
+      {
+        type: 'h3',
+        text: "8. Which authoring tools and output formats will you use?",
+      },
+      {
+        type: 'p',
+        text: "The tool matters less than the output. Confirm the course will be published in a standard your LMS supports, such as SCORM or xAPI, and that it works on the devices your learners actually use, including phones if your team is not desk-based.",
+      },
+      {
+        type: 'h3',
+        text: "9. Will it work in our LMS, and who tests that?",
+      },
+      {
+        type: 'p',
+        text: "Ask the vendor to test a short pilot package in your LMS early in the project, not at the end. Check completion tracking, scoring, bookmarking and how the course behaves on slower connections. If you do not have an LMS yet, ask what they recommend you look for.",
+      },
+      {
+        type: 'h3',
+        text: "10. Can you deliver in other languages?",
+      },
+      {
+        type: 'p',
+        text: "If your teams work in more than one country, ask whether translation and localization are handled in-house or by a third party, and whether the course is designed from the start with text expansion, right-to-left languages and local examples in mind. Our [eLearning localization guide](/blog/elearning-localization-guide) explains what that involves.",
+      },
+      {
+        type: 'h2',
+        text: "Questions about cost and ownership",
+      },
+      {
+        type: 'h3',
+        text: "11. How is the project priced, and what is not included?",
+      },
+      {
+        type: 'p',
+        text: "Pricing usually depends on course length, interactivity level, media (custom illustration, animation, voice-over, video) and number of languages. Ask for a breakdown, not just a total, and check what is excluded: stock media licences, voice talent, translation, LMS setup and post-launch updates are common extras.",
+      },
+      {
+        type: 'h3',
+        text: "12. Who owns the source files, and what happens after launch?",
+      },
+      {
+        type: 'p',
+        text: "Make sure you receive the editable source files, not only the published package, so you can update the course later with any team. Ask about support after launch: fixing bugs, updating content when a policy changes, and how quickly they respond.",
+      },
+      {
+        type: 'h2',
+        text: "Red flags to watch for",
+      },
+      {
+        type: 'ul',
+        items: [
+          "A fixed quote before anyone has asked about your learners or goals.",
+          "No storyboard or prototype stage, so the first thing you see is a finished build.",
+          "Vague answers about review rounds or change requests.",
+          "No plan to test in your LMS until the very end.",
+          "Source files not included, or only available for an extra fee you learn about late.",
+        ],
+      },
+      {
+        type: 'h2',
+        text: "A simple way to compare proposals",
+      },
+      {
+        type: 'p',
+        text: "Put the shortlisted proposals side by side and score each one on the same points: understanding of your goals, relevant samples, clarity of process, review terms, accessibility approach, LMS testing, language support, price breakdown and ownership of source files. The cheapest proposal is not always the lowest-cost project once change requests and rework are counted.",
+      },
+      {
+        type: 'h2',
+        text: "Frequently Asked Questions",
+      },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: "How long does it take to develop a custom eLearning course?",
+            a: "It depends on length, interactivity, media and how quickly reviews come back. A short module with simple interactions moves much faster than a long course with branching scenarios, custom animation and several languages. Ask each vendor for a timeline that shows their stages and the time they assume for your reviews.",
+          },
+          {
+            q: "Should we hire an eLearning company or build training in-house?",
+            a: "In-house teams know the business best but may not have instructional design, media and development skills, or the capacity to take on a large project. Many organisations use a partner for the initial build and keep editable source files so their own team can make later updates.",
+          },
+          {
+            q: "What should we prepare before contacting an eLearning development company?",
+            a: "A short brief helps: who the learners are, what they need to do differently, any existing material (slides, manuals, videos), your LMS and the output format it needs, languages, deadline and a budget range. Even a rough brief leads to more comparable proposals.",
+          },
+          {
+            q: "Can an eLearning company update our existing courses?",
+            a: "Usually, yes, if you have the source files or the content is simple enough to rebuild. Older courses built in outdated formats often need to be republished in a current standard so they work on modern browsers and mobile devices.",
+          },
+        ],
+      },
+      {
+        type: 'h2',
+        text: "Talk to us about your project",
+      },
+      {
+        type: 'p',
+        text: "JF Knowledge Centre designs and builds custom eLearning, from instructional design and [content design](/services/content-design) to [eLearning development](/services/elearning-digital-innovation) and [translation and localization](/services/data-translation-localization). You can see examples by industry in our [portfolio](/portfolio). If you are planning a training project, [contact us](/contact) and tell us what your learners need to do differently.",
+      },
+    ],
+  },
+  {
+    slug: "convert-classroom-training-to-elearning",
+    title: "How to Convert Classroom Training to eLearning: A Step-by-Step Guide",
+    excerpt:
+      "Moving instructor-led training online? A practical 8-step guide to auditing your material, redesigning for self-paced learning, choosing a format and testing before launch.",
+    subtitle:
+      "Conversion is not the same as uploading slides.",
+    category: "E-Learning",
+    date: "December 30, 2026",
+    readTime: "6 min",
+    image: classroomToElearningBanner,
+    imageAlt:
+      "How to Convert Classroom Training to eLearning: A Step-by-Step Guide — JF Knowledge Centre",
+    metaTitle: "How to Convert Classroom Training to eLearning | JFKC",
+    metaDescription:
+      "Moving instructor-led training online? A practical 8-step guide to auditing your material, redesigning for self-paced learning, choosing a format and testing before launch.",
+    metaKeywords:
+      "convert classroom training to elearning, convert instructor-led training to elearning, ILT to elearning conversion, classroom to online training, blended learning",
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: "Many organisations already have good training. It lives in slide decks, trainer notes, handouts and the heads of experienced facilitators. The problem is that it only works when everyone is in the same room at the same time. Converting that classroom training into eLearning lets new hires, remote staff and teams in other regions learn on their own schedule, without losing what made the original session useful.",
+      },
+      {
+        type: 'p',
+        text: "Conversion is not the same as uploading slides. A deck that supported a live trainer rarely works on its own, because the trainer supplied the stories, the questions and the feedback. The steps below show how to keep that value when the trainer is no longer there.",
+      },
+      {
+        type: 'p',
+        text: "If you are still deciding whether to build custom courses at all, read [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training) first.",
+      },
+      {
+        type: 'h2',
+        text: "Step 1: Audit what you already have",
+      },
+      {
+        type: 'p',
+        text: "Gather every piece of the existing course: slides, facilitator guides, handouts, activity sheets, assessments, recordings and any job aids. Then talk to the people who deliver it. Ask them:",
+      },
+      {
+        type: 'ul',
+        items: [
+          "Which parts do learners struggle with most?",
+          "Which questions come up every single session?",
+          "Which activities do learners remember weeks later?",
+          "What do you say out loud that is not written anywhere?",
+        ],
+      },
+      {
+        type: 'p',
+        text: "That last question matters most. Much of a classroom course is unwritten, and if it is not captured now it will be lost in the conversion.",
+      },
+      {
+        type: 'h2',
+        text: "Step 2: Restate the goal as on-the-job behaviour",
+      },
+      {
+        type: 'p',
+        text: "Classroom agendas are often organised by topic. eLearning works better when it is organised by what people need to do differently after the course. Rewrite each learning objective as an observable action, such as \"process a refund request using the correct approval path\" rather than \"understand the refund policy\".",
+      },
+      {
+        type: 'p',
+        text: "This also tells you what to cut. Content that does not support one of those actions can move to a reference document instead of the course. Our post on [aligning custom eLearning with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals) goes deeper on this step.",
+      },
+      {
+        type: 'h2',
+        text: "Step 3: Decide what stays live",
+      },
+      {
+        type: 'p',
+        text: "Not everything should move online. A blended approach often works best:",
+      },
+      {
+        type: 'ul',
+        items: [
+          "Self-paced eLearning for knowledge, procedures, policies and practice that learners can repeat.",
+          "Live virtual or in-person sessions for discussion, role-play, coaching and questions that need an expert.",
+          "Job aids and checklists for steps people only need at the moment of use.",
+        ],
+      },
+      {
+        type: 'p',
+        text: "Deciding this early keeps the online modules focused and stops them from trying to replace every part of the live experience.",
+      },
+      {
+        type: 'h2',
+        text: "Step 4: Break the content into short modules",
+      },
+      {
+        type: 'p',
+        text: "A full-day workshop does not become a full-day online course. Split the content into short modules, each built around one task or decision, so learners can finish one in a single sitting and return to it later as a refresher. Short modules are also easier to update when a process changes, because you only rebuild the part that changed.",
+      },
+      {
+        type: 'h2',
+        text: "Step 5: Replace the trainer's voice with design",
+      },
+      {
+        type: 'p',
+        text: "In the classroom, the facilitator kept people engaged. Online, that job moves to the design. Useful techniques include:",
+      },
+      {
+        type: 'ul',
+        items: [
+          "Scenarios that put the learner in a realistic situation and ask them to choose what to do next.",
+          "Worked examples that show an expert thinking through a problem step by step.",
+          "Knowledge checks with feedback that explain why an answer is right or wrong, the way a trainer would.",
+          "Stories and short video drawn from the facilitator's real examples captured in Step 1.",
+        ],
+      },
+      {
+        type: 'p',
+        text: "Avoid long screens of text and \"click next\" pages with nothing to do. If a screen asks nothing of the learner, ask whether it needs to be in the course.",
+      },
+      {
+        type: 'h2',
+        text: "Step 6: Choose the right format for each module",
+      },
+      {
+        type: 'p',
+        text: "Different content suits different formats. A short procedure may work best as a simulation or a step-by-step walkthrough. A conversation skill may need branching scenarios. A product overview may be a short video with a quick check. See our [training modules](/training-modules) and [content design](/services/content-design) pages for the kinds of courses we build.",
+      },
+      {
+        type: 'p',
+        text: "Make sure every module can be published in a standard package your learning platform accepts, and check how it will report completions and scores before development starts.",
+      },
+      {
+        type: 'h2',
+        text: "Step 7: Plan for accessibility and other languages",
+      },
+      {
+        type: 'p',
+        text: "Converting a course is a good moment to make it work for everyone. Add captions and transcripts to audio and video, make sure the course can be used with a keyboard, use enough colour contrast and write alternative text for meaningful images.",
+      },
+      {
+        type: 'p',
+        text: "If the training is for teams in several countries, design with translation in mind from the start: leave room for text expansion, avoid text baked into images and keep examples culturally neutral where you can. Our [eLearning localization guide](/blog/elearning-localization-guide) covers this in detail.",
+      },
+      {
+        type: 'h2',
+        text: "Step 8: Pilot, measure and refine",
+      },
+      {
+        type: 'p',
+        text: "Before rolling out, run a pilot with a small group that matches your real audience, ideally including people who took the classroom version. Watch where they get stuck, ask what was unclear and check whether the assessments measure the behaviour from Step 2. Fix what you find, then launch.",
+      },
+      {
+        type: 'p',
+        text: "After launch, keep an eye on completion, assessment results and feedback from managers. These tell you which modules need another pass.",
+      },
+      {
+        type: 'h2',
+        text: "Do it in-house or work with a partner?",
+      },
+      {
+        type: 'p',
+        text: "Small conversions can often be handled in-house if you have someone with instructional design experience and an authoring tool. Larger programmes, tight deadlines or courses that need scenarios, animation or several languages are where an external team helps. If you are comparing partners, use our [12 questions to ask an eLearning development company](/blog/how-to-choose-an-elearning-development-company).",
+      },
+      {
+        type: 'p',
+        text: "JF Knowledge Centre helps organisations turn existing classroom material into custom eLearning, from the content audit to storyboards, development and [delivery](/training-delivery). See our [eLearning and digital innovation services](/services/elearning-digital-innovation) or [contact us](/contact) to talk through your course.",
+      },
+      {
+        type: 'h2',
+        text: "Frequently Asked Questions",
+      },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: "How long does it take to convert classroom training to eLearning?",
+            a: "It depends on the length of the course, how complete the existing material is and how interactive the result needs to be. A short module built from well-documented content moves faster than a full programme where much of the knowledge still sits with the trainer. A content audit (Step 1) gives you the information needed for a realistic estimate.",
+          },
+          {
+            q: "Can I just record the classroom session and put it online?",
+            a: "A recording can be a useful reference, but it is rarely effective as training on its own. Learners cannot ask questions, there is no practice or feedback, and long recordings are hard to search. It works better to reuse the best parts of a recording as short clips inside a designed module.",
+          },
+          {
+            q: "Should all classroom training move online?",
+            a: "No. Knowledge, procedures and repeatable practice usually suit eLearning well. Discussion, coaching and complex role-play often work better live. Many teams use a blended approach that combines both.",
+          },
+          {
+            q: "What do I need to provide to an eLearning partner?",
+            a: "Your existing slides, facilitator notes, handouts and assessments, access to a subject matter expert for questions and reviews, your brand guidelines, and details of the learning platform the course will run on.",
+          },
+          {
+            q: "Will converted courses work in our learning management system?",
+            a: "They should, as long as the course is published in a standard package format that your platform supports. Confirm the format and how completions are tracked before development starts, and test one module in your platform early.",
           },
         ],
       },

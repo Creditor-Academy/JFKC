@@ -1,5 +1,21 @@
 # JFKC website – agent rules
 
+## Product context
+**JFKC public website.** Marketing website: home, about, services and service detail, industries, products, training modules and delivery, immersive learning, learning technology, portfolio, careers, blog, contact and legal pages (src/pages).
+
+Users: Public visitors and prospective clients.
+
+Key features: Static prerendered pages for SEO; Blog with detail pages; Contact form.
+
+Connects to: Standalone site; no Athena backend dependency found in the repo.
+
+Current focus: Merge and go live the open page PRs; Remaining pages and updates, responsive check on desktop and mobile; SEO: titles, meta descriptions, sitemap kept valid.
+
+Do not: Public repo: no internal URLs, emails, keys or customer data. Do not break prerender or route checks (npm run check-routes).
+
+Full context: `docs/product/overview.md`. Vision, features and setup: `docs/product/` (vision.md, features.md, setup.md; pending).
+
+
 Stack: React 19 (JSX) + Vite 8, Tailwind CSS 4, oxlint, static prerender.
 
 Layout:

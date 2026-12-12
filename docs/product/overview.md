@@ -1,6 +1,6 @@
 # JFKC public website: product overview
 
-> Generated from this repo's README/docs/code, the Sprint 4 plan and the AI Coding Tools Trial playbook. Fuller vision, features and setup docs will live in `docs/product/vision.md`, `features.md` and `setup.md` (pending).
+> Generated from this repo's README/docs/code, the Sprint 4 plan and the AI Coding Tools Trial playbook. Fuller vision, features and setup docs will live in `docs/product/vision.md`, `features.md` and `setup.md` (no product document for this repo yet).
 
 ## What it is
 Marketing website: home, about, services and service detail, industries, products, training modules and delivery, immersive learning, learning technology, portfolio, careers, blog, contact and legal pages (src/pages).

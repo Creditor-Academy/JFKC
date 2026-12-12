@@ -2,7 +2,40 @@
 
 > Farah's product documents folder (reviewed 12 Dec 2026) has no document for this repo. Until one is added, see `overview.md`.
 
-TODO (PM to confirm): local setup steps (see README and the Commands section of AGENTS.md meanwhile).
+## Local setup
+
+> Derived from the repo's own files (README, package.json, lockfiles, env example, config, CI). Env vars are listed by NAME only: never commit values or paste them into prompts. "(verify)" = inferred, not confirmed by running it.
+
+**Stack:** React 19 + Vite 8, Tailwind 4, oxlint, with a prerender step.
+
+**Prerequisites:** Node.js + npm (not pinned; build verified on Node 24).
+
+**Clone and install**
+```bash
+git clone https://github.com/Creditor-Academy/JFKC.git && cd JFKC
+npm ci
+```
+
+**Environment variables (names only)**
+- `VITE_CONTACT_SCRIPT_URL`: endpoint that receives contact-form submissions (see `GOOGLE_SHEETS_SETUP.md`); the site builds without it
+
+**Services:** None; there is no backend in this repo.
+
+**Migrations and seed data:** None.
+
+**Run in dev:** `npm run dev` (Vite).
+
+**Build, test, lint:** `npm run build` (vite build, then `scripts/prerender.mjs`; verified: 40 routes prerendered), `npm run lint` (oxlint), `npm run check-routes`, `npm run preview`. No tests.
+
+**Default ports:** Preview 4173 (`vite.config.js`); dev uses the Vite default (verify).
+
+**Depends on / used by:** None; the contact form posts to an external form endpoint.
+
+**Common pitfalls**
+- `npm run build` includes prerendering: a failure there means a route or page error, not a Vite problem.
+- Static-hosting configs live in `deploy/`.
+- Do not add private information to this public repo.
+
 
 ## Delivery workflow: coding → QA → PR → merge
 

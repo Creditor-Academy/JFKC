@@ -7,15 +7,59 @@ export const organizationSchema = {
   alternateName: 'JFKC',
   url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/logobg.png`,
-  email: 'info@jfknowledge.com',
+  email: 'project.manager@jfknowledge.com',
   telephone: '+91-9818238969',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
-    addressLocality: 'New Delhi',
-    postalCode: '110025',
-    addressCountry: 'IN',
-  },
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
+      addressLocality: 'New Delhi',
+      postalCode: '110025',
+      addressCountry: 'IN',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '600 1st Ave',
+      addressLocality: 'Seattle',
+      addressRegion: 'WA',
+      postalCode: '98104',
+      addressCountry: 'US',
+    },
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+91-9818238969',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: 'English',
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+1-425-400-9246',
+      contactType: 'customer service',
+      areaServed: 'US',
+      availableLanguage: 'English',
+    },
+  ],
+};
+
+export const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'JF Knowledge Centre',
+  url: `${SITE_ORIGIN}/`,
+};
+
+export const professionalServiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'JF Knowledge Centre',
+  url: `${SITE_ORIGIN}/`,
+  email: organizationSchema.email,
+  telephone: organizationSchema.telephone,
+  address: organizationSchema.address,
+  areaServed: ['IN', 'US'],
 };
 
 const CRUMB_LABELS = {
@@ -98,7 +142,75 @@ export const serviceSchema = (service) => ({
     email: organizationSchema.email,
     telephone: organizationSchema.telephone,
   },
+  areaServed: ['IN', 'Worldwide'],
 });
+
+export const collectionSchema = (name, path, items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name,
+  url: `${SITE_ORIGIN}${path}`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: `${SITE_ORIGIN}/services/${item.slug}`,
+    })),
+  },
+});
+
+export const contactPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact JF Knowledge Centre',
+  url: `${SITE_ORIGIN}/contact`,
+  mainEntity: [
+    {
+      '@type': 'LocalBusiness',
+      name: 'JF Knowledge Centre, New Delhi',
+      telephone: '+91-9818238969',
+      email: organizationSchema.email,
+      address: organizationSchema.address[0],
+    },
+    {
+      '@type': 'LocalBusiness',
+      name: 'JF Knowledge Centre, Seattle',
+      telephone: '+1-425-400-9246',
+      email: organizationSchema.email,
+      address: organizationSchema.address[1],
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 47.60215,
+        longitude: -122.33347,
+      },
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '17:00',
+      },
+    },
+  ],
+};
+
+export const faqSchema = (items) => {
+  const clean = (items || []).filter((item) => item?.q && item?.a);
+  if (!clean.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: clean.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+};
 
 const MONTHS = {
   january: '01',

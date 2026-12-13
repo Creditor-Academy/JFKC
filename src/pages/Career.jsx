@@ -1,146 +1,72 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Users, Lightbulb, Rocket } from 'lucide-react';
-import CTA from '../components/CTA';
 import SEO from '../components/SEO';
+import Button from '../components/ui/Button';
+import ClosingBand from '../components/ui/ClosingBand';
+import ConfirmNote from '../components/ui/ConfirmNote';
+import Scene from '../components/ui/Scene';
+import { EMAIL, PHONE_IN, PHONE_US } from '../data/site';
 import { seo } from '../data/seo';
 
-const highlights = [
-  {
-    title: 'Shape learning',
-    text: 'Build experiences that change how people grow at work and in education.',
-    Icon: Sparkles,
-  },
-  {
-    title: 'Empower enterprises',
-    text: 'Help organizations move forward on their digital transformation journey.',
-    Icon: Rocket,
-  },
-  {
-    title: 'Make real impact',
-    text: 'Bring your skills and enthusiasm to solutions that empower learners.',
-    Icon: Lightbulb,
-  },
-  {
-    title: 'Join a creative team',
-    text: 'Collaborate with designers, developers, and learning experts at JFKC.',
-    Icon: Users,
-  },
+const reasons = [
+  { title: 'Shape learning', text: 'Build experiences that change how people grow at work and in education.' },
+  { title: 'Empower enterprises', text: 'Help organisations move forward on their digital transformation journey.' },
+  { title: 'Make real impact', text: 'Bring your skills and enthusiasm to solutions that empower learners.' },
+  { title: 'Join a creative team', text: 'Work with designers, developers and learning experts at JFKC.' },
 ];
 
-const Career = () => {
-  return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-100 via-orange-50 to-slate-50 font-[family-name:var(--font-display)]">
-      <SEO {...seo.career} />
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0c1220] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pb-24">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.2),transparent_55%)]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-4 text-xs font-bold tracking-[0.22em] text-orange-400 uppercase">
-            Careers
-          </p>
-          <h1 className="max-w-3xl text-4xl tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12]">
-            Careers at <span className="text-orange-400">JF Knowledge Centre</span>
+const Career = () => (
+  <main className="bg-white">
+    <SEO {...seo.career} />
+    <section className="bg-[#0A0A12] pt-24 pb-16 text-white sm:pt-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <nav aria-label="Breadcrumb" className="text-xs text-white/70">
+            <Link to="/" className="hover:text-white">Home</Link> · Careers
+          </nav>
+          <p className="mt-5 text-xs font-bold tracking-[0.18em] text-[#FDBA74] uppercase">Careers</p>
+          <h1 className="mt-3 text-[2rem] leading-[1.15] font-medium sm:text-[2.7rem] lg:text-[3.125rem] lg:leading-[3.5625rem]">
+            Careers at JF Knowledge Centre
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Are you passionate about shaping the future of learning? Explore exciting
-            career opportunities at JF Knowledge Centre.
+          <p className="mt-4 max-w-xl text-[1.03125rem] leading-7 text-white/80">
+            Passionate about shaping the future of learning? Explore career opportunities at JFKC.
           </p>
-        </div>
-      </section>
-
-      {/* Main story */}
-      <section className="relative py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
-          <div className="lg:col-span-6">
-            <p className="mb-3 text-xs font-bold tracking-[0.2em] text-orange-500 uppercase">
-              Why join JFKC
-            </p>
-            <h2 className="text-3xl tracking-tight text-slate-900 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
-              Empower enterprises through the power of{' '}
-              <span className="text-orange-500">knowledge</span>
-            </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 sm:text-[1.05rem]">
-              <p>
-                At JF Knowledge Centre, our endeavor is to empower enterprises in their
-                digital transformation journey through the transformative power of
-                knowledge.
-              </p>
-              <p>
-                Explore exciting career opportunities where your skills and enthusiasm
-                can make a real impact. Join us in creating innovative learning solutions
-                that empower learners.
-              </p>
-            </div>
-
-            <Link
-              to="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-orange-500 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-orange-400"
-            >
-              Get in touch
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="relative lg:col-span-6">
-            <div
-              className="pointer-events-none absolute -bottom-4 -right-4 h-full w-full rounded-[2rem] bg-orange-200/50 sm:-bottom-5 sm:-right-5"
-              aria-hidden="true"
-            />
-            <div className="relative aspect-[4/3] max-h-[420px] overflow-hidden rounded-[2rem] ring-1 ring-orange-200/60">
-              <img
-                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1400&auto=format&fit=crop"
-                alt="JFKC team collaborating on learning solutions"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-            </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button href="#roles" trackLabel="See open roles" trackSection="career">See open roles →</Button>
+            <Button href={`mailto:${EMAIL}`} variant="ghost" trackLabel="Send your CV" trackSection="career">Send your CV</Button>
           </div>
         </div>
-      </section>
+        <Scene className="h-64 rounded-3xl" label="JFKC team at work in the Seattle office" />
+      </div>
+    </section>
 
-      {/* Highlights */}
-      <section className="relative border-y border-slate-200/80 bg-white/60 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="text-3xl tracking-tight text-slate-900 sm:text-4xl">
-              What you&apos;ll be part of
-            </h2>
-            <p className="mt-3 text-base text-slate-500">
-              A place where passion for learning meets real-world impact.
-            </p>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {highlights.map(({ title, text, Icon }) => (
-              <div key={title}>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500 text-white">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 text-lg font-bold tracking-tight text-slate-900">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
-              </div>
-            ))}
-          </div>
+    <section className="py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="text-xs font-bold tracking-[0.18em] text-[#F97316] uppercase">Why join JFKC</p>
+        <h2 className="mt-2 text-[1.7rem] font-semibold sm:text-[2.125rem]">What you’ll be part of</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {reasons.map((item) => (
+            <article key={item.title} className="rounded-2xl border border-[#E2E8F0] p-5">
+              <h3 className="text-[17px] font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#475569]">{item.text}</p>
+            </article>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <CTA />
-    </main>
-  );
-};
+    <section id="roles" className="bg-[#FFF7ED] py-16">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 className="text-[1.7rem] font-semibold sm:text-[2.125rem]">Open roles</h2>
+        <p className="mt-4 rounded-2xl border border-dashed border-[#FDBA74] bg-white p-5 text-sm leading-6">
+          Open roles are not listed yet. Each role will appear here as a card with title, team, location and type once JFKC confirms them. <ConfirmNote>[to confirm: current openings + careers email]</ConfirmNote>
+        </p>
+        <p className="mt-4 text-sm text-[#475569]">
+          Until then, write to <a className="font-semibold text-[#EA580C]" href={`mailto:${EMAIL}`}>{EMAIL}</a>, call {PHONE_IN.display} or {PHONE_US.display}.
+        </p>
+      </div>
+    </section>
+    <ClosingBand title="Don’t see your role? Get in touch." primary="Get in touch" primaryTo="/contact" />
+  </main>
+);
 
 export default Career;

@@ -28,7 +28,7 @@ export function GoalPlanner() {
   };
 
   return (
-    <div className="glass rounded-3xl p-5 text-white">
+    <div className="rounded-3xl border border-white/10 bg-[#111] p-5 text-white">
       <div>
         <p className="text-xs font-semibold tracking-[0.16em] text-[#FDBA74] uppercase">Ask the core · AI drafts, our specialists review</p>
         <form onSubmit={submit} className="mt-4">

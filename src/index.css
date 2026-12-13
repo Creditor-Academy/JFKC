@@ -557,6 +557,41 @@ code {
   position: relative;
 }
 
+.pillar-viewport {
+  perspective: 1600px;
+  height: 560px;
+}
+
+.pillar-slot {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 230px;
+  height: 460px;
+  margin-left: -115px;
+  overflow: hidden;
+  border: 1px solid #f97316;
+  background: #111;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 700ms ease, box-shadow 300ms ease;
+}
+
+.pillar-slot-hot {
+  box-shadow: 0 18px 36px rgba(249, 115, 22, 0.35);
+}
+
+.pillar-reflect {
+  transform: scaleY(-1) translateY(70px);
+  opacity: 0.28;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar-slot {
+    transition: none;
+  }
+}
+
 .bento {
   display: grid;
   gap: 0.75rem;

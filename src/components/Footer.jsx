@@ -6,7 +6,7 @@ import { track } from '../lib/track';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0A0A12] text-white">
+    <footer className="border-t border-[#F97316] bg-[#0B0B0C] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <div className="inline-flex rounded-xl bg-white px-3 py-2">

@@ -30,7 +30,7 @@ export function GoalPlanner() {
   return (
     <div className="glass rounded-3xl p-5 text-white">
       <div>
-        <p className="text-xs font-semibold tracking-[0.16em] text-[#FDBA74] uppercase">Ask the core</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-[#FDBA74] uppercase">Ask the core · AI drafts, our specialists review</p>
         <form onSubmit={submit} className="mt-4">
           <label htmlFor="goal-planner" className="text-sm font-medium">What do you need to get done?</label>
           <input
@@ -45,8 +45,8 @@ export function GoalPlanner() {
             Build a plan
           </button>
         </form>
-        <div className="mt-4 min-h-40" aria-live="polite">
-          {working ? <p className="text-sm text-[#FDBA74]">Matching your goal to published services…</p> : null}
+        <div className="mt-4 min-h-16" aria-live="polite">
+          {working ? <p className="text-sm text-[#FDBA74]">Matching your goal. AI drafts the path. Our specialists review it.</p> : null}
           {plan ? (
             <>
               <p className="text-sm text-white/80">Guidance for “{plan.goal}”. Not a quote.</p>

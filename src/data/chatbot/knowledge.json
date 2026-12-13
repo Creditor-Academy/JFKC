@@ -88,7 +88,7 @@
     {
       "id": "bookkeeping",
       "title": "Bookkeeping and Accounting",
-      "questions": ["bookkeeping and accounting", "cpa bookkeeping", "do you do the books", "outsourced accounting", "monthly bookkeeping", "bookkeeping service"],
+      "questions": ["bookkeeping and accounting", "cpa bookkeeping", "do you do the books", "outsourced accounting", "monthly bookkeeping", "bookkeeping service", "do you do bank reconciliation", "do you reconcile the bank accounts", "payables and receivables"],
       "answer": "Bookkeeping & Accounting includes monthly bookkeeping, payables and receivables, bank reconciliations, financial reporting, and year-end support. The page stays at /services/cpa-bookkeeping.",
       "links": [{ "label": "Bookkeeping & Accounting", "to": "/services/cpa-bookkeeping" }]
     },
@@ -326,7 +326,7 @@
     {
       "id": "consultation",
       "title": "Free consultation",
-      "questions": ["book a free consultation", "talk to a specialist", "how do we start", "request a call", "no obligation consultation"],
+      "questions": ["book a free consultation", "talk to a specialist", "how do we start", "how do i get started", "request a call", "no obligation consultation"],
       "answer": "Book a free consultation. Share your name, phone, work email, and company. We reply within 1 business day. A specialist replies. This is not a call centre.",
       "links": [{ "label": "Book a free consultation", "to": "/contact#consult" }]
     },

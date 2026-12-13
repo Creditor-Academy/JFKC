@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { getServiceBySlug, services } from '../data/services';
 import { serviceExtras } from '../data/serviceExtras';
@@ -6,10 +7,25 @@ import SEO from '../components/SEO';
 import { getServiceSeo } from '../data/seo';
 import { faqSchemaFromItems, serviceSchema } from '../data/schema';
 import { MockScreen } from '../components/visuals/MockScreen';
+import { StockPhoto } from '../components/visuals/StockPhoto';
 import { SERVICE_TOOL, ToolGate } from '../components/tools/ToolGate';
 import { ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from '../components/site/Blocks';
 import { PageHero, reassuranceChips } from '../components/site/PageHero';
 import { HowWeUseAi } from '../components/ai/HowWeUseAi';
+import { AiProcess } from '../components/ai/AiProcess';
+import { SavingsEstimator } from '../components/ai/SavingsEstimator';
+import { AssistantCard } from '../components/chat/AssistantCard';
+import { getAssistant } from '../data/assistants';
+import { usePageAssistant } from '../components/site/AssistantContext';
+
+const BOOK_PHOTOS = ['books-meeting', 'books-team', 'books-review'];
+
+function Frame({ slug, photo, title, kind, alt }) {
+  if (slug === 'cpa-bookkeeping') {
+    return <StockPhoto name={photo} alt={alt || `${title}. Professionals at work.`} sizes="(min-width: 1024px) 360px, 100vw" />;
+  }
+  return <MockScreen kind={kind} title={title} />;
+}
 
 const formOptions = [
   ...serviceOrder.map((slug) => serviceNavLabel(services.find((item) => item.slug === slug))),
@@ -20,6 +36,12 @@ const ServiceDetail = () => {
   const { slug } = useParams();
   const service = getServiceBySlug(slug);
   const extra = serviceExtras[slug];
+  const assistant = getAssistant(slug);
+  const { setPageAssistant } = usePageAssistant();
+  useEffect(() => {
+    setPageAssistant(assistant);
+    return () => setPageAssistant(null);
+  }, [assistant, setPageAssistant]);
   if (!service || !extra) return <Navigate to="/services" replace />;
 
   const label = serviceNavLabel(service);
@@ -42,7 +64,19 @@ const ServiceDetail = () => {
       <PageHero
         eyebrow={label}
         title={service.headline}
-        lead={`${service.lead} Free consultation, no obligation.`}
+        lead={slug === 'cpa-bookkeeping'
+          ? `${service.lead} Do more with fewer manual hours: AI automation plus expert human review. Free consultation, no obligation.`
+          : `${service.lead} Free consultation, no obligation.`}
+        visual={slug === 'cpa-bookkeeping' ? (
+          <StockPhoto
+            name="books-meeting"
+            priority
+            overlay
+            alt="Professionals reviewing figures around a meeting table"
+            className="rounded-[1.4rem] shadow-2xl ring-1 ring-white/10"
+            sizes="(min-width: 1024px) 560px, 100vw"
+          />
+        ) : undefined}
         slot={`service.${slug}.hero`}
         crumbs={[
           { label: 'Home', to: '/' },
@@ -66,11 +100,19 @@ const ServiceDetail = () => {
           <CtaRow text="Want to know if this fits your team?" label="Talk to our Specialist" section={slug} />
         </div>
         <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-sm ring-1 ring-slate-200">
-          <MockScreen kind="course" title={label} />
+          <Frame slug={slug} photo="books-team" title={label} kind="course" alt="Colleagues in an office holding folders" />
         </div>
       </section>
 
       <HowWeUseAi slug={slug} />
+
+      {slug === 'cpa-bookkeeping' ? (
+        <>
+          <AiProcess />
+          <SavingsEstimator />
+          <AssistantCard assistant={assistant} />
+        </>
+      ) : null}
 
       <section className="bg-[#FFF7ED]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -87,7 +129,7 @@ const ServiceDetail = () => {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {extra.capabilities.map(([title, text], index) => (
             <article key={title} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-              <MockScreen kind={index % 2 === 0 ? 'dashboard' : 'course'} title={title} />
+              <Frame slug={slug} photo={BOOK_PHOTOS[index % BOOK_PHOTOS.length]} title={title} kind={index % 2 === 0 ? 'dashboard' : 'course'} />
               <div className="p-4">
                 <h3 className="font-semibold text-[#0A0A12]">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{text}</p>
@@ -104,7 +146,7 @@ const ServiceDetail = () => {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {extra.process.map(([title, text], index) => (
               <li key={title} className="overflow-hidden rounded-2xl bg-white ring-1 ring-orange-100">
-                <MockScreen kind="portal" title={title} />
+                <Frame slug={slug} photo={BOOK_PHOTOS[index % BOOK_PHOTOS.length]} title={title} kind="portal" />
                 <div className="p-4">
                   <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
                   <h3 className="mt-1 font-semibold text-[#0A0A12]">{title}</h3>
@@ -129,7 +171,7 @@ const ServiceDetail = () => {
             ))}
           </ul>
           <div className="mt-6 overflow-hidden rounded-2xl">
-            <MockScreen kind="books" title={checklist.title} />
+            <Frame slug={slug} photo="books-meeting" title={checklist.title} kind="books" />
           </div>
         </div>
         {aside ? (
@@ -157,7 +199,7 @@ const ServiceDetail = () => {
               </ul>
             </div>
             <div className="overflow-hidden rounded-2xl">
-              <MockScreen kind="people" title={why.title} />
+              <Frame slug={slug} photo="books-review" title={why.title} kind="people" alt="Two colleagues reviewing notes together" />
             </div>
           </div>
         </section>

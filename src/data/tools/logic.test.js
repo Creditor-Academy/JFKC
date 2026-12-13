@@ -6,6 +6,7 @@ import {
   bookkeepingHealth,
   courseOutline,
   deliveryFit,
+  estimateSavings,
   hiringBrief,
   lmsFit,
   localizationScope,
@@ -100,6 +101,20 @@ test('goal planner maps words to published services', () => {
   assert.equal(blank.picks[0].to, '/services/content-design');
   assert.ok(blank.picks.length <= 3);
   assert.doesNotMatch(JSON.stringify(books), /\$|₹|guarantee/i);
+});
+
+test('savings estimator uses only the numbers entered', () => {
+  const result = estimateSavings({ people: 3, hoursPerWeek: 20, hourlyCost: 500, automatableShare: 0.4 });
+  assert.equal(result.hoursSavedWeek, 24);
+  assert.ok(Math.abs(result.hoursSavedMonth - 104) < 0.001);
+  assert.equal(result.fte, 0.6);
+  assert.equal(result.afterHoursWeek, 36);
+  assert.equal(result.monthlySaving, result.hoursSavedMonth * 500);
+  assert.equal(result.annualSaving, 24 * 52 * 500);
+  assert.equal(estimateSavings({ people: 2, hoursPerWeek: 10, hourlyCost: 1, automatableShare: 0.01 }).automatableShare, 0.1);
+  assert.equal(estimateSavings({ people: 2, hoursPerWeek: 10, hourlyCost: 1, automatableShare: 0.99 }).automatableShare, 0.8);
+  assert.equal(estimateSavings({ people: -4, hoursPerWeek: 10, hourlyCost: 1, automatableShare: 0.4 }).beforeHoursWeek, 0);
+  assert.doesNotMatch(JSON.stringify(result), /client|guarantee|case study/i);
 });
 
 test('delivery fit picks a published format', () => {

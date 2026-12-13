@@ -127,7 +127,19 @@ export function buildIndex(knowledge) {
   return { idf, vectors };
 }
 
-export function matchQuery(query, index, threshold = CONFIDENCE_THRESHOLD) {
+export function matchQuery(query, index, threshold = CONFIDENCE_THRESHOLD, options = {}) {
+  if (threshold && typeof threshold === 'object') {
+    options = threshold;
+    threshold = CONFIDENCE_THRESHOLD;
+  }
+  const boostIds = new Set(options.boostIds || []);
+  const boost = options.boost ?? 0.2;
+  const generalIds = new Set([
+    'pricing', 'whatsapp', 'phones', 'email', 'hours', 'hours-india', 'hours-us',
+    'consultation', 'reply-time', 'office-india', 'office-seattle', 'careers',
+    'linkedin', 'onsite-support', 'contact-page', 'india-phone', 'us-phone',
+    'free-ai-audit', 'start-date',
+  ]);
   const queryTokens = tokens(query);
   const queryNorm = normalize(query);
   if (!queryTokens.length || !index?.vectors?.length) {
@@ -145,6 +157,7 @@ export function matchQuery(query, index, threshold = CONFIDENCE_THRESHOLD) {
   let best = null;
   let bestScore = 0;
   let second = 0;
+  const scored = [];
 
   for (const doc of index.vectors) {
     let dot = 0;
@@ -161,12 +174,29 @@ export function matchQuery(query, index, threshold = CONFIDENCE_THRESHOLD) {
         }
       }
     }
+    scored.push({ intent: doc.intent, score });
     if (score > bestScore) {
       second = bestScore;
       bestScore = score;
       best = doc.intent;
     } else if (score > second) {
       second = score;
+    }
+  }
+
+  if (boostIds.size && best && !generalIds.has(best.id)) {
+    let boosted = null;
+    let boostedScore = 0;
+    for (const item of scored) {
+      if (boostIds.has(item.intent.id) && item.score > boostedScore) {
+        boosted = item.intent;
+        boostedScore = item.score;
+      }
+    }
+    if (boosted && boosted.id !== best.id && boostedScore + boost >= bestScore) {
+      second = bestScore;
+      best = boosted;
+      bestScore = boostedScore + boost;
     }
   }
 

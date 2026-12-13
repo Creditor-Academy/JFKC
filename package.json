@@ -10,7 +10,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "check-routes": "node scripts/check-routes.mjs",
-    "test": "node --test src/data/chatbot/match.test.js src/data/tools/logic.test.js"
+    "test": "node --test src/data/chatbot/match.test.js src/data/chatbot/assistant.test.js src/data/tools/logic.test.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

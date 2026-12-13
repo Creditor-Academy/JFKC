@@ -271,6 +271,37 @@ export function recommendPlan(goal = '') {
   };
 }
 
+function clamp(value, min, max) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return min;
+  return Math.min(max, Math.max(min, number));
+}
+
+export function estimateSavings({
+  people = 1,
+  hoursPerWeek = 0,
+  hourlyCost = 0,
+  automatableShare = 0.4,
+} = {}) {
+  const headcount = clamp(people, 0, 10000);
+  const hours = clamp(hoursPerWeek, 0, 168);
+  const rate = clamp(hourlyCost, 0, 1e9);
+  const share = clamp(automatableShare, 0.1, 0.8);
+  const beforeHoursWeek = headcount * hours;
+  const hoursSavedWeek = beforeHoursWeek * share;
+  const hoursSavedMonth = hoursSavedWeek * (52 / 12);
+  return {
+    automatableShare: share,
+    beforeHoursWeek,
+    afterHoursWeek: beforeHoursWeek - hoursSavedWeek,
+    hoursSavedWeek,
+    hoursSavedMonth,
+    fte: hoursSavedWeek / 40,
+    monthlySaving: hoursSavedMonth * rate,
+    annualSaving: hoursSavedWeek * 52 * rate,
+  };
+}
+
 export function deliveryFit({ setting = 'desk', live = false, practice = false } = {}) {
   let format = 'elearning';
   let note = 'Self-paced eLearning fits when people can learn at a desk or on a phone.';

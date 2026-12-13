@@ -2,8 +2,8 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import FloatingContact from './components/FloatingContact';
-import ChatLauncher from './components/chat/ChatLauncher';
+import { ActionDock } from './components/site/ActionDock';
+import { AssistantProvider } from './components/site/AssistantContext';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -26,7 +26,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 
 export function AppShell() {
   return (
-    <>
+    <AssistantProvider>
       <Navbar />
       <Suspense
         fallback={
@@ -57,11 +57,8 @@ export function AppShell() {
         </Routes>
       </Suspense>
       <Footer />
-      <div className="fixed right-4 bottom-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2">
-        <ChatLauncher />
-        <FloatingContact />
-      </div>
-    </>
+      <ActionDock />
+    </AssistantProvider>
   );
 }
 

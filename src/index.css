@@ -29,6 +29,16 @@ body {
   font-family: var(--font-display);
 }
 
+.estimate-bar {
+  transition: width 700ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estimate-bar {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .mock-screen__glow {
     animation: mock-glow 12s ease-in-out infinite;

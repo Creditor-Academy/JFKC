@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
+import ChatLauncher from './components/chat/ChatLauncher';
 import { ActiveVideoProvider } from './components/media/VideoSlot';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -57,7 +58,10 @@ export function AppShell() {
         </Routes>
       </Suspense>
       <Footer />
-      <FloatingContact />
+      <div className="fixed right-4 bottom-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2">
+        <ChatLauncher />
+        <FloatingContact />
+      </div>
     </ActiveVideoProvider>
   );
 }

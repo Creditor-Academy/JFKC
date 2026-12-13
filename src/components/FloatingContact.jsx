@@ -5,7 +5,7 @@ import { track } from '../lib/track';
 const FloatingContact = () => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2">
+    <div className="flex flex-col items-end gap-2">
       {open ? (
         <div className="mb-1 w-56 rounded-2xl bg-white p-2 text-sm shadow-xl ring-1 ring-slate-200">
           <a

@@ -9,9 +9,6 @@ const PHOTOS = {
   'digital-marketing': 'tile-brand',
 };
 
-const DEPTH = [80, 28, -12, -48];
-const SCALE = [1.08, 1.02, 0.96, 0.9];
-
 function PillarBox({ pillar, compact = false }) {
   return (
     <span className={`solid-box ${compact ? 'solid-box-mini' : ''}`}>
@@ -38,6 +35,7 @@ function Lintel({ compact = false }) {
   return (
     <div className={`solid-lintel ${compact ? 'solid-lintel-mini' : ''}`}>
       <div className="solid-lintel-top" aria-hidden="true" />
+      {!compact ? <div className="solid-lintel-under" aria-hidden="true" /> : null}
       <div className="solid-lintel-face">JFKC</div>
     </div>
   );
@@ -61,23 +59,20 @@ export function PillarRing() {
         <div className="solid-scene hidden min-w-0 md:block">
           <div className="solid-stage">
             <div className="solid-world">
-              <Lintel />
               <div className="solid-row">
-                {PILLARS.map((pillar, index) => (
-                  <Link
-                    key={pillar.slug}
-                    to={pillar.to}
-                    className="solid-link"
-                    style={{ '--z': `${DEPTH[index]}px`, '--s': SCALE[index] }}
-                    aria-label={pillar.name}
-                  >
+                {PILLARS.map((pillar) => (
+                  <Link key={pillar.slug} to={pillar.to} className="solid-link" aria-label={pillar.name}>
                     <PillarBox pillar={pillar} />
                   </Link>
                 ))}
               </div>
+              <Lintel />
             </div>
           </div>
           <div className="solid-floor" aria-hidden="true">
+            <div className="solid-pools">
+              {PILLARS.map((pillar) => <span key={`${pillar.slug}-glow`} />)}
+            </div>
             <div className="solid-reflect">
               {PILLARS.map((pillar) => (
                 <div key={`${pillar.slug}-r`} className="solid-reflect-col">

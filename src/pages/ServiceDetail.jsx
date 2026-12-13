@@ -9,6 +9,7 @@ import { MockScreen } from '../components/visuals/MockScreen';
 import { SERVICE_TOOL, ToolGate } from '../components/tools/ToolGate';
 import { ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from '../components/site/Blocks';
 import { PageHero, reassuranceChips } from '../components/site/PageHero';
+import { HowWeUseAi } from '../components/ai/HowWeUseAi';
 
 const formOptions = [
   ...serviceOrder.map((slug) => serviceNavLabel(services.find((item) => item.slug === slug))),
@@ -68,6 +69,8 @@ const ServiceDetail = () => {
           <MockScreen kind="course" title={label} />
         </div>
       </section>
+
+      <HowWeUseAi slug={slug} />
 
       <section className="bg-[#FFF7ED]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

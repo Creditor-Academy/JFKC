@@ -341,7 +341,7 @@ export function LeadForm({
   );
 }
 
-export function FreeAiAudit({ title, text, points, posterSlot, section }) {
+export function FreeAiAudit({ title, text, points, section }) {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
       <div>

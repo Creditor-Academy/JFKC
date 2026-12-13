@@ -1,3 +1,5 @@
+import { AiMesh } from './AiMesh';
+
 const LOOKS = {
   course: ['#1F2937', '#F97316', 'Lesson'],
   dashboard: ['#0F172A', '#FB923C', 'Progress'],
@@ -12,6 +14,7 @@ export function MockScreen({ kind = 'course', title = '', className = '' }) {
   const [base, accent, label] = LOOKS[kind] || LOOKS.course;
   return (
     <div className={`mock-screen relative aspect-video overflow-hidden ${className}`} style={{ background: base }}>
+      <AiMesh className="opacity-70" />
       <div
         className="mock-screen__glow pointer-events-none absolute -top-8 -right-8 h-40 w-40 rounded-full opacity-80"
         style={{ background: accent }}

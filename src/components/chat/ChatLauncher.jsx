@@ -23,7 +23,7 @@ const ChatLauncher = () => {
       {open && Panel ? <Panel onClose={() => setOpen(false)} /> : null}
       <button
         type="button"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0A0A12] px-4 text-sm font-semibold text-white shadow-lg ring-1 ring-white/10 hover:bg-[#1F2937]"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0A0A12] px-4 text-sm font-semibold text-white shadow-[0_0_24px_rgba(249,115,22,0.45)] ring-1 ring-[#F97316]/40 hover:bg-[#1F2937]"
         aria-expanded={open}
         aria-controls="jfkc-chat-panel"
         onClick={toggle}

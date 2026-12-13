@@ -237,6 +237,40 @@ export function lmsFit({ learners = '', scorm = false, xapi = false, haveLms = '
   return { items, guidance: true };
 }
 
+const PLAN_RULES = [
+  { test: /book|account|cpa|invoice|reconcil|finance|ledger/, name: 'Bookkeeping & Accounting', to: '/services/cpa-bookkeeping', why: 'Monthly books, with AI-assisted capture and a Chartered Accountant review.' },
+  { test: /hire|recruit|staff|talent|role|candidate/, name: 'Recruitment & Staffing', to: '/services/recruitment-staffing', why: 'A brief, then screened candidates for permanent, contract, or staff augmentation.' },
+  { test: /translat|locali|language|voice-?over|subtitle/, name: 'Translation & Localization', to: '/services/data-translation-localization', why: 'Multiple languages. Ask us about yours. Scope covers courses, on-screen text, and voice-over when needed.' },
+  { test: /seo|marketing|campaign|search|social/, name: 'Digital Marketing', to: '/services/digital-marketing', why: 'Search, social, and content, scoped to one goal. Rankings are not guaranteed.' },
+  { test: /laptop|amc|hardware|asset|helpdesk|server/, name: 'IT Assets & AMC', to: '/services/it-assets-amc', why: 'Hardware, software, websites, and a helpdesk. On-site and remote, depending on location.' },
+  { test: /lms|scorm|xapi|portal|athena/, name: 'Learning Technology', to: '/learning-technology', why: 'LMS or LXP fit, including SCORM or xAPI, or Athena if you need a platform.' },
+  { test: /game|vr|scenario|immersive|branch/, name: 'Immersive Learning', to: '/immersive-learning', why: 'Scenarios, games, or branching practice when the skill has to be applied.' },
+  { test: /compliance|onboard|leadership|module|soft skill/, name: 'Training Modules', to: '/training-modules', why: 'A module theme such as onboarding, compliance, or leadership.' },
+  { test: /course|elearn|lesson|curriculum|storyboard|training|learn/, name: 'Content & Design', to: '/services/content-design', why: 'Instructional design for ILT, VILT, eLearning, or a blend.' },
+];
+
+export function recommendPlan(goal = '') {
+  const text = String(goal).toLowerCase();
+  const picks = [];
+  for (const rule of PLAN_RULES) {
+    if (rule.test.test(text) && !picks.some((item) => item.to === rule.to)) {
+      picks.push({ name: rule.name, to: rule.to, why: rule.why });
+    }
+  }
+  if (!picks.length) {
+    picks.push({
+      name: 'Content & Design',
+      to: '/services/content-design',
+      why: 'Start with the learning goal, the audience, and the format. A consultation narrows it.',
+    });
+  }
+  return {
+    goal: String(goal).trim() || 'your goal',
+    picks: picks.slice(0, 3),
+    guidance: true,
+  };
+}
+
 export function deliveryFit({ setting = 'desk', live = false, practice = false } = {}) {
   let format = 'elearning';
   let note = 'Self-paced eLearning fits when people can learn at a desk or on a phone.';

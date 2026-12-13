@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   amcChecklist,
+  recommendPlan,
   bookkeepingHealth,
   courseOutline,
   deliveryFit,
@@ -88,6 +89,17 @@ test('LMS fit does not price by learners', () => {
   assert.match(withLms.items.join(' '), /does not price/);
   const without = lmsFit({ haveLms: 'no' });
   assert.match(without.items.join(' '), /Athena/);
+});
+
+test('goal planner maps words to published services', () => {
+  const books = recommendPlan('monthly books and invoices');
+  assert.equal(books.picks[0].name, 'Bookkeeping & Accounting');
+  const hire = recommendPlan('hire a designer');
+  assert.equal(hire.picks[0].to, '/services/recruitment-staffing');
+  const blank = recommendPlan('   ');
+  assert.equal(blank.picks[0].to, '/services/content-design');
+  assert.ok(blank.picks.length <= 3);
+  assert.doesNotMatch(JSON.stringify(books), /\$|₹|guarantee/i);
 });
 
 test('delivery fit picks a published format', () => {

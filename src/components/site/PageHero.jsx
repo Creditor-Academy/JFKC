@@ -1,19 +1,22 @@
 import { Link } from 'react-router-dom';
 import { MockScreen } from '../visuals/MockScreen';
+import { AiMesh } from '../visuals/AiMesh';
 import { Button } from './Blocks';
 
 export function PageHero({
   eyebrow,
   title,
   lead,
+  visual,
   crumbs = [],
   primary,
   secondary,
   chips = [],
 }) {
   return (
-    <section className="bg-[#0A0A12] text-white">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
+    <section className="relative overflow-hidden bg-[#0A0A12] text-white">
+      <AiMesh className="opacity-80" />
+      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
         <div>
           {crumbs.length ? (
             <p className="mb-4 text-sm text-white/60">
@@ -49,8 +52,12 @@ export function PageHero({
             ) : null}
           </div>
         </div>
-        <div className="overflow-hidden rounded-[1.4rem] shadow-2xl ring-1 ring-white/10">
-          <MockScreen kind="course" title={typeof eyebrow === 'string' ? eyebrow : ''} />
+        <div className="relative">
+          {visual || (
+            <div className="overflow-hidden rounded-[1.4rem] shadow-2xl ring-1 ring-white/10">
+              <MockScreen kind="course" title={typeof eyebrow === 'string' ? eyebrow : ''} />
+            </div>
+          )}
         </div>
       </div>
       {chips.length ? (

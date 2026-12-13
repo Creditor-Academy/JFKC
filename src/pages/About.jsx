@@ -32,7 +32,7 @@ const About = () => (
         </p>
       </div>
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
-        {guides.map(([slot, title, text]) => (
+        {guides.map(([, title, text]) => (
           <article key={title} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
             <MockScreen kind="course" title={title} />
             <div className="p-4">

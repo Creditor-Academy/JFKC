@@ -7,6 +7,7 @@ import { MockScreen } from '../visuals/MockScreen';
 import { OFFERING_TOOL, ToolGate } from '../tools/ToolGate';
 import { ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from './Blocks';
 import { PageHero, reassuranceChips } from './PageHero';
+import { HowWeUseAi } from '../ai/HowWeUseAi';
 
 const formOptions = [
   ...serviceOrder.map((slug) => serviceNavLabel(services.find((item) => item.slug === slug))),
@@ -56,6 +57,7 @@ export default function OfferingPage({
         </div>
         <CtaRow text="Want a recommendation for your learners?" label="Get a recommendation" section={seoKey} />
       </section>
+      <HowWeUseAi slug={seoKey} />
       <section className="bg-[#FFF7ED]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <SectionIntro eyebrow="Try it yourself" title="A live demo" text="It runs in the browser. The result is guidance, not a score you can quote." />

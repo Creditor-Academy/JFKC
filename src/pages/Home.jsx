@@ -7,6 +7,8 @@ import SEO from '../components/SEO';
 import { seo } from '../data/seo';
 import { faqSchemaFromItems, organizationSchema } from '../data/schema';
 import { MockScreen } from '../components/visuals/MockScreen';
+import { AiBadge } from '../components/visuals/AiMesh';
+import { GoalPlanner } from '../components/ai/GoalPlanner';
 import { Button, ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
 
@@ -88,7 +90,8 @@ const Home = () => {
       <PageHero
         eyebrow="Custom eLearning · Training · Athena LMS"
         title={<>Custom eLearning Development Company <span className="text-[#F97316]">in India</span></>}
-        lead="Training your people finish and use. We design, build and deliver eLearning, instructor-led and immersive training, power it with Athena, our own AI-powered LMS, and support your business with talent, IT, finance and marketing services."
+        lead="JFKC uses AI across learning and the services around it, and people still check the work. Type a goal and see which published services fit. Pricing is a custom quote."
+        visual={<GoalPlanner />}
         slot="home.hero"
         primary={{ label: 'Book a free consultation', href: '#consult', params: { label: 'Book a free consultation', section: 'home-hero' } }}
         secondary={{ label: 'See sample types', href: '#samples', params: { label: 'See sample types', section: 'home-hero' } }}
@@ -123,6 +126,7 @@ const Home = () => {
               <div className="flex flex-1 flex-col p-4">
                 <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
                 <h3 className="mt-1 font-semibold text-[#0A0A12]">{serviceNavLabel(service)}</h3>
+                <AiBadge className="mt-2" />
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-[#475569]">{service.text}</p>
                 <Link to={`/services/${service.slug}`} className="mt-3 text-sm font-semibold text-[#F97316]">Explore</Link>
               </div>

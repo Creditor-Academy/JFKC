@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { getServiceBySlug, services } from '../data/services';
 import { serviceExtras } from '../data/serviceExtras';
@@ -13,6 +13,8 @@ import { ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } fro
 import { PageHero, reassuranceChips } from '../components/site/PageHero';
 import { HowWeUseAi } from '../components/ai/HowWeUseAi';
 import { AiProcess } from '../components/ai/AiProcess';
+
+const BookkeepingDemo = lazy(() => import('../components/demo/BookkeepingDemo.jsx'));
 import { SavingsEstimator } from '../components/ai/SavingsEstimator';
 import { AssistantCard } from '../components/chat/AssistantCard';
 import { getAssistant } from '../data/assistants';
@@ -109,6 +111,9 @@ const ServiceDetail = () => {
       {slug === 'cpa-bookkeeping' ? (
         <>
           <AiProcess />
+          <Suspense fallback={<div className="mx-auto min-h-[52rem] max-w-7xl px-4" role="status"><span className="sr-only">Loading the sample demo</span></div>}>
+            <BookkeepingDemo />
+          </Suspense>
           <SavingsEstimator />
           <AssistantCard assistant={assistant} />
         </>

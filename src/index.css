@@ -33,9 +33,33 @@ body {
   transition: width 700ms ease;
 }
 
+@keyframes demo-scan {
+  from { transform: translateY(-120%); }
+  to { transform: translateY(280%); }
+}
+
+.demo-scan {
+  animation: demo-scan 1.1s ease-in-out infinite;
+}
+
+.demo-connector {
+  transform-origin: left center;
+  animation: demo-draw 0.55s ease forwards;
+}
+
+@keyframes demo-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .estimate-bar {
     transition: none;
+  }
+
+  .demo-scan,
+  .demo-connector {
+    animation: none;
   }
 }
 

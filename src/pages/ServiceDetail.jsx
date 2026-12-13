@@ -13,12 +13,11 @@ import { ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } fro
 import { PageHero, reassuranceChips } from '../components/site/PageHero';
 import { HowWeUseAi } from '../components/ai/HowWeUseAi';
 import { AiProcess } from '../components/ai/AiProcess';
-
-const BookkeepingDemo = lazy(() => import('../components/demo/BookkeepingDemo.jsx'));
 import { SavingsEstimator } from '../components/ai/SavingsEstimator';
 import { AssistantCard } from '../components/chat/AssistantCard';
 import { getAssistant } from '../data/assistants';
 import { usePageAssistant } from '../components/site/AssistantContext';
+import { pillarBySlug } from '../data/pillars';
 
 const BOOK_PHOTOS = ['books-meeting', 'books-team', 'books-review'];
 
@@ -44,6 +43,7 @@ const ServiceDetail = () => {
     setPageAssistant(assistant);
     return () => setPageAssistant(null);
   }, [assistant, setPageAssistant]);
+  if (pillarBySlug[slug]) return <Navigate to={pillarBySlug[slug].to} replace />;
   if (!service || !extra) return <Navigate to="/services" replace />;
 
   const label = serviceNavLabel(service);

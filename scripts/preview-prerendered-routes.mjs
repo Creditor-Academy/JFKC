@@ -27,6 +27,10 @@ const LEGACY_REDIRECTS = [
   [/^\/careers$/, '/career'],
   [/^\/careers\/.+/, '/career'],
   [/^\/product_detail\/.+/, '/products'],
+  [/^\/services\/elearning-digital-innovation\/?$/, '/elearning-digital-innovation'],
+  [/^\/services\/cpa-bookkeeping\/?$/, '/bookkeeping-accounting-cpa'],
+  [/^\/services\/recruitment-staffing\/?$/, '/staff-augmentation-payroll'],
+  [/^\/services\/digital-marketing\/?$/, '/digital-marketing-web-brand'],
 ]
 
 const legacyTarget = (pathname) => {

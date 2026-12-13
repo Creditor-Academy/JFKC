@@ -1,8 +1,8 @@
 export const seo = {
   home: {
-    title: 'Custom eLearning Company in India | JF Knowledge Centre',
+    title: 'AI Adoption and Technology | JF Knowledge Centre',
     description:
-      'JF Knowledge Centre builds custom eLearning, instructional design, immersive learning and LMS solutions for corporate teams in India and worldwide.',
+      'JF Knowledge Centre builds custom AI-enabled products and solutions that help organisations improve their workforce and their costs, with expert review.',
     keywords:
       'JF Knowledge Centre, e-learning solutions, LMS development, digital learning, instructional design, corporate training',
     path: '/',
@@ -48,9 +48,9 @@ export const seo = {
     path: '/terms',
   },
   services: {
-    title: 'eLearning & Corporate Training | JF Knowledge Centre',
+    title: 'Four AI adoption pillars | JFKC',
     description:
-      'Explore JF Knowledge Centre services: custom eLearning, instructional design, immersive learning, learning technology, training delivery and localization.',
+      'Four pillars at JF Knowledge Centre: e-learning and content, accounting, staff augmentation and payroll, and digital marketing with websites and brand.',
     keywords:
       'JF Knowledge Centre services, business services, e-learning services, CPA bookkeeping, recruitment, IT asset management, digital marketing',
     path: '/services',
@@ -111,6 +111,13 @@ export const seo = {
       'learning technology, LMS platform, LXP expertise, learning portal, authoring tools, interactive video framework',
     path: '/learning-technology',
   },
+  ai: {
+    title: 'AI at JFKC | Powered by Grok Bot',
+    description:
+      'How JF Knowledge Centre works with Grok Bot: AI teammates draft and report, and a person reviews every deliverable.',
+    keywords: 'JFKC AI, Grok Bot, AI adoption, AI teammates',
+    path: '/ai',
+  },
 };
 
 export const getServiceSeo = (slug) => {
@@ -124,12 +131,12 @@ export const getServiceSeo = (slug) => {
       path: '/services/content-design',
     },
     'recruitment-staffing': {
-      title: 'Recruitment & Staff Augmentation | JF Knowledge Centre',
+      title: 'Staff Augmentation & Payroll | JFKC',
       description:
         'Recruitment, staffing and staff augmentation support from JF Knowledge Centre to help you hire the right talent at the right time.',
       keywords:
         'recruitment services, staffing solutions, staff augmentation, talent acquisition, workforce solutions, recruitment support',
-      path: '/services/recruitment-staffing',
+      path: '/staff-augmentation-payroll',
     },
     'it-assets-amc': {
       title: 'IT AMC & IT Asset Management | JF Knowledge Centre',
@@ -140,12 +147,12 @@ export const getServiceSeo = (slug) => {
       path: '/services/it-assets-amc',
     },
     'cpa-bookkeeping': {
-      title: 'CPA Bookkeeping & Accounting | JF Knowledge Centre',
+      title: 'Bookkeeping, Accounting & CPA Services | JFKC',
       description:
         'Bookkeeping and accounting services combining CPA expertise with AI-assisted workflows for clearer, faster financial reporting.',
       keywords:
         'CPA bookkeeping services, AI bookkeeping, outsourced bookkeeping, accounting services, financial reporting, bookkeeping automation',
-      path: '/services/cpa-bookkeeping',
+      path: '/bookkeeping-accounting-cpa',
     },
     'data-translation-localization': {
       title: 'eLearning Translation & Localization | JFKC',
@@ -156,20 +163,20 @@ export const getServiceSeo = (slug) => {
       path: '/services/data-translation-localization',
     },
     'digital-marketing': {
-      title: 'Digital Marketing | SEO & SMO | JF Knowledge Centre',
+      title: 'Digital Marketing, Website Creation & Brand Building | JFKC',
       description:
         'Digital marketing services from JF Knowledge Centre covering SEO, social media optimization and performance campaigns.',
       keywords:
         'digital marketing services, SEO services, content marketing, online marketing, digital strategy, business visibility',
-      path: '/services/digital-marketing',
+      path: '/digital-marketing-web-brand',
     },
     'elearning-digital-innovation': {
-      title: 'Custom eLearning | Microlearning & Gamification',
+      title: 'E-learning, Digital Innovation & Content Creation | JFKC',
       description:
         'Custom eLearning development services: microlearning, gamification, video-based and mobile learning built around your business goals.',
       keywords:
         'e-learning solutions, digital learning innovation, LMS solutions, corporate e-learning, learning technology, digital training',
-      path: '/services/elearning-digital-innovation',
+      path: '/elearning-digital-innovation',
     },
   };
 

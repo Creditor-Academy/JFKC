@@ -33,14 +33,17 @@ export const solutionsNav = [
 ];
 
 export const serviceOrder = [
-  'content-design',
   'elearning-digital-innovation',
-  'recruitment-staffing',
-  'it-assets-amc',
   'cpa-bookkeeping',
-  'data-translation-localization',
+  'recruitment-staffing',
   'digital-marketing',
 ];
 
-export const serviceNavLabel = (service) =>
-  service.slug === 'cpa-bookkeeping' ? 'Bookkeeping & Accounting' : service.name;
+const pillarLabels = {
+  'elearning-digital-innovation': 'E-learning, Digital Innovation & Content Creation',
+  'cpa-bookkeeping': 'Bookkeeping, Accounting & CPA Services',
+  'recruitment-staffing': 'Staff Augmentation & Payroll',
+  'digital-marketing': 'Digital Marketing, Website Creation & Brand Building',
+};
+
+export const serviceNavLabel = (service) => pillarLabels[service.slug] || service.name;

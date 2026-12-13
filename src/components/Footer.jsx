@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.webp';
-import { services } from '../data/services';
-import { email, linkedIn, offices, phones, serviceNavLabel, serviceOrder, solutionsNav } from '../data/site';
+import { PILLARS } from '../data/pillars';
+import { email, linkedIn, offices, phones } from '../data/site';
 import { track } from '../lib/track';
-
-const orderedServices = serviceOrder
-  .map((slug) => services.find((item) => item.slug === slug))
-  .filter(Boolean);
 
 const Footer = () => {
   return (
@@ -17,7 +13,7 @@ const Footer = () => {
             <img src={logo} alt="JF Knowledge Centre" className="h-10 w-auto" width={180} height={40} />
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">
-            Your reliable knowledge partner. We help enterprises build learning, and support the teams behind it with talent, technology, finance and marketing.
+            A technology-driven AI adoption company. Four pillars. A person checks the work.
           </p>
           <a
             href={linkedIn}
@@ -29,42 +25,32 @@ const Footer = () => {
         <div>
           <h2 className="text-sm font-semibold tracking-wide text-white">Services</h2>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            {orderedServices.map((service) => (
-              <li key={service.slug}>
-                <Link className="hover:text-[#FDBA74]" to={`/services/${service.slug}`}>
-                  {serviceNavLabel(service)}
+            {PILLARS.map((pillar) => (
+              <li key={pillar.slug}>
+                <Link className="hover:text-[#FDBA74]" to={pillar.to}>
+                  {pillar.name}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2 className="text-sm font-semibold tracking-wide text-white">Solutions & company</h2>
+          <h2 className="text-sm font-semibold tracking-wide text-white">Company</h2>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            {solutionsNav.map((item) => (
-              <li key={item.to}>
-                <Link className="hover:text-[#FDBA74]" to={item.to}>{item.label}</Link>
-              </li>
-            ))}
-            <li><Link className="hover:text-[#FDBA74]" to="/products">Products</Link></li>
+            <li><Link className="hover:text-[#FDBA74]" to="/ai">AI at JFKC</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/about">About</Link></li>
+            <li><Link className="hover:text-[#FDBA74]" to="/contact">Contact</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/career">Careers</Link></li>
-            <li><Link className="hover:text-[#FDBA74]" to="/portfolio">Portfolio</Link></li>
-            <li><Link className="hover:text-[#FDBA74]" to="/blog">Blog</Link></li>
           </ul>
         </div>
         <div>
-          <h2 className="text-sm font-semibold tracking-wide text-white">Offices</h2>
+          <h2 className="text-sm font-semibold tracking-wide text-white">Contact</h2>
           <div className="mt-4 space-y-4 text-sm text-white/80">
             <p>
-              <span className="font-semibold text-white">India.</span>{' '}
-              <a href={offices.india.maps} className="hover:text-[#FDBA74]">{offices.india.lines.join(', ')}</a>
-              <span className="mt-1 block text-xs text-white/60">{offices.india.hoursNote}</span>
+              India: {offices.india.lines.join(', ')}. {offices.india.hoursNote}.
             </p>
             <p>
-              <span className="font-semibold text-white">USA.</span>{' '}
-              <a href={offices.us.maps} className="hover:text-[#FDBA74]">{offices.us.lines.join(', ')}</a>
-              <span className="mt-1 block text-xs text-white/60">{offices.us.hoursNote}</span>
+              United States: {offices.us.lines.join(', ')}. {offices.us.hoursNote}.
             </p>
             <p>
               <a href={`tel:${phones.indiaTel}`} className="block hover:text-[#FDBA74]" onClick={() => track('phone_click', { tel: phones.indiaTel, section: 'footer' })}>

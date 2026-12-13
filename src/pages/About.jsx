@@ -1,11 +1,8 @@
-import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
 import { MockScreen } from '../components/visuals/MockScreen';
 import { ClosingBand, SectionIntro } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
-import { offices } from '../data/site';
-
 const guides = [
   ['home.vision', 'Vision', 'Our vision is to elevate learning in a changing e-learning environment and make practical knowledge easier to reach.'],
   ['home.mission', 'Mission', 'Our mission is to be a reliable provider of eLearning, and of the services that sit around a learning programme.'],
@@ -18,7 +15,7 @@ const About = () => (
     <PageHero
       eyebrow="About us"
       title={<>About <span className="text-[#F97316]">JF Knowledge Centre</span></>}
-      lead="JF Knowledge Centre designs custom eLearning, instructional design, immersive learning and learning technology for enterprise teams, with offices in New Delhi and Seattle."
+      lead="JF Knowledge Centre is an AI adoption and technology company. The work sits in four pillars, and a person checks it."
       slot="about.hero"
       crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]}
       primary={{ label: 'Talk to our Team', href: '/contact#consult', event: 'talk_to_team_click', params: { section: 'about' } }}
@@ -43,20 +40,7 @@ const About = () => (
         ))}
       </div>
     </section>
-    <section className="mx-auto grid max-w-7xl gap-8 px-4 pb-14 sm:px-6 lg:grid-cols-2 lg:px-8">
-      <div>
-        <SectionIntro eyebrow="Offices" title="New Delhi and Seattle" />
-        <p className="mt-4 text-sm leading-relaxed text-[#475569]">{offices.india.lines.join(', ')}. {offices.india.hoursNote}.</p>
-        <p className="mt-2 text-sm leading-relaxed text-[#475569]">{offices.us.lines.join(', ')}. {offices.us.hoursNote}.</p>
-        <p className="mt-4 text-sm">
-          <Link to="/contact" className="font-semibold text-[#F97316]">Contact the team</Link>
-        </p>
-      </div>
-      <div className="overflow-hidden rounded-[1.5rem]">
-        <MockScreen kind="map" title="New Delhi and Seattle" />
-      </div>
-    </section>
-    <ClosingBand title="Work with the team" text="Tell us the learning problem, or the operational one, and we will say which service fits." section="about" />
+    <ClosingBand title="Work with the team" text="Tell us the learning problem, or the operational one, and we will say which pillar fits." section="about" />
   </main>
 );
 

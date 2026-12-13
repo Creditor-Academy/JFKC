@@ -32,6 +32,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://jfknowledge.com/ai</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://jfknowledge.com/about</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
@@ -74,7 +80,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jfknowledge.com/services/recruitment-staffing</loc>
+    <loc>https://jfknowledge.com/staff-augmentation-payroll</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -86,7 +92,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jfknowledge.com/services/cpa-bookkeeping</loc>
+    <loc>https://jfknowledge.com/bookkeeping-accounting-cpa</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -98,13 +104,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jfknowledge.com/services/digital-marketing</loc>
+    <loc>https://jfknowledge.com/digital-marketing-web-brand</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jfknowledge.com/services/elearning-digital-innovation</loc>
+    <loc>https://jfknowledge.com/elearning-digital-innovation</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -94,13 +94,32 @@ test('LMS fit does not price by learners', () => {
 
 test('goal planner maps words to published services', () => {
   const books = recommendPlan('monthly books and invoices');
-  assert.equal(books.picks[0].name, 'Bookkeeping & Accounting');
+  assert.equal(books.picks[0].name, 'Bookkeeping, Accounting & CPA Services');
+  assert.equal(books.picks[0].to, '/bookkeeping-accounting-cpa');
   const hire = recommendPlan('hire a designer');
-  assert.equal(hire.picks[0].to, '/services/recruitment-staffing');
+  assert.equal(hire.picks[0].name, 'Staff Augmentation & Payroll');
+  assert.equal(hire.picks[0].to, '/staff-augmentation-payroll');
   const blank = recommendPlan('   ');
-  assert.equal(blank.picks[0].to, '/services/content-design');
-  assert.ok(blank.picks.length <= 3);
+  assert.equal(blank.picks[0].to, '/elearning-digital-innovation');
+  assert.ok(blank.picks.length <= 4);
   assert.doesNotMatch(JSON.stringify(books), /\$|₹|guarantee/i);
+});
+
+test('multi-need goals return more than one pillar', () => {
+  const result = recommendPlan('We need to train our sales team online and manage our books');
+  const names = result.picks.map((pick) => pick.name);
+  assert.ok(names.includes('E-learning, Digital Innovation & Content Creation'));
+  assert.ok(names.includes('Bookkeeping, Accounting & CPA Services'));
+  assert.ok(result.picks.length >= 2 && result.picks.length <= 4);
+  assert.equal(recommendPlan('train our sales team online').picks[0].name, 'E-learning, Digital Innovation & Content Creation');
+  assert.equal(recommendPlan('staff augmentation and payroll').picks[0].to, '/staff-augmentation-payroll');
+  const all = recommendPlan('train the team, manage the books, hire payroll staff, and build a website and brand');
+  const allNames = all.picks.map((pick) => pick.name);
+  assert.equal(all.picks.length, 4);
+  assert.ok(allNames.includes('E-learning, Digital Innovation & Content Creation'));
+  assert.ok(allNames.includes('Bookkeeping, Accounting & CPA Services'));
+  assert.ok(allNames.includes('Staff Augmentation & Payroll'));
+  assert.ok(allNames.includes('Digital Marketing, Website Creation & Brand Building'));
 });
 
 test('savings estimator uses only the numbers entered', () => {

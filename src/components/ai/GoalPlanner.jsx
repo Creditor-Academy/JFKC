@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { recommendPlan } from '../../data/tools/logic.js';
 import { track } from '../../lib/track';
-import { AiMesh } from '../visuals/AiMesh';
-
 export function GoalPlanner() {
   const [goal, setGoal] = useState('');
   const [working, setWorking] = useState(false);
@@ -30,10 +28,9 @@ export function GoalPlanner() {
   };
 
   return (
-    <div className="relative min-h-[22rem] overflow-hidden rounded-[1.4rem] bg-[#0A0A12] p-5 text-white shadow-2xl ring-1 ring-white/10">
-      <AiMesh />
-      <div className="relative">
-        <p className="text-xs font-semibold tracking-[0.16em] text-[#FDBA74] uppercase">AI working from your goal</p>
+    <div className="glass rounded-3xl p-5 text-white">
+      <div>
+        <p className="text-xs font-semibold tracking-[0.16em] text-[#FDBA74] uppercase">Ask the core</p>
         <form onSubmit={submit} className="mt-4">
           <label htmlFor="goal-planner" className="text-sm font-medium">What do you need to get done?</label>
           <input
@@ -48,7 +45,7 @@ export function GoalPlanner() {
             Build a plan
           </button>
         </form>
-        <div className="mt-4 min-h-28" aria-live="polite">
+        <div className="mt-4 min-h-40" aria-live="polite">
           {working ? <p className="text-sm text-[#FDBA74]">Matching your goal to published services…</p> : null}
           {plan ? (
             <>

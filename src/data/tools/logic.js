@@ -238,15 +238,16 @@ export function lmsFit({ learners = '', scorm = false, xapi = false, haveLms = '
 }
 
 const PLAN_RULES = [
-  { test: /book|account|cpa|invoice|reconcil|finance|ledger/, name: 'Bookkeeping & Accounting', to: '/services/cpa-bookkeeping', why: 'Monthly books, with AI-assisted capture and a Chartered Accountant review.' },
-  { test: /hire|recruit|staff|talent|role|candidate/, name: 'Recruitment & Staffing', to: '/services/recruitment-staffing', why: 'A brief, then screened candidates for permanent, contract, or staff augmentation.' },
+  { test: /e-?learning|\belearn|\btrain|storyboard|curriculum|\bcontent\b/, name: 'E-learning, Digital Innovation & Content Creation', to: '/elearning-digital-innovation', why: 'Custom e-learning and content built for your industry, with expert review.' },
+  { test: /book|account|cpa|invoice|reconcil|finance|ledger/, name: 'Bookkeeping, Accounting & CPA Services', to: '/bookkeeping-accounting-cpa', why: 'Accounting-firm bookkeeping and CPA services, with AI-assisted capture and a Chartered Accountant review.' },
+  { test: /hire|recruit|staff|talent|role|candidate|payroll|augment/, name: 'Staff Augmentation & Payroll', to: '/staff-augmentation-payroll', why: 'AI-assisted staff augmentation and payroll to scale a team and control costs.' },
+  { test: /seo|marketing|campaign|search|social|website|web site|brand|copywrit/, name: 'Digital Marketing, Website Creation & Brand Building', to: '/digital-marketing-web-brand', why: 'Websites, digital marketing, and brand building. Rankings are not guaranteed.' },
   { test: /translat|locali|language|voice-?over|subtitle/, name: 'Translation & Localization', to: '/services/data-translation-localization', why: 'Multiple languages. Ask us about yours. Scope covers courses, on-screen text, and voice-over when needed.' },
-  { test: /seo|marketing|campaign|search|social/, name: 'Digital Marketing', to: '/services/digital-marketing', why: 'Search, social, and content, scoped to one goal. Rankings are not guaranteed.' },
   { test: /laptop|amc|hardware|asset|helpdesk|server/, name: 'IT Assets & AMC', to: '/services/it-assets-amc', why: 'Hardware, software, websites, and a helpdesk. On-site and remote, depending on location.' },
   { test: /lms|scorm|xapi|portal|athena/, name: 'Learning Technology', to: '/learning-technology', why: 'LMS or LXP fit, including SCORM or xAPI, or Athena if you need a platform.' },
   { test: /game|vr|scenario|immersive|branch/, name: 'Immersive Learning', to: '/immersive-learning', why: 'Scenarios, games, or branching practice when the skill has to be applied.' },
   { test: /compliance|onboard|leadership|module|soft skill/, name: 'Training Modules', to: '/training-modules', why: 'A module theme such as onboarding, compliance, or leadership.' },
-  { test: /course|elearn|lesson|curriculum|storyboard|training|learn/, name: 'Content & Design', to: '/services/content-design', why: 'Instructional design for ILT, VILT, eLearning, or a blend.' },
+  { test: /course|lesson|training/, name: 'E-learning, Digital Innovation & Content Creation', to: '/elearning-digital-innovation', why: 'Instructional design for ILT, VILT, eLearning, or a blend.' },
 ];
 
 export function recommendPlan(goal = '') {
@@ -259,14 +260,14 @@ export function recommendPlan(goal = '') {
   }
   if (!picks.length) {
     picks.push({
-      name: 'Content & Design',
-      to: '/services/content-design',
+      name: 'E-learning, Digital Innovation & Content Creation',
+      to: '/elearning-digital-innovation',
       why: 'Start with the learning goal, the audience, and the format. A consultation narrows it.',
     });
   }
   return {
     goal: String(goal).trim() || 'your goal',
-    picks: picks.slice(0, 3),
+    picks: picks.slice(0, 4),
     guidance: true,
   };
 }

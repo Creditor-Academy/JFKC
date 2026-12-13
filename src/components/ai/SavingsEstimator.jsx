@@ -1,15 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { estimateSavings } from '../../data/tools/logic';
+import { estimatorDefaults } from '../../data/estimatorDefaults';
 import { track } from '../../lib/track';
-
-const DEFAULTS = {
-  people: 2,
-  hoursPerWeek: 12,
-  hourlyCost: 800,
-  currency: 'INR',
-  share: 40,
-};
 
 function formatHours(value) {
   return new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 }).format(value);
@@ -23,12 +16,19 @@ function formatMoney(value, currency) {
   }).format(value);
 }
 
-export function SavingsEstimator() {
-  const [people, setPeople] = useState(DEFAULTS.people);
-  const [hoursPerWeek, setHoursPerWeek] = useState(DEFAULTS.hoursPerWeek);
-  const [hourlyCost, setHourlyCost] = useState(DEFAULTS.hourlyCost);
-  const [currency, setCurrency] = useState(DEFAULTS.currency);
-  const [share, setShare] = useState(DEFAULTS.share);
+export function SavingsEstimator({
+  service = 'cpa-bookkeeping',
+  eyebrow = 'Your numbers',
+  title = 'AI automation savings estimator',
+  intro = 'Enter the people who do this work, the hours, and what that time costs. The estimate uses only those figures and the share you set.',
+}) {
+  const defaults = estimatorDefaults[service] || estimatorDefaults['cpa-bookkeeping'];
+  const serviceLabel = defaults.label;
+  const [people, setPeople] = useState(defaults.people);
+  const [hoursPerWeek, setHoursPerWeek] = useState(defaults.hoursPerWeek);
+  const [hourlyCost, setHourlyCost] = useState(defaults.hourlyCost);
+  const [currency, setCurrency] = useState(defaults.currency);
+  const [share, setShare] = useState(40);
   const [started, setStarted] = useState(false);
   const [completed, setCompleted] = useState(false);
 
@@ -44,24 +44,22 @@ export function SavingsEstimator() {
   const markStart = () => {
     if (started) return;
     setStarted(true);
-    track('estimator_start', { service: 'Bookkeeping & Accounting' });
+    track('estimator_start', { service: serviceLabel });
   };
 
   const markComplete = () => {
     markStart();
     if (completed) return;
     setCompleted(true);
-    track('estimator_complete', { service: 'Bookkeeping & Accounting' });
+    track('estimator_complete', { service: serviceLabel });
   };
 
   return (
     <section id="savings-estimator" className="scroll-mt-24 bg-[#FFF7ED]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-[#C2410C] uppercase">Your numbers</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#0A0A12]">AI automation savings estimator</h2>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">
-          Enter the people who do this work, the hours, and what that time costs. The estimate uses only those figures and the share you set.
-        </p>
+        <p className="text-xs font-semibold tracking-[0.18em] text-[#C2410C] uppercase">{eyebrow}</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#0A0A12]">{title}</h2>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#475569]">{intro}</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <form
             className="rounded-3xl bg-white p-5 ring-1 ring-orange-100 sm:p-6"

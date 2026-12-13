@@ -119,6 +119,10 @@ const legacyCases = [
   ['/careers/openings/engineer?src=1', '/career?src=1'],
   ['/product_detail/42', '/products'],
   ['/product_detail/lms/module?x=1&y=2', '/products?x=1&y=2'],
+  ['/services/elearning-digital-innovation', '/elearning-digital-innovation'],
+  ['/services/cpa-bookkeeping', '/bookkeeping-accounting-cpa'],
+  ['/services/recruitment-staffing?ref=1', '/staff-augmentation-payroll?ref=1'],
+  ['/services/digital-marketing/', '/digital-marketing-web-brand'],
 ]
 
 const notFoundCases = [

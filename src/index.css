@@ -482,3 +482,66 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 } */
+
+.glass {
+  background: rgba(12, 12, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 32px rgba(249, 115, 22, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.orbit-node {
+  transform: translate(-50%, -50%);
+}
+
+.orbit-node:hover,
+.orbit-node:focus-visible {
+  border-color: rgba(249, 115, 22, 0.85);
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.45);
+  outline: 2px solid #fdba74;
+  outline-offset: 3px;
+}
+
+.type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  margin-left: 3px;
+  vertical-align: -0.05em;
+  background: #f97316;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-spin {
+    animation: orbit-spin 56s linear infinite;
+  }
+
+  .orbit-node {
+    animation: orbit-counter 56s linear infinite;
+  }
+
+  .type-caret {
+    animation: caret-blink 1s steps(1) infinite;
+  }
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-counter {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin,
+  .orbit-node,
+  .type-caret {
+    animation: none;
+  }
+}

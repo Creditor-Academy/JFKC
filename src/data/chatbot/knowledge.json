@@ -55,21 +55,21 @@
       "title": "Custom eLearning",
       "questions": ["custom elearning development", "do you build elearning", "level 1 to 5 courses", "digital learning courses", "custom online courses"],
       "answer": "E-Learning & Digital Innovation is custom eLearning from Level 1 to Level 5, including micro-learning, simulations, gamification, video, and mobile learning.",
-      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/services/elearning-digital-innovation" }]
+      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "elearning-formats",
       "title": "eLearning formats",
       "questions": ["what elearning formats do you build", "microlearning nuggets", "simulations and scenarios", "mobile learning modules", "video based courses"],
       "answer": "Formats include Level 1 to 5 courses, micro-learning, simulations and scenarios, gamification, video-based learning, and mobile learning.",
-      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/services/elearning-digital-innovation" }]
+      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "recruitment",
       "title": "Recruitment",
       "questions": ["recruitment and staffing", "do you hire for us", "staff augmentation", "contract staffing", "permanent recruitment", "find candidates"],
       "answer": "Recruitment & Staffing covers permanent hiring, contract staffing, and staff augmentation. Candidates are screened against the role before they reach you. Hiring spans IT, digital, sales, leadership, and operations, scoped to the brief.",
-      "links": [{ "label": "Recruitment & Staffing", "to": "/services/recruitment-staffing" }]
+      "links": [{ "label": "Recruitment & Staffing", "to": "/staff-augmentation-payroll" }]
     },
     {
       "id": "it-amc",
@@ -89,22 +89,22 @@
       "id": "bookkeeping",
       "title": "Bookkeeping and Accounting",
       "questions": ["bookkeeping and accounting", "cpa bookkeeping", "do you do the books", "outsourced accounting", "monthly bookkeeping", "bookkeeping service", "do you do bank reconciliation", "do you reconcile the bank accounts", "payables and receivables"],
-      "answer": "Bookkeeping & Accounting includes monthly bookkeeping, payables and receivables, bank reconciliations, financial reporting, and year-end support. The page stays at /services/cpa-bookkeeping.",
-      "links": [{ "label": "Bookkeeping & Accounting", "to": "/services/cpa-bookkeeping" }]
+      "answer": "Bookkeeping & Accounting includes monthly bookkeeping, payables and receivables, bank reconciliations, financial reporting, and year-end support. The page is Bookkeeping, Accounting and CPA Services.",
+      "links": [{ "label": "Bookkeeping & Accounting", "to": "/bookkeeping-accounting-cpa" }]
     },
     {
       "id": "bookkeeping-hybrid",
       "title": "CA and AI bookkeeping",
       "questions": ["chartered accountant review", "hybrid bookkeeping model", "ai and a ca", "who reviews the books", "ca plus ai"],
       "answer": "AI is used to speed up capture and categorisation. A Chartered Accountant reviews the work before you rely on the reports.",
-      "links": [{ "label": "Bookkeeping & Accounting", "to": "/services/cpa-bookkeeping" }]
+      "links": [{ "label": "Bookkeeping & Accounting", "to": "/bookkeeping-accounting-cpa" }]
     },
     {
       "id": "bookkeeping-who",
       "title": "Who bookkeeping is for",
       "questions": ["who is bookkeeping for", "small business accounting", "startup bookkeeping", "outsourced books without a full time hire"],
       "answer": "It is for small and medium businesses, startups preparing to grow, and companies that want outsourced accounting without hiring a full-time team.",
-      "links": [{ "label": "Bookkeeping & Accounting", "to": "/services/cpa-bookkeeping" }]
+      "links": [{ "label": "Bookkeeping & Accounting", "to": "/bookkeeping-accounting-cpa" }]
     },
     {
       "id": "translation",
@@ -125,14 +125,14 @@
       "title": "Digital marketing",
       "questions": ["digital marketing services", "seo services", "social media marketing", "do you run campaigns", "content marketing"],
       "answer": "Digital marketing covers SEO, social, content, and performance campaigns, scoped to the goal rather than every channel at once. It can sit alongside the learning work.",
-      "links": [{ "label": "Digital Marketing", "to": "/services/digital-marketing" }]
+      "links": [{ "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }]
     },
     {
       "id": "marketing-guarantee",
       "title": "Rankings and revenue",
       "questions": ["do you guarantee rankings", "can you guarantee revenue", "seo guarantee"],
       "answer": "No. Rankings and revenue are not guaranteed. The work is agreed, measured, and adjusted. Results depend on the offer, the site, and the market.",
-      "links": [{ "label": "Digital Marketing", "to": "/services/digital-marketing" }]
+      "links": [{ "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }]
     },
     {
       "id": "immersive",
@@ -391,7 +391,7 @@
       "title": "Micro-learning",
       "questions": ["do you make microlearning", "short modules", "bite sized learning", "performance support"],
       "answer": "Yes. Micro-learning and performance support are part of Content & Design and of E-Learning & Digital Innovation. They are short formats learners use on the job.",
-      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/services/elearning-digital-innovation" }]
+      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "blended",

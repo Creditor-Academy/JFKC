@@ -4,9 +4,9 @@ Photos on the Bookkeeping & Accounting page are self-hosted in `public/photos/`.
 
 | File | Where it appears | Photographer | Source | License |
 | --- | --- | --- | --- | --- |
-| `books-meeting` | Bookkeeping hero, checklist, the With-AI column, and the homepage invoice sample | fauxels | https://www.pexels.com/photo/group-of-people-gathered-around-wooden-table-3184360/ | [Pexels License](https://www.pexels.com/license/) |
+| `books-meeting` | Bookkeeping hero, checklist, and the With-AI column | fauxels | https://www.pexels.com/photo/group-of-people-gathered-around-wooden-table-3184360/ | [Pexels License](https://www.pexels.com/license/) |
 | `books-team` | Bookkeeping overview and the homepage “How we work” band | Mikhail Nilov | https://www.pexels.com/photo/8297452/ | [Pexels License](https://www.pexels.com/license/) |
-| `books-review` | Bookkeeping “why JFKC”, the Before column, and the homepage storyboard sample | Christina Morillo | https://www.pexels.com/photo/1181533/ | [Pexels License](https://www.pexels.com/license/) |
+| `books-review` | Bookkeeping “why JFKC” and the Before column | Christina Morillo | https://www.pexels.com/photo/1181533/ | [Pexels License](https://www.pexels.com/license/) |
 
 | `hero-team` | Homepage hero | fauxels | https://www.pexels.com/photo/3184339/ | [Pexels License](https://www.pexels.com/license/) |
 | `tile-learn` | Homepage e-learning pillar and sample | Ivan S | https://www.pexels.com/photo/woman-wearing-headphones-using-laptop-7213107/ | [Pexels License](https://www.pexels.com/license/) |
@@ -14,5 +14,9 @@ Photos on the Bookkeeping & Accounting page are self-hosted in `public/photos/`.
 | `tile-staff` | Homepage staffing pillar and sample | Sora Shimazaki | https://www.pexels.com/photo/crop-colleagues-shaking-hands-in-office-5673488/ | [Pexels License](https://www.pexels.com/license/) |
 | `tile-brand` | Homepage marketing pillar and sample | fauxels | https://www.pexels.com/photo/3184296/ | [Pexels License](https://www.pexels.com/license/) |
 | `band-team` | Homepage team stats band | fauxels | https://www.pexels.com/photo/colleagues-shaking-each-other-s-hands-3184291/ | [Pexels License](https://www.pexels.com/license/) |
+| `work-learn` | Homepage “AI at work” e-learning card | Jonathan Borba | https://www.pexels.com/photo/graphic-designer-working-on-computer-13451104/ | [Pexels License](https://www.pexels.com/license/) |
+| `work-books` | Homepage “AI at work” bookkeeping card | RDNE Stock project | https://www.pexels.com/photo/7821702/ | [Pexels License](https://www.pexels.com/license/) |
+| `work-staff` | Homepage “AI at work” staffing card | Ron Lach | https://www.pexels.com/photo/man-and-woman-sitting-on-opposite-sides-of-desk-9869647/ | [Pexels License](https://www.pexels.com/license/) |
+| `work-brand` | Homepage “AI at work” marketing card | Walls.io | https://www.pexels.com/photo/marketing-team-familiarizing-themselves-with-a-pie-chart-17713779/ | [Pexels License](https://www.pexels.com/license/) |
 
 Other pages still use designed screens, not these photographs.

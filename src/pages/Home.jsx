@@ -2,22 +2,15 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { PILLARS } from '../data/pillars';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 import { GoalPlanner } from '../components/ai/GoalPlanner';
 import { PillarRing } from '../components/home/PillarRing';
+import { AiAtWork } from '../components/home/AiAtWork';
 
 const TEAM = [
   { low: 15, high: 20, label: 'Instructional designers' },
   { low: 20, high: 25, label: 'Accounting & CPA professionals' },
   { low: 15, high: 20, label: 'Talent acquisition specialists' },
-];
-
-const PAIRS = [
-  { slug: 'elearning-digital-innovation', photo: 'tile-learn', kicker: 'Storyboard', lines: ['Scene: a late delivery', 'Choice: ask, or read policy', 'A specialist marks it'] },
-  { slug: 'cpa-bookkeeping', photo: 'tile-books', kicker: 'Invoice to ledger', lines: ['Northwind Paper · INV-1042', 'Office supplies · 18400', 'A Chartered Accountant reviews'] },
-  { slug: 'recruitment-staffing', photo: 'tile-staff', kicker: 'Match scores', lines: ['Sample A · 86', 'Sample B · 74', 'A specialist decides'] },
-  { slug: 'digital-marketing', photo: 'tile-brand', kicker: 'Brand line', lines: ['Sample Co.', 'Helps teams ship work.', 'A specialist checks the line'] },
 ];
 
 function StatOrb({ low, high, label }) {
@@ -92,26 +85,7 @@ const Home = () => (
       </div>
     </section>
 
-    <section id="samples" className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6">
-      {PAIRS.map((pair, index) => {
-        const pillar = PILLARS.find((item) => item.slug === pair.slug);
-        return (
-          <article key={pair.slug} className={`grid items-center gap-4 overflow-hidden rounded-3xl border border-white/10 bg-[#111] md:grid-cols-2 ${index % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
-            <StockPhoto name={pair.photo} alt="" priority className="h-64 w-full rounded-none md:h-80" sizes="(min-width: 768px) 50vw, 100vw" />
-            <div className="p-5">
-              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#EA580C] uppercase">AI drafts, our specialists review</p>
-              <h2 className="mt-2 text-2xl font-semibold">{pair.kicker}</h2>
-              <ul className="mt-3 space-y-2">
-                {pair.lines.map((line, lineIndex) => (
-                  <li key={line} className="frame-in rounded-xl bg-[#0B0B0C] px-3 py-2 text-sm" style={{ animationDelay: `${lineIndex * 120}ms` }}>{line}</li>
-                ))}
-              </ul>
-              <Link to={pillar.to} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316]">{pillar.name}</Link>
-            </div>
-          </article>
-        );
-      })}
-    </section>
+    <AiAtWork />
 
     <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
       <GoalPlanner />

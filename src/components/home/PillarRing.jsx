@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PILLARS } from '../../data/pillars';
 import { StockPhoto } from '../visuals/StockPhoto';
-
-const TILT = [19, 6, -6, -19];
 
 const PHOTOS = {
   'elearning-digital-innovation': 'tile-learn',
@@ -12,33 +9,44 @@ const PHOTOS = {
   'digital-marketing': 'tile-brand',
 };
 
-export function PillarRing() {
-  const [yaw, setYaw] = useState(0);
-  const [hot, setHot] = useState(1);
-  const paused = useRef(false);
-  const yawRef = useRef(0);
-  const dir = useRef(1);
+const DEPTH = [80, 28, -12, -48];
+const SCALE = [1.08, 1.02, 0.96, 0.9];
 
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
-    let frame = 0;
-    const tick = () => {
-      if (!paused.current) {
-        yawRef.current += dir.current * 0.025;
-        if (yawRef.current > 4) dir.current = -1;
-        if (yawRef.current < -4) dir.current = 1;
-        setYaw(yawRef.current);
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
+function PillarBox({ pillar, compact = false }) {
   return (
-    <section id="pillar-hall" className="pillar-hall">
-      <div className="mx-auto grid min-h-screen min-w-0 max-w-[1440px] items-center gap-8 px-6 py-10 lg:grid-cols-[35%_65%] lg:px-10">
+    <span className={`solid-box ${compact ? 'solid-box-mini' : ''}`}>
+      <span className="solid-side" aria-hidden="true" />
+      <span className="solid-top" aria-hidden="true" />
+      <span className="solid-front">
+        <span className={`solid-photo ${pillar.slug === 'cpa-bookkeeping' ? 'pillar-books' : ''}`}>
+          <StockPhoto
+            name={PHOTOS[pillar.slug]}
+            alt=""
+            priority
+            className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none"
+            sizes={compact ? '45vw' : '220px'}
+          />
+        </span>
+        <span className="solid-edge" aria-hidden="true" />
+        <span className="solid-foot" aria-hidden="true" />
+      </span>
+    </span>
+  );
+}
+
+function Lintel({ compact = false }) {
+  return (
+    <div className={`solid-lintel ${compact ? 'solid-lintel-mini' : ''}`}>
+      <div className="solid-lintel-top" aria-hidden="true" />
+      <div className="solid-lintel-face">JFKC</div>
+    </div>
+  );
+}
+
+export function PillarRing() {
+  return (
+    <section id="pillar-hall" className="bg-[#0B0B0C] text-white">
+      <div className="mx-auto grid min-w-0 max-w-[1440px] items-center gap-8 px-4 py-12 sm:px-6 lg:min-h-screen lg:grid-cols-[34%_66%] lg:px-12">
         <div>
           <p className="text-sm font-semibold tracking-[0.18em] text-[#F97316]">JFKC</p>
           <h2 className="mt-4 max-w-md text-5xl leading-[0.95] font-bold text-white sm:text-[72px]">
@@ -50,51 +58,54 @@ export function PillarRing() {
           </p>
         </div>
 
-        <div className="pillar-fit hidden lg:block">
-          <div className="flex h-14 items-center justify-center bg-black">
-            <p className="text-4xl font-bold tracking-[0.14em] text-white">JFKC</p>
-          </div>
-          <div className="concept-stage" onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; setHot(1); }}>
-            <div className="concept-row" style={{ transform: `rotateY(${yaw}deg)` }}>
-              {PILLARS.map((pillar, index) => (
-                <div key={pillar.slug} className="pillar-col" style={{ transform: `rotateY(${TILT[index]}deg) scale(${hot === index ? 1.045 : 1})` }} onMouseEnter={() => setHot(index)}>
-                  <Link to={pillar.to} className={`pillar-face ${pillar.slug === 'cpa-bookkeeping' ? 'pillar-books' : ''} ${hot === index ? 'pillar-face-hot' : ''}`} aria-label={pillar.name}>
-                    <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="240px" />
+        <div className="solid-scene hidden min-w-0 md:block">
+          <div className="solid-stage">
+            <div className="solid-world">
+              <Lintel />
+              <div className="solid-row">
+                {PILLARS.map((pillar, index) => (
+                  <Link
+                    key={pillar.slug}
+                    to={pillar.to}
+                    className="solid-link"
+                    style={{ '--z': `${DEPTH[index]}px`, '--s': SCALE[index] }}
+                    aria-label={pillar.name}
+                  >
+                    <PillarBox pillar={pillar} />
                   </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="solid-floor" aria-hidden="true">
+            <div className="solid-reflect">
+              {PILLARS.map((pillar) => (
+                <div key={`${pillar.slug}-r`} className="solid-reflect-col">
+                  <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="180px" />
                 </div>
               ))}
             </div>
           </div>
-          <div className="concept-names">
+          <div className="solid-names">
             {PILLARS.map((pillar) => (
-              <p key={`${pillar.slug}-name`} className="text-left text-[15px] leading-snug font-semibold text-white">{pillar.name}</p>
+              <Link key={`${pillar.slug}-name`} to={pillar.to} className="solid-name">{pillar.name}</Link>
             ))}
-          </div>
-          <div className="pillar-base" aria-hidden="true" />
-          <div className="concept-reflect" aria-hidden="true">
-            <div className="concept-row" style={{ transform: `rotateY(${yaw}deg)` }}>
-              {PILLARS.map((pillar, index) => (
-                <div key={`${pillar.slug}-r`} className="pillar-col" style={{ transform: `rotateY(${TILT[index]}deg) scale(${hot === index ? 1.045 : 1})` }}>
-                  <div className={`pillar-face ${pillar.slug === 'cpa-bookkeeping' ? 'pillar-books' : ''} ${hot === index ? 'pillar-face-hot' : ''}`}>
-                    <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="240px" />
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
-        <div className="min-w-0 lg:hidden">
-          <div className="flex h-14 w-full items-center justify-center bg-black">
-            <p className="text-3xl font-bold tracking-[0.14em]">JFKC</p>
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="min-w-0 md:hidden">
+          <Lintel compact />
+          <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-5">
             {PILLARS.map((pillar) => (
               <div key={pillar.slug} className="min-w-0">
-                <Link to={pillar.to} className="pillar-face w-full" aria-label={pillar.name}>
-                  <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="45vw" />
-                </Link>
-                <p className="mt-2 text-left text-sm leading-snug font-semibold text-white">{pillar.name}</p>
+                <div className="mini-stage">
+                  <div className="mini-world">
+                    <Link to={pillar.to} className="solid-link solid-link-mini" aria-label={pillar.name}>
+                      <PillarBox pillar={pillar} compact />
+                    </Link>
+                  </div>
+                </div>
+                <Link to={pillar.to} className="solid-name mt-2 block">{pillar.name}</Link>
               </div>
             ))}
           </div>

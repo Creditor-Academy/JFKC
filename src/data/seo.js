@@ -173,7 +173,7 @@ export const getServiceSeo = (slug) => {
     'elearning-digital-innovation': {
       title: 'E-learning, Digital Innovation & Content Creation | JFKC',
       description:
-        'Custom eLearning development services: microlearning, gamification, video-based and mobile learning built around your business goals.',
+        'Learning built by people and accelerated by AI. JFKC’s 15–20 instructional designers set the goals and sign off every course.',
       keywords:
         'e-learning solutions, digital learning innovation, LMS solutions, corporate e-learning, learning technology, digital training',
       path: '/elearning-digital-innovation',

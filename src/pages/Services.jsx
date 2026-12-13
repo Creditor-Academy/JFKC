@@ -1,192 +1,106 @@
-import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
-import CTA from '../components/CTA';
 import SEO from '../components/SEO';
+import AiAudit from '../components/ui/AiAudit';
+import Button from '../components/ui/Button';
+import ClosingBand from '../components/ui/ClosingBand';
+import CtaBand from '../components/ui/CtaBand';
+import Scene from '../components/ui/Scene';
+import VideoSlot from '../components/ui/VideoSlot';
+import { ConsultSection } from '../components/ui/LeadForm';
 import { seo } from '../data/seo';
-import { services } from '../data/services';
+import { collectionSchema } from '../data/schema';
+import { serviceLinks } from '../data/site';
 
-const AUTO_MS = 4500;
-
-const Services = () => {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [tick, setTick] = useState(0);
-  const current = services[active];
-  const Icon = current.Icon;
-
-  useEffect(() => {
-    if (paused) return undefined;
-    const id = setInterval(() => {
-      setActive((i) => (i + 1) % services.length);
-      setTick((t) => t + 1);
-    }, AUTO_MS);
-    return () => clearInterval(id);
-  }, [paused, active]);
-
-  const select = (index) => {
-    setActive(index);
-    setTick((t) => t + 1);
-  };
-
-  const totalCount = String(services.length).padStart(2, '0');
-
-  return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-200 via-slate-100 to-slate-50 font-[family-name:var(--font-display)]">
-      <SEO {...seo.services} />
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0c1220] pt-28 pb-12 sm:pt-32 sm:pb-14">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.2),transparent_55%)]"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-3 text-xs font-bold tracking-[0.22em] text-orange-400 uppercase">
-            Our Services
-          </p>
-          <h1 className="max-w-3xl text-4xl tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]">
-            eLearning and Corporate{' '}
-            <span className="text-orange-400">Training Services</span>
+const Services = () => (
+  <main className="bg-white">
+    <SEO {...seo.services} jsonLd={collectionSchema('eLearning and Corporate Training Services', '/services', serviceLinks)} />
+    <section className="relative overflow-hidden bg-[#0A0A12] pt-24 pb-16 text-white sm:pt-28">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(249,115,22,0.28),transparent_40%)]" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <nav aria-label="Breadcrumb" className="text-xs text-white/70">
+            <Link to="/" className="hover:text-white">Home</Link>
+            <span> · </span>
+            <span className="text-white">Services</span>
+          </nav>
+          <p className="mt-5 text-xs font-bold tracking-[0.18em] text-[#FDBA74] uppercase">Our services</p>
+          <h1 className="mt-3 max-w-xl text-[2rem] leading-[1.15] font-medium sm:text-[2.7rem] lg:text-[3.125rem] lg:leading-[3.5625rem]">
+            eLearning and Corporate Training Services
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
-            Pick a service — explore how JFKC designs, delivers, and scales learning
-            for modern teams.
+          <p className="mt-4 max-w-xl text-[1.03125rem] leading-7 text-white/80">
+            Pick a service to see how JFKC designs, delivers and scales learning, and supports the teams behind it.
           </p>
-        </div>
-      </section>
-
-      {/* Interactive spotlight */}
-      <section
-        className="relative overflow-hidden bg-gradient-to-b from-slate-200 via-slate-100 to-slate-50 pb-20 pt-10 sm:pb-24 sm:pt-12"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div
-          className="pointer-events-none absolute left-1/2 top-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-orange-200/30 blur-[100px]"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 text-center sm:mb-10">
-            <div className="mb-3 flex items-center justify-center gap-3">
-              <span className="h-px w-10 bg-orange-400/60" />
-              <p className="text-xs font-bold tracking-[0.2em] text-orange-500 uppercase">
-                Our Services
-              </p>
-              <span className="h-px w-10 bg-orange-400/60" />
-            </div>
-            <h2 className="text-2xl tracking-tight text-slate-900 sm:text-3xl pb-10">
-              Built to support every learning need
-            </h2>
-          </div>
-
-          {/* Spotlight stage */}
-          <div className="grid items-stretch gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
-            {/* Content panel */}
-            <div className="relative flex flex-col justify-center overflow-hidden rounded-[2rem] bg-white p-7 ring-1 ring-slate-200 sm:p-10">
-              <span
-                key={`num-${tick}`}
-                className="pointer-events-none absolute -right-2 -top-6 select-none text-[7.5rem] font-bold leading-none text-slate-100 sm:text-[9rem]"
-                aria-hidden="true"
-              >
-                {String(active + 1).padStart(2, '0')}
-              </span>
-
-              <div
-                key={`copy-${tick}`}
-                className="services-spotlight-in relative z-10"
-              >
-                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-white">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <p className="text-xs font-bold tracking-[0.2em] text-orange-500 uppercase">
-                  Service {String(active + 1).padStart(2, '0')} / {totalCount}
-                </p>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                  {current.name}
-                </h2>
-                <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-                  {current.text}
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    to={`/services/${current.slug}`}
-                    className="inline-flex w-fit items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-400"
-                  >
-                    View details
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/contact"
-                    className="inline-flex w-fit items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
-                  >
-                    Talk to us
-                  </Link>
-                </div>
-              </div>
-
-              {/* Progress bar */}
-              <div className="relative z-10 mt-10 h-1 overflow-hidden rounded-full bg-slate-200">
-                <div
-                  key={`bar-${tick}-${paused}`}
-                  className={`h-full rounded-full bg-orange-500 ${
-                    paused ? 'w-full' : 'services-progress'
-                  }`}
-                />
-              </div>
-            </div>
-
-            {/* Visual panel */}
-            <div className="relative min-h-[320px] overflow-hidden rounded-[2rem] ring-1 ring-slate-200 sm:min-h-[400px] lg:min-h-full">
-              <img
-                key={`img-${tick}`}
-                src={current.image}
-                alt={current.name}
-                className="services-spotlight-in absolute inset-0 h-full w-full object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-tr from-slate-900/55 via-slate-900/15 to-transparent"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full border border-white/25"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute -bottom-4 -right-4 h-28 w-28 rounded-full border border-white/20"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
-          {/* Numbered index strip */}
-          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
-            {services.map((item, index) => (
-              <Link
-                key={item.slug}
-                to={`/services/${item.slug}`}
-                className={`min-h-[44px] min-w-[calc(50%-0.25rem)] flex-1 rounded-2xl px-2 py-3 text-center transition-all duration-300 sm:min-w-[calc(33.333%-0.5rem)] lg:min-w-[calc((100%-4.5rem)/7)] ${
-                  index === active
-                    ? 'bg-orange-500 text-white'
-                    : 'bg-white text-slate-500 ring-1 ring-slate-200 hover:text-orange-500'
-                }`}
-              >
-                <span className="block text-xs font-bold tracking-wider opacity-70">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="mt-1 block truncate text-xs font-semibold">
-                  {item.short}
-                </span>
-              </Link>
-            ))}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button href="#consult" trackLabel="Talk to our Specialist" trackSection="services" trackEvent="talk_to_specialist_click">Talk to our Specialist →</Button>
+            <Button href="#consult" variant="ghost" trackLabel="Talk to our Team" trackSection="services" trackEvent="talk_to_team_click">Talk to our Team</Button>
           </div>
         </div>
-      </section>
+        <Scene className="h-64 rounded-3xl" label="JFKC services overview" />
+      </div>
+    </section>
 
-      <CTA />
-    </main>
-  );
-};
+    <section className="py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="text-xs font-bold tracking-[0.18em] text-[#F97316] uppercase">Seven services</p>
+        <h2 className="mt-2 max-w-3xl text-[1.7rem] font-semibold text-[#0A0A12] sm:text-[2.125rem] sm:leading-[2.625rem]">
+          Built to support every learning and business need
+        </h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {serviceLinks.map((item, index) => (
+            <Link key={item.slug} to={`/services/${item.slug}`} className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+              <Scene className="h-28" variant={index % 2 ? 'chart' : 'course'} />
+              <div className="p-4">
+                <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
+                <h3 className="mt-1 text-[17px] font-semibold text-[#0A0A12]">{item.name}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#475569]">{item.blurb}</p>
+                <span className="mt-3 inline-block text-sm font-semibold text-[#EA580C]">View service →</span>
+              </div>
+            </Link>
+          ))}
+          <Link to="/contact" className="flex flex-col justify-between rounded-2xl bg-[#F97316] p-5 text-white">
+            <div>
+              <h3 className="text-xl font-semibold">Not sure where to start?</h3>
+              <p className="mt-2 text-sm leading-6">Tell us your goal and we’ll recommend the right service.</p>
+            </div>
+            <span className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-4 text-sm font-semibold text-[#0A0A12]">Contact us →</span>
+          </Link>
+        </div>
+        <div className="mt-8">
+          <CtaBand text="Not sure which service fits? Ask us." action="Book a free consultation" section="services" />
+        </div>
+      </div>
+    </section>
+
+    <AiAudit
+      title="Free AI Audit for your organisation"
+      lead="A no-obligation review across our seven services: training and eLearning, recruitment, IT assets, bookkeeping, localisation and marketing. Tell us which area to start with."
+      checks={[
+        'A look at how that area of your organisation works today',
+        'Where AI tools could help, with human oversight',
+        'What to prioritise first',
+        'A short report with AI opportunities and practical recommendations',
+      ]}
+      auditName="Free AI Audit for your organisation"
+      source="services"
+    />
+    <VideoSlot
+      eyebrow="Overview"
+      heading="Services overview video"
+      title="What JFKC can do for you (60 s)"
+      note="One short clip per service (7 × 8 s) with a title card for each, then a call-to-action to contact the team."
+      section="services"
+    />
+    <ConsultSection
+      title="Get a free consultation"
+      checks={['Free, no-obligation consultation', 'Recommendation across all 7 services', 'Reply from a JFKC specialist', 'Or request a Free AI Audit for your organisation']}
+      serviceName="eLearning / any service"
+      auditName="Free AI Audit for your organisation"
+      source="services"
+      submitLabel="Talk to our Team"
+      showServiceList
+    />
+    <ClosingBand title="Seeking agile learning solutions for your business?" primary="Talk to our Team" />
+  </main>
+);
 
 export default Services;
-

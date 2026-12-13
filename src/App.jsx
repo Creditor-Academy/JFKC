@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingContact from './components/ui/FloatingContact';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -28,11 +29,12 @@ export function AppShell() {
       <Navbar />
       <Suspense
         fallback={
-          <div className="min-h-[50vh]" role="status" aria-live="polite">
+          <div id="main" className="min-h-[50vh]" role="status" aria-live="polite">
             <span className="sr-only">Loading page</span>
           </div>
         }
       >
+        <div id="main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -53,8 +55,10 @@ export function AppShell() {
           <Route path="/learning-technology" element={<LearningTechnology />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </div>
       </Suspense>
       <Footer />
+      <FloatingContact />
     </>
   );
 }

@@ -1,47 +1,29 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { GoalPlanner } from '../components/ai/GoalPlanner';
-import { PillarOrbit } from '../components/home/PillarOrbit';
-import { HomeStage } from '../components/home/HomeStage';
+import { PILLARS } from '../data/pillars';
 import { StockPhoto } from '../components/visuals/StockPhoto';
+import { GoalPlanner } from '../components/ai/GoalPlanner';
 
-const NeuralField = lazy(() => import('../components/ai/NeuralField.jsx'));
-
-const LINE = 'JFKC works under four pillars.';
-
-function TypedLine() {
-  const [count, setCount] = useState(() => (
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? LINE.length : 0
-  ));
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    let index = 0;
-    const timer = window.setInterval(() => {
-      index += 1;
-      setCount(index);
-      if (index >= LINE.length) window.clearInterval(timer);
-    }, 42);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  return (
-    <h1 className="mt-4 max-w-4xl text-4xl font-medium tracking-tight text-white sm:text-6xl">
-      <span className="sr-only">{LINE}</span>
-      <span aria-hidden="true">
-        {LINE.slice(0, count)}
-        <span className="type-caret" />
-      </span>
-    </h1>
-  );
-}
+const TILES = [
+  { slug: 'elearning-digital-innovation', photo: 'tile-learn', place: 'tile-learn' },
+  { slug: 'cpa-bookkeeping', photo: 'tile-books', place: 'tile-books' },
+  { slug: 'recruitment-staffing', photo: 'tile-staff', place: 'tile-staff' },
+  { slug: 'digital-marketing', photo: 'tile-brand', place: 'tile-brand' },
+];
 
 const TEAM = [
   { low: 15, high: 20, label: 'Instructional designers' },
   { low: 20, high: 25, label: 'Accounting & CPA professionals' },
   { low: 15, high: 20, label: 'Talent acquisition specialists' },
+];
+
+const PAIRS = [
+  { slug: 'elearning-digital-innovation', photo: 'tile-learn', kicker: 'Storyboard', lines: ['Scene: a late delivery', 'Choice: ask, or read policy', 'A specialist marks it'] },
+  { slug: 'cpa-bookkeeping', photo: 'tile-books', kicker: 'Invoice to ledger', lines: ['Northwind Paper · INV-1042', 'Office supplies · 18400', 'A Chartered Accountant reviews'] },
+  { slug: 'recruitment-staffing', photo: 'tile-staff', kicker: 'Match scores', lines: ['Sample A · 86', 'Sample B · 74', 'A specialist decides'] },
+  { slug: 'digital-marketing', photo: 'tile-brand', kicker: 'Brand line', lines: ['Sample Co.', 'Helps teams ship work.', 'A specialist checks the line'] },
 ];
 
 function StatOrb({ low, high, label }) {
@@ -65,61 +47,100 @@ function StatOrb({ low, high, label }) {
 
   return (
     <li className="flex w-36 flex-col items-center">
-      <div className="stat-orb" aria-hidden="true">
-        {settled ? `${low}–${high}` : value}
-      </div>
-      <p className="mt-3 text-center text-xs leading-snug font-medium text-white" aria-hidden="true">{label}</p>
+      <div className="stat-orb" aria-hidden="true">{settled ? `${low}–${high}` : value}</div>
+      <p className="mt-3 text-center text-xs font-medium text-white" aria-hidden="true">{label}</p>
       <p className="sr-only">{low}–{high} {label}, working with AI.</p>
     </li>
   );
 }
 
+function Tile({ slug, photo, place }) {
+  const pillar = PILLARS.find((item) => item.slug === slug);
+  return (
+    <Link to={pillar.to} className={`photo-tile ${place} group relative block overflow-hidden rounded-3xl`}>
+      <StockPhoto name={photo} alt="" className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="(min-width: 1024px) 50vw, 100vw" />
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A12]/80 via-[#0A0A12]/15 to-cyan-400/10" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#F97316]/25 to-transparent" />
+      <span className="absolute bottom-4 left-4 right-4 text-xl font-semibold text-white sm:text-2xl">{pillar.name}</span>
+    </Link>
+  );
+}
+
 const Home = () => (
-  <main className="bg-[#05050c] text-white">
+  <main className="bg-[#f6f1ea] text-[#1c140f]">
     <SEO {...seo.home} />
-    <section className="relative min-h-[100svh] overflow-hidden">
-      <Suspense fallback={null}>
-        <NeuralField />
-      </Suspense>
-      <div className="light-beam light-beam-a" aria-hidden="true" />
-      <div className="light-beam light-beam-b" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,12,0.05),rgba(5,5,12,0.82))]" />
-      <div className="relative z-10 mx-auto flex max-w-6xl flex-col px-4 pt-8 pb-6 sm:px-6">
-        <p className="text-xs font-semibold tracking-[0.28em] text-[#FB923C]">AI CORE</p>
-        <TypedLine />
-        <p className="mt-4 max-w-xl text-lg text-white/75">AI adoption and technology, delivered by AI and expert people working together.</p>
-        <PillarOrbit />
-      </div>
-    </section>
-    <section className="rise relative isolate overflow-hidden border-y border-white/10">
-      <StockPhoto name="books-team" alt="Colleagues standing together in an office" overlay className="parallax-photo !absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="100vw" />
-      <div className="relative z-10 mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-3">
-        <h2 className="text-lg font-semibold md:col-span-3">How we work: layered, structured design</h2>
-        <div className="md:col-span-3">
-          <ul className="flex flex-wrap justify-center gap-6" aria-label="Team, working with AI">
-            {TEAM.map((stat) => <StatOrb key={stat.label} {...stat} />)}
-          </ul>
-          <p className="mt-4 text-center text-sm font-medium tracking-wide text-[#FDBA74]">Working with AI</p>
+    <section className="relative min-h-[88vh] overflow-hidden">
+      <StockPhoto name="hero-team" priority alt="A diverse team working together around laptops in warm light" className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="100vw" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0A12]/80 via-[#0A0A12]/45 to-[#0A0A12]/20" />
+      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-70" viewBox="0 0 1200 700" aria-hidden="true">
+        <path d="M80 520 C 280 420, 420 180, 760 220" fill="none" stroke="rgba(249,115,22,0.7)" strokeWidth="1.5" />
+        <path d="M140 160 C 360 240, 520 80, 980 140" fill="none" stroke="rgba(34,211,238,0.55)" strokeWidth="1.5" />
+      </svg>
+      <div className="relative z-10 mx-auto grid min-h-[88vh] max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
+        <div>
+          <p className="core-pulse inline-flex h-14 w-14 items-center justify-center rounded-full border border-orange-200/50 bg-black/30 text-xs font-semibold text-white">JFKC</p>
+          <h1 className="mt-4 max-w-xl text-4xl font-medium tracking-tight text-white sm:text-6xl">AI speed. Human judgement. One team.</h1>
+          <p className="mt-4 max-w-md text-lg text-white/85">AI drafts. Specialists review.</p>
+          <Link to="/contact#consult" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Book a free consultation</Link>
         </div>
-        <p className="text-sm text-white md:col-span-3">US, UK, Europe, GCC and India.</p>
-        <p className="text-sm text-white">Full service life cycle, faster.</p>
-        <p className="text-sm text-white">Layered. Structured.</p>
-        <p className="text-sm text-white">Storyboards, ahead of the expected timeline.</p>
+        <div className="hidden gap-3 lg:grid" aria-hidden="true">
+          <article className="glass ml-auto w-64 rounded-2xl p-3 text-sm text-white">
+            <p className="text-[10px] tracking-[0.16em] text-[#FDBA74]">STORYBOARD</p>
+            <p className="mt-1">Scene · Choice · Review</p>
+          </article>
+          <article className="glass w-72 rounded-2xl p-3 text-sm text-white">
+            <p className="text-[10px] tracking-[0.16em] text-[#FDBA74]">INVOICE → LEDGER</p>
+            <p className="mt-1">INV-1042 · Office supplies</p>
+          </article>
+          <article className="glass ml-10 w-60 rounded-2xl p-3 text-sm text-white">
+            <p className="text-[10px] tracking-[0.16em] text-[#FDBA74]">MATCH SCORES</p>
+            <p className="mt-1">Sample A 86 · Sample B 74</p>
+          </article>
+        </div>
       </div>
     </section>
-    <section id="samples" className="rise relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h2 className="text-2xl font-semibold">Live samples</h2>
-      <p className="mt-2 text-sm text-white/65">Sample data. Nothing is uploaded.</p>
-      <div className="mt-6">
-        <HomeStage />
+
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="bento">
+        {TILES.map((tile) => <Tile key={tile.slug} {...tile} />)}
       </div>
     </section>
-    <section className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+
+    <section className="relative isolate overflow-hidden">
+      <StockPhoto name="band-team" alt="A diverse team collaborating around a wooden table" overlay className="parallax-photo !absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="100vw" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
+        <h2 className="text-lg font-semibold text-white">How we work: layered, structured design</h2>
+        <ul className="mt-8 flex flex-wrap justify-center gap-6" aria-label="Team, working with AI">
+          {TEAM.map((stat) => <StatOrb key={stat.label} {...stat} />)}
+        </ul>
+        <p className="mt-4 text-sm font-medium tracking-wide text-[#FDBA74]">Working with AI</p>
+        <p className="mt-3 text-sm text-white">US, UK, Europe, GCC and India.</p>
+      </div>
+    </section>
+
+    <section id="samples" className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6">
+      {PAIRS.map((pair, index) => {
+        const pillar = PILLARS.find((item) => item.slug === pair.slug);
+        return (
+          <article key={pair.slug} className={`grid items-center gap-4 overflow-hidden rounded-3xl bg-white md:grid-cols-2 ${index % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
+            <StockPhoto name={pair.photo} alt="" className="h-64 w-full rounded-none md:h-full" sizes="(min-width: 768px) 50vw, 100vw" />
+            <div className="p-5">
+              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#EA580C] uppercase">AI drafts, our specialists review</p>
+              <h2 className="mt-2 text-2xl font-semibold">{pair.kicker}</h2>
+              <ul className="mt-3 space-y-2">
+                {pair.lines.map((line, lineIndex) => (
+                  <li key={line} className="frame-in rounded-xl bg-[#f6f1ea] px-3 py-2 text-sm" style={{ animationDelay: `${lineIndex * 120}ms` }}>{line}</li>
+                ))}
+              </ul>
+              <Link to={pillar.to} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#EA580C]">Open {pillar.short}</Link>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+
+    <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
       <GoalPlanner />
-      <div className="mt-6 flex flex-wrap gap-4 text-sm">
-        <Link to="/ai" className="font-semibold text-[#FDBA74]">AI at JFKC, powered by Grok Bot</Link>
-        <Link to="/contact#consult" className="font-semibold text-white">Book a free consultation</Link>
-      </div>
     </section>
   </main>
 );

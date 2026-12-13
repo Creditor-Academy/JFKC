@@ -80,7 +80,8 @@ const Home = () => (
     <PillarRing />
 
     <section className="relative isolate overflow-hidden">
-      <StockPhoto name="band-team" alt="A diverse team collaborating around a wooden table" overlay className="parallax-photo !absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="100vw" />
+      <StockPhoto name="band-team" alt="A diverse team collaborating around a wooden table" priority className="parallax-photo !absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="100vw" />
+      <div className="absolute inset-0 bg-black/75" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
         <h2 className="text-lg font-semibold text-white">How we work: layered, structured design</h2>
         <ul className="mt-8 flex flex-wrap justify-center gap-6" aria-label="Team, working with AI">
@@ -96,7 +97,7 @@ const Home = () => (
         const pillar = PILLARS.find((item) => item.slug === pair.slug);
         return (
           <article key={pair.slug} className={`grid items-center gap-4 overflow-hidden rounded-3xl border border-white/10 bg-[#111] md:grid-cols-2 ${index % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
-            <StockPhoto name={pair.photo} alt="" className="h-64 w-full rounded-none md:h-full" sizes="(min-width: 768px) 50vw, 100vw" />
+            <StockPhoto name={pair.photo} alt="" priority className="h-64 w-full rounded-none md:h-80" sizes="(min-width: 768px) 50vw, 100vw" />
             <div className="p-5">
               <p className="text-[10px] font-semibold tracking-[0.16em] text-[#EA580C] uppercase">AI drafts, our specialists review</p>
               <h2 className="mt-2 text-2xl font-semibold">{pair.kicker}</h2>

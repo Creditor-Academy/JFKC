@@ -38,7 +38,7 @@ export function PillarRing() {
 
   return (
     <section id="pillar-hall" className="pillar-hall">
-      <div className="mx-auto grid min-h-screen max-w-[1440px] items-center gap-8 px-6 py-10 lg:grid-cols-[35%_65%] lg:px-10">
+      <div className="mx-auto grid min-h-screen min-w-0 max-w-[1440px] items-center gap-8 px-6 py-10 lg:grid-cols-[35%_65%] lg:px-10">
         <div>
           <p className="text-sm font-semibold tracking-[0.18em] text-[#F97316]">JFKC</p>
           <h2 className="mt-4 max-w-md text-5xl leading-[0.95] font-bold text-white sm:text-[72px]">
@@ -84,15 +84,15 @@ export function PillarRing() {
           </div>
         </div>
 
-        <div className="lg:hidden">
-          <div className="flex h-14 items-center justify-center bg-black">
+        <div className="min-w-0 lg:hidden">
+          <div className="flex h-14 w-full items-center justify-center bg-black">
             <p className="text-3xl font-bold tracking-[0.14em]">JFKC</p>
           </div>
-          <div className="mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
+          <div className="mt-3 grid grid-cols-2 gap-3">
             {PILLARS.map((pillar) => (
-              <div key={pillar.slug} className="w-[210px] shrink-0 snap-center">
-                <Link to={pillar.to} className="pillar-face" aria-label={pillar.name}>
-                  <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="240px" />
+              <div key={pillar.slug} className="min-w-0">
+                <Link to={pillar.to} className="pillar-face w-full" aria-label={pillar.name}>
+                  <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="45vw" />
                 </Link>
                 <p className="mt-2 text-left text-sm leading-snug font-semibold text-white">{pillar.name}</p>
               </div>

@@ -21,9 +21,6 @@ export const services = [
       'At JF Knowledge Centre, we design and develop learning experiences that capture attention, improve retention, and drive real behaviour change. Whether you need Instructor-Led Training, Virtual Instructor-Led Training, e-learning modules, or fully blended programmes, our team turns complex knowledge into clear, engaging, and measurable learning.',
       'We support the full content lifecycle — from needs analysis and curriculum design through SME validation, instructional design, and final delivery — so materials stay engaging, accurate, and built for retention.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1400&auto=format&fit=crop',
-    imageAlt: 'Workshop group planning instructional design around a conference table',
     Icon: PenTool,
     highlights: [
       'Instructor-Led Training (ILT) and Immersive ILT',
@@ -80,9 +77,6 @@ export const services = [
     intro: [
       'JF Knowledge Centre helps organisations find, screen, and onboard skilled professionals quickly through recruitment, staffing, and staff augmentation. Whether you need permanent employees, contract resources, or a temporary team extension, we deliver pre-vetted talent that fits the role and your culture.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1400&auto=format&fit=crop',
-    imageAlt: 'Colleagues talking together during a recruitment meeting',
     Icon: Users,
     highlights: [
       'Permanent recruitment and direct hire',
@@ -125,9 +119,6 @@ export const services = [
     intro: [
       'We provide IT asset management and Annual Maintenance Contract (AMC) services so your hardware, software, and websites stay reliable. From laptop provisioning to preventive maintenance and website support, we take care of the technology so your team can focus on work that matters.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=1400&auto=format&fit=crop',
-    imageAlt: 'IT specialist supporting workplace laptops and hardware',
     Icon: MonitorCheck,
     highlights: [
       'Annual Maintenance Contract (AMC) for hardware',
@@ -171,9 +162,6 @@ export const services = [
     intro: [
       'Our bookkeeping and accounting services give business owners accurate records, timely reports, and the confidence to make better decisions. We handle the numbers with precision so you can focus on running and scaling your organisation.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1400&auto=format&fit=crop',
-    imageAlt: 'Accountant reviewing figures with a calculator and documents',
     Icon: Briefcase,
     highlights: [
       'Monthly bookkeeping',
@@ -215,9 +203,6 @@ export const services = [
     intro: [
       'We provide data annotation, professional translation, and cultural localization that help organisations build better AI systems and communicate effectively across markets.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1400&auto=format&fit=crop',
-    imageAlt: 'Person with a map planning content for global audiences',
     Icon: Languages,
     highlights: [
       'Data annotation services',
@@ -259,9 +244,6 @@ export const services = [
     intro: [
       'Our digital marketing services are built around sustainable growth. We combine search, social, content strategy, and performance campaigns to attract the right audience and convert them into customers.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?q=80&w=1400&auto=format&fit=crop',
-    imageAlt: 'Marketer reviewing campaign performance on a laptop',
     Icon: Megaphone,
     highlights: [
       'Search engine optimization (SEO)',
@@ -304,9 +286,6 @@ export const services = [
     intro: [
       'We create e-learning and digital learning that improve completion, retention, and on-the-job application. From foundational courses to advanced programmes, micro-learning, simulations, and high-impact video — we design learning that works.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop',
-    imageAlt: 'Learner working through an online course on a laptop',
     Icon: Sparkles,
     highlights: [
       'E-learning courses from Level 1 to Level 5',

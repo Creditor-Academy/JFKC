@@ -23,7 +23,7 @@ const NotFound = () => {
   }, []);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-100 via-orange-50 to-slate-50 font-[family-name:var(--font-display)]">
+    <main className="min-h-screen bg-[#f6f7f9] font-[family-name:var(--font-display)]">
       <SEO
         title="404 — Page Not Found | JF Knowledge Centre"
         description="The page you're looking for doesn't exist. Return to JF Knowledge Centre to explore e-learning, LMS solutions, and business services."
@@ -32,7 +32,7 @@ const NotFound = () => {
       />
 
       {/* Dark hero banner — matches site pattern */}
-      <section className="relative overflow-hidden bg-[#0c1220] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pb-24">
+      <section className="relative overflow-hidden bg-[#0c1220] pt-12 pb-12 sm:pt-16 sm:pb-20 lg:pb-24">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.18),transparent_55%)]"
           aria-hidden="true"

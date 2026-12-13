@@ -7,15 +7,41 @@ export const organizationSchema = {
   alternateName: 'JFKC',
   url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/logobg.png`,
-  email: 'info@jfknowledge.com',
+  email: 'project.manager@jfknowledge.com',
   telephone: '+91-9818238969',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
-    addressLocality: 'New Delhi',
-    postalCode: '110025',
-    addressCountry: 'IN',
-  },
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
+      addressLocality: 'New Delhi',
+      postalCode: '110025',
+      addressCountry: 'IN',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '600 1st Ave',
+      addressLocality: 'Seattle',
+      addressRegion: 'WA',
+      postalCode: '98104',
+      addressCountry: 'US',
+    },
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+91-9818238969',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: 'English',
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+1-425-400-9246',
+      contactType: 'customer service',
+      areaServed: 'US',
+      availableLanguage: 'English',
+    },
+  ],
 };
 
 const CRUMB_LABELS = {
@@ -129,7 +155,7 @@ export const plainText = (value) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-export const blogPostingSchema = (post, path) => {
+export const blogPostingSchema = (post, path, image) => {
   const canonical = `${SITE_ORIGIN}${path}`;
   const published = isoDate(post.date);
   return {
@@ -138,7 +164,7 @@ export const blogPostingSchema = (post, path) => {
     headline: post.title,
     description: post.metaDescription || post.excerpt,
     ...(published ? { datePublished: published } : {}),
-    image: absoluteUrl(post.image),
+    image: absoluteUrl(image || post.image),
     articleSection: post.category,
     author: {
       '@type': 'Organization',
@@ -149,6 +175,31 @@ export const blogPostingSchema = (post, path) => {
     mainEntityOfPage: canonical,
   };
 };
+
+export const faqSchemaFromItems = (items) => {
+  const clean = (items || []).filter((item) => item?.q && item?.a);
+  if (!clean.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: clean.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+};
+
+export const videoObjectSchema = (media) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: media.title,
+  description: media.description,
+  thumbnailUrl: absoluteUrl(media.poster),
+  contentUrl: absoluteUrl(media.src),
+  uploadDate: '2026-12-13',
+  duration: media.duration,
+});
 
 export const faqPageSchema = (post) => {
   const items = (post.body || [])

@@ -24,7 +24,9 @@ body,
 
 body {
   overflow-x: hidden;
-  background: #0a0604;
+  background: #f6f7f9;
+  color: #1f2937;
+  font-family: var(--font-display);
 }
 
 @keyframes hero-rise {

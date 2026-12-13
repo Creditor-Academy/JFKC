@@ -2,6 +2,8 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingContact from './components/FloatingContact';
+import { ActiveVideoProvider } from './components/media/VideoSlot';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -24,7 +26,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 
 export function AppShell() {
   return (
-    <>
+    <ActiveVideoProvider>
       <Navbar />
       <Suspense
         fallback={
@@ -55,7 +57,8 @@ export function AppShell() {
         </Routes>
       </Suspense>
       <Footer />
-    </>
+      <FloatingContact />
+    </ActiveVideoProvider>
   );
 }
 

@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { getBlogBySlug } from '../data/blogs';
 import SEO from '../components/SEO';
 import { absoluteUrl, blogPostingSchema, faqPageSchema } from '../data/schema';
+import { resolveSlot } from '../data/sampleVideos';
+import { ClickVideo } from '../components/media/VideoSlot';
 
 const renderFormattedText = (text) => {
   if (typeof text !== 'string') return text;
@@ -68,8 +70,9 @@ const BlogDetail = () => {
   }
 
   const path = `/blog/${slug}`;
+  const media = resolveSlot(`blog.detail.${slug}`);
   const faqSchema = faqPageSchema(post);
-  const structuredData = [blogPostingSchema(post, path), faqSchema].filter(Boolean);
+  const structuredData = [blogPostingSchema(post, path, media.poster), faqSchema].filter(Boolean);
 
   return (
     <main className="min-h-screen bg-white font-[family-name:var(--font-display)]">
@@ -77,7 +80,7 @@ const BlogDetail = () => {
         title={post.metaTitle || post.title}
         description={post.metaDescription || post.excerpt}
         path={path}
-        image={absoluteUrl(post.image)}
+        image={absoluteUrl(media.poster)}
         ogType="article"
         breadcrumbLabel={post.title}
         jsonLd={structuredData}
@@ -111,15 +114,10 @@ const BlogDetail = () => {
       </section>
 
       <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <img
-          src={post.image}
-          alt={post.imageAlt || post.title}
-          className="mb-10 w-full rounded-2xl aspect-[16/9] object-cover"
-          width={1200}
-          height={675}
-          fetchPriority="high"
-          decoding="async"
-        />
+        <div className="mb-10 overflow-hidden rounded-2xl bg-[#0A0A12]">
+          <ClickVideo slot={`blog.detail.${slug}`} rounded="rounded-none" />
+          <p className="px-4 py-3 text-sm text-white/80">{media.title}. {media.description}</p>
+        </div>
         <div className="space-y-5 text-base leading-relaxed text-slate-600">
           {post.body.map((block, index) => {
             if (typeof block === 'string') {

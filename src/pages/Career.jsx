@@ -1,3 +1,4 @@
+import { email } from '../data/site';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
 import { resolveSlot } from '../data/sampleVideos';
@@ -19,10 +20,15 @@ const Career = () => (
     <PageHero
       eyebrow="Careers"
       title={<>Careers at <span className="text-[#F97316]">JF Knowledge Centre</span></>}
-      lead="We hire for instructional design, eLearning development, multimedia and learning technology. Open roles are confirmed with the team. This page does not list vacancies that have not been published."
+      lead="No open roles right now. Send us your CV and we'll be in touch."
       slot="career.hero"
       crumbs={[{ label: 'Home', to: '/' }, { label: 'Careers' }]}
-      primary={{ label: 'Talk to us about roles', href: '/contact#consult', event: 'cta_click', params: { label: 'Careers enquiry', section: 'career' } }}
+      primary={{
+        label: 'Send your CV',
+        href: `mailto:${email}`,
+        event: 'email_click',
+        params: { section: 'career' },
+      }}
     />
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <SectionIntro eyebrow="The work" title="What you would be part of" />
@@ -34,8 +40,11 @@ const Career = () => (
           </article>
         ))}
       </div>
-      <p className="mt-8 max-w-3xl text-sm leading-relaxed text-[#475569]">
-        There is no public vacancy list on this page yet. [to confirm: open roles] Send a note through the contact form and say the kind of work you do.
+      <p className="mt-8 max-w-3xl text-base leading-relaxed text-[#1F2937]">
+        No open roles right now. Send us your CV and we'll be in touch.{' '}
+        <a className="font-semibold text-[#F97316]" href={`mailto:${email}`}>
+          {email}
+        </a>
       </p>
     </section>
     <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6 lg:px-8">
@@ -43,7 +52,7 @@ const Career = () => (
         <ClickVideo slot="career.sample" rounded="rounded-none" />
       </div>
     </section>
-    <ClosingBand title="Introduce yourself" text="Use the contact form. Tell us the role you want and where you are based." section="career" />
+    <ClosingBand title="Send us your CV" text="No open roles right now. Email project.manager@jfknowledge.com and we'll be in touch." section="career" />
   </main>
 );
 

@@ -42,6 +42,47 @@ export const organizationSchema = {
       availableLanguage: 'English',
     },
   ],
+  sameAs: ['https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/'],
+  openingHours: ['Mo-Fr 09:00-19:00', 'Mo-Fr 09:00-17:00'],
+  location: [
+    {
+      '@type': 'LocalBusiness',
+      name: 'JF Knowledge Centre, New Delhi',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
+        addressLocality: 'New Delhi',
+        postalCode: '110025',
+        addressCountry: 'IN',
+      },
+      openingHours: 'Mo-Fr 09:00-19:00',
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '19:00',
+      },
+    },
+    {
+      '@type': 'LocalBusiness',
+      name: 'JF Knowledge Centre, Seattle',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '600 1st Ave',
+        addressLocality: 'Seattle',
+        addressRegion: 'WA',
+        postalCode: '98104',
+        addressCountry: 'US',
+      },
+      openingHours: 'Mo-Fr 09:00-17:00',
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '17:00',
+      },
+    },
+  ],
 };
 
 const CRUMB_LABELS = {

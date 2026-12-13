@@ -1,9 +1,9 @@
-const where = 'Two offices. India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025. India office hours [to confirm]. United States: 600 1st Ave, Seattle, WA 98104, 9:00 AM to 5:00 PM EST, Monday to Friday.';
-const cost = 'It depends on scope. After a free consultation we send a clear proposal before any work starts. [to confirm: pricing approach]';
-const start = 'Usually soon after the scope is agreed. [to confirm: typical start time]';
+const where = 'Two offices. India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025, Monday–Friday, 9:00 AM – 7:00 PM IST. United States: 600 1st Ave, Seattle, WA 98104, Monday–Friday, 9:00 AM – 5:00 PM EST.';
+const cost = 'Custom quote. Book a free consultation and we will scope the work. We do not publish prices.';
+const start = 'We agree a start date after the consultation, once the scope is clear.';
 
 const sharedTail = [
-  { q: 'How much does it cost?', a: cost },
+  { q: 'How is this priced?', a: cost },
   { q: 'How quickly can we start?', a: start },
   { q: 'Where are you based?', a: where },
 ];
@@ -120,7 +120,7 @@ export const serviceExtras = {
     ],
     process: [
       ['Asset review', 'What you have, and what is at risk.'],
-      ['AMC scope', 'A written service level and cost.'],
+      ['AMC scope', 'A written service level and a custom quote.'],
       ['Provisioning', 'Devices and software brought onto the contract.'],
       ['Prevention', 'Scheduled maintenance.'],
       ['Helpdesk', 'A place to log issues and get them closed.'],
@@ -128,7 +128,7 @@ export const serviceExtras = {
     faqs: [
       { q: 'What does hardware AMC cover?', a: 'Laptops, desktops, servers, printers and networking equipment, with preventive maintenance and a helpdesk.' },
       { q: 'Do you maintain websites too?', a: 'Yes. Website maintenance and technical support are part of the IT asset services.' },
-      { q: 'Which cities do you support on site?', a: '[to confirm: on-site coverage area and response times]' },
+      { q: 'Do you support on site?', a: 'On-site and remote support available, ask us about your location.' },
       ...sharedTail,
     ],
   },
@@ -191,7 +191,7 @@ export const serviceExtras = {
     faqs: [
       { q: 'Is this only translation?', a: 'No. Localization adapts examples and tone for the market. Data annotation is available when the project is training an AI system.' },
       { q: 'Can you localize narrated lessons?', a: 'Yes. Voice-over and on-screen text can be adapted together so the lesson still makes sense.' },
-      { q: 'Which languages do you cover?', a: 'The language pair is confirmed in the proposal. [to confirm: language list]' },
+      { q: 'Which languages do you cover?', a: 'Translation into multiple languages, ask us about yours.' },
       ...sharedTail,
     ],
   },
@@ -232,7 +232,7 @@ export const homeFaqs = [
   { q: 'Are your courses compatible with our LMS?', a: 'Yes. Content is mobile-friendly and LMS-ready, packaged as SCORM or xAPI.' },
   { q: 'Do you have your own LMS?', a: 'Yes. Athena is our AI-powered LMS for delivering courses, tracking progress and managing training at scale.' },
   { q: 'Which industries do you work with?', a: 'Thirteen: BFSI, retail, logistics, corporate, healthcare, aviation, manufacturing, energy, IT, education, hospitality, telecom and government.' },
-  { q: 'How much does a custom course cost?', a: cost },
+  { q: 'How is a custom course priced?', a: cost },
   { q: 'We already have content. Can you work with it?', a: 'Yes. We can redesign existing material and migrate legacy courses to modern tools.' },
   { q: 'Where are you based?', a: where },
 ];

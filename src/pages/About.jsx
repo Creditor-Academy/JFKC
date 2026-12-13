@@ -32,9 +32,6 @@ const About = () => (
         <p>
           We design and build learning that people can finish and use: instructor-led, virtual and digital. Athena, our LMS, is part of that work. So are recruitment, IT asset support, bookkeeping, localization and digital marketing when a client wants one partner rather than five.
         </p>
-        <p>
-          Client logos, testimonials and case-study figures are not published here until they are approved. [to confirm: approved client logos and quotes]
-        </p>
       </div>
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {guides.map(([slot, title, text]) => (

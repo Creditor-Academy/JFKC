@@ -33,7 +33,7 @@ const IndustryDetail = () => {
           <SectionIntro eyebrow="The work" title={`Learning for ${industry.name}`} />
           <p className="mt-4 text-base leading-relaxed text-[#475569]">{industry.text}</p>
           <p className="mt-4 text-sm text-[#475569]">
-            The video on this page is a JFKC sample, {sample.title}. It is not a client case study for this industry. Client logos and results stay off the site until they are approved. [to confirm: approved client logos and quotes]
+            The video on this page is a JFKC sample, {sample.title}. It is not a client case study for this industry.
           </p>
           <CtaRow text="Want this discussed for your team?" label="Request a sample" href="/contact#consult" section={slug} />
         </div>

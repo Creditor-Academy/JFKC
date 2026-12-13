@@ -280,13 +280,6 @@ const Home = () => {
             </Link>
           ))}
         </div>
-        <div className="mt-6 flex flex-col gap-4 rounded-3xl bg-[#0A0A12] p-5 text-white sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="text-lg font-semibold">Free download: Custom vs off-the-shelf eLearning guide</h3>
-            <p className="mt-1 text-sm text-white/70">The file is <span className="text-[#FDBA74]">[to confirm: asset]</span>. Ask for it in the form and we will send it when it is ready.</p>
-          </div>
-          <Button href="#consult" trackEvent="sample_request" trackParams={{ label: 'Get it free', section: 'home-guide' }}>Get it free</Button>
-        </div>
       </section>
 
       <FreeAiAudit

@@ -1,5 +1,5 @@
-const cost = 'It depends on scope. After a free consultation we send a clear proposal before any work starts. [to confirm: pricing approach]';
-const where = 'Two offices. India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025. India office hours [to confirm]. United States: 600 1st Ave, Seattle, WA 98104, 9:00 AM to 5:00 PM EST, Monday to Friday.';
+const cost = 'Custom quote. Book a free consultation and we will scope the work. We do not publish prices.';
+const where = 'Two offices. India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025, Monday–Friday, 9:00 AM – 7:00 PM IST. United States: 600 1st Ave, Seattle, WA 98104, Monday–Friday, 9:00 AM – 5:00 PM EST.';
 
 export const immersiveTopics = [
   { name: 'Gamification', text: 'Game elements such as points, badges, levels and leaderboards, used inside a course so learners can see progress.' },
@@ -48,7 +48,7 @@ export function offeringFaqs(subject) {
   return [
     { q: `What is included in ${subject}?`, a: `The formats listed on this page. We scope a programme after a conversation about the audience and the outcome.` },
     { q: 'Will this run in our LMS?', a: 'Digital pieces are built to be mobile-friendly and LMS-ready, including SCORM or xAPI where that is the package you need.' },
-    { q: 'How much does it cost?', a: cost },
+    { q: 'How is this priced?', a: cost },
     { q: 'Where are you based?', a: where },
   ];
 }

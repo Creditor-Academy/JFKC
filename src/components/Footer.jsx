@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.webp';
 import { services } from '../data/services';
-import { email, offices, phones, serviceNavLabel, serviceOrder, solutionsNav } from '../data/site';
+import { email, linkedIn, offices, phones, serviceNavLabel, serviceOrder, solutionsNav } from '../data/site';
 import { track } from '../lib/track';
 
 const orderedServices = serviceOrder
@@ -19,7 +19,12 @@ const Footer = () => {
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">
             Your reliable knowledge partner. We help enterprises build learning, and support the teams behind it with talent, technology, finance and marketing.
           </p>
-          <p className="mt-4 text-xs text-white/60">[to confirm: social profile URLs]</p>
+          <a
+            href={linkedIn}
+            className="mt-4 inline-flex text-sm font-semibold text-white hover:text-[#FDBA74]"
+          >
+            LinkedIn
+          </a>
         </div>
         <div>
           <h2 className="text-sm font-semibold tracking-wide text-white">Services</h2>

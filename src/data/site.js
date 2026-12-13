@@ -13,15 +13,17 @@ export const offices = {
     label: 'India',
     lines: ['GF-41, Omaxe Square, Jasola District Centre', 'New Delhi 110025'],
     maps: 'https://maps.google.com/?q=Omaxe+Square+Jasola+District+Centre+New+Delhi',
-    hoursNote: 'India office hours [to confirm]',
+    hoursNote: 'Monday–Friday, 9:00 AM – 7:00 PM IST',
   },
   us: {
     label: 'United States',
     lines: ['600 1st Ave', 'Seattle, WA 98104'],
     maps: 'https://maps.google.com/?q=600+1st+Ave+Seattle+WA+98104',
-    hoursNote: '9:00 AM to 5:00 PM EST, Monday to Friday',
+    hoursNote: 'Monday–Friday, 9:00 AM – 5:00 PM EST',
   },
 };
+
+export const linkedIn = 'https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/';
 
 export const solutionsNav = [
   { label: 'Immersive Learning', to: '/immersive-learning' },

@@ -177,14 +177,6 @@ export function FaqList({ heading = 'Frequently Asked Questions', intro, items }
   );
 }
 
-export function Confirm({ children }) {
-  return (
-    <span className="mx-0.5 inline-flex rounded-full bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800">
-      [to confirm: {children}]
-    </span>
-  );
-}
-
 const CONTACT_SCRIPT_URL = import.meta.env.VITE_CONTACT_SCRIPT_URL;
 
 export function LeadForm({
@@ -336,7 +328,7 @@ export function LeadForm({
             {submitting ? 'Sending…' : 'Talk to our Team'}
           </Button>
           <p className="mt-3 text-xs text-[#475569]">
-            Four fields are required. We reply within <Confirm>reply time</Confirm>.
+            Four fields are required. We reply within 1 business day.
           </p>
           {status ? (
             <p className={`mt-3 text-sm font-medium ${status.type === 'sent' ? 'text-green-700' : 'text-red-700'}`} role="status">
@@ -367,7 +359,7 @@ export function FreeAiAudit({ title, text, points, posterSlot, section }) {
           ))}
         </ul>
         <p className="mt-4 text-sm text-[#475569]">
-          You receive a short report with opportunities and recommendations. Turnaround <Confirm>turnaround</Confirm>. No obligation to proceed.
+          You receive a short report with opportunities and recommendations. No obligation to proceed.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button

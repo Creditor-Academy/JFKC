@@ -26,7 +26,7 @@ export const seo = {
   career: {
     title: 'Careers at JF Knowledge Centre | eLearning & Design Jobs',
     description:
-      'Explore careers at JF Knowledge Centre in instructional design, eLearning development, multimedia and learning technology. See open roles and apply.',
+      'Careers at JF Knowledge Centre in instructional design, eLearning and multimedia. No open roles right now. Send a CV and we will be in touch.',
     keywords:
       'JF Knowledge Centre careers, jobs at JF Knowledge Centre, e-learning jobs, instructional design careers, digital learning jobs',
     path: '/career',

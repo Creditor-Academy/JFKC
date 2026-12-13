@@ -67,7 +67,7 @@ export function PageHero({
 
 export const reassuranceChips = [
   'Free consultation',
-  'Reply within [to confirm]',
+  'We reply within 1 business day.',
   'One accountable partner',
   '+91 98182 38969',
   '+1 (425) 400-9246',

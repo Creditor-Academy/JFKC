@@ -18,7 +18,7 @@ const Contact = () => (
     <PageHero
       eyebrow="Contact"
       title={<>Contact <span className="text-[#F97316]">JF Knowledge Centre</span></>}
-      lead="Share a short brief. A specialist replies. This is not a call centre. India office hours are still to be confirmed."
+      lead="Share a short brief. We reply within 1 business day. This is not a call centre."
       slot="contact.hero"
       crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
       primary={{ label: 'Go to the form', href: '#consult', params: { label: 'Go to the form', section: 'contact' } }}
@@ -52,7 +52,7 @@ const Contact = () => (
     </section>
     <LeadForm
       title="Send a brief"
-      points={['Name, phone, email and company', 'Tell us the service', 'A specialist replies. [to confirm: reply time]']}
+        points={['Name, phone, email and company', 'Tell us the service', 'We reply within 1 business day.']}
       serviceOptions={formOptions}
       defaultService="eLearning / any service"
       section="contact"

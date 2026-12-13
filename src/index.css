@@ -574,11 +574,19 @@ code {
   padding-top: 0.75rem;
 }
 
-.concept-row {
+.concept-row,
+.concept-names {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
+}
+
+.concept-row {
   transform-style: preserve-3d;
+}
+
+.concept-names {
+  margin-top: 0.75rem;
 }
 
 .pillar-col {
@@ -633,12 +641,12 @@ code {
 }
 
 .work-card {
-  position: relative;
-  min-height: 420px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: 16px;
   border: 1px solid rgba(249, 115, 22, 0.55);
-  background: #111827;
+  background: #0b0b0c;
   transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
 }
 
@@ -651,14 +659,8 @@ code {
 
 @media (min-width: 768px) {
   .work-bento {
-    grid-template-columns: 1.15fr 1fr 1fr;
-    grid-template-rows: 340px 300px;
+    grid-template-columns: 1fr 1fr;
   }
-
-  .work-learn { grid-column: 1; grid-row: 1 / span 2; min-height: 0; }
-  .work-books { grid-column: 2 / span 2; grid-row: 1; min-height: 0; }
-  .work-staff { grid-column: 2; grid-row: 2; min-height: 0; }
-  .work-brand { grid-column: 3; grid-row: 2; min-height: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -126,12 +126,11 @@ export function AiAtWork() {
         <h2 className="mt-3 max-w-xl text-4xl font-bold tracking-tight sm:text-5xl">AI at work, in every pillar.</h2>
         <div className="work-bento mt-8">
           {CARDS.map((card) => (
-            <article key={card.key} className={`work-card work-${card.key}`}>
-              <StockPhoto name={card.photo} alt={card.alt} priority className={`!absolute !inset-0 !aspect-auto h-full w-full rounded-none ${card.position}`} sizes="(min-width: 768px) 40vw, 100vw" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/10" />
-              <div className="absolute inset-0 z-10 flex flex-col justify-between p-4">
-                <div className="pointer-events-none">{card.widget}</div>
-                <div>
+            <article key={card.key} className="work-card">
+              <StockPhoto name={card.photo} alt={card.alt} priority className={`aspect-[16/10] w-full rounded-none ${card.position}`} sizes="(min-width: 768px) 40vw, 100vw" />
+              <div className="flex flex-1 flex-col gap-3 bg-[#0B0B0C] p-4">
+                <div>{card.widget}</div>
+                <div className="mt-auto">
                   <h3 className="text-lg font-semibold text-white">{card.title}</h3>
                   <Link to={card.to} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316]">Explore →</Link>
                 </div>

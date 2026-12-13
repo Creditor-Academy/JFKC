@@ -44,38 +44,21 @@ function StatOrb({ low, high, label }) {
 const Home = () => (
   <main className="bg-[#0B0B0C] text-white">
     <SEO {...seo.home} />
-    <section className="relative min-h-[88vh] overflow-hidden">
-      <StockPhoto name="hero-team" priority alt="A diverse team working together around laptops in warm light" className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="100vw" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0B0C]/80 via-[#0B0B0C]/40 to-transparent" />
-      <div className="relative z-10 mx-auto grid min-h-[88vh] max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
+    <section className="bg-[#0B0B0C]">
+      <div className="mx-auto grid min-h-[88vh] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
         <div>
           <h1 className="max-w-xl text-4xl font-medium tracking-tight text-white sm:text-6xl">AI speed. Human judgement. One team.</h1>
           <p className="mt-4 max-w-md text-lg text-white/85">AI drafts. Specialists review.</p>
           <Link to="/contact#consult" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Book a free consultation</Link>
         </div>
-        <div className="hidden gap-3 lg:grid">
-          <article className="ml-auto w-64 rounded-2xl bg-white p-3 text-sm text-[#111] shadow-lg">
-            <p className="text-[10px] font-semibold tracking-[0.14em] text-[#c2410c]">STORYBOARD</p>
-            <p className="mt-1">Scene · Choice · Review</p>
-          </article>
-          <article className="w-72 rounded-2xl bg-white p-3 text-sm text-[#111] shadow-lg">
-            <p className="text-[10px] font-semibold tracking-[0.14em] text-[#c2410c]">INVOICE TO LEDGER</p>
-            <p className="mt-1">INV-1042 · Office supplies</p>
-          </article>
-          <article className="ml-10 w-60 rounded-2xl bg-white p-3 text-sm text-[#111] shadow-lg">
-            <p className="text-[10px] font-semibold tracking-[0.14em] text-[#c2410c]">MATCH SCORES</p>
-            <p className="mt-1">Sample A 86 · Sample B 74</p>
-          </article>
-        </div>
+        <StockPhoto name="hero-team" priority alt="A diverse team working together around laptops in warm light" className="aspect-[4/3] w-full rounded-2xl border border-[#F97316]" sizes="(min-width: 1024px) 50vw, 100vw" />
       </div>
     </section>
 
     <PillarRing />
 
-    <section className="relative isolate overflow-hidden">
-      <StockPhoto name="band-team" alt="A diverse team collaborating around a wooden table" priority className="parallax-photo !absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="100vw" />
-      <div className="absolute inset-0 bg-black/75" aria-hidden="true" />
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-14 text-center sm:px-6">
+    <section className="bg-[#0B0B0C] px-4 py-14 text-center sm:px-6">
+      <div className="mx-auto max-w-6xl">
         <h2 className="text-lg font-semibold text-white">How we work: layered, structured design</h2>
         <ul className="mt-8 flex flex-wrap justify-center gap-6" aria-label="Team, working with AI">
           {TEAM.map((stat) => <StatOrb key={stat.label} {...stat} />)}
@@ -84,6 +67,7 @@ const Home = () => (
         <p className="mt-3 text-sm text-white">US, UK, Europe, GCC and India.</p>
       </div>
     </section>
+    <StockPhoto name="band-team" alt="A diverse team collaborating around a wooden table" priority className="aspect-[21/9] w-full rounded-none" sizes="100vw" />
 
     <AiAtWork />
 

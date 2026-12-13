@@ -60,13 +60,15 @@ export function PillarRing() {
                 <div key={pillar.slug} className="pillar-col" style={{ transform: `rotateY(${TILT[index]}deg) scale(${hot === index ? 1.045 : 1})` }} onMouseEnter={() => setHot(index)}>
                   <Link to={pillar.to} className={`pillar-face ${pillar.slug === 'cpa-bookkeeping' ? 'pillar-books' : ''} ${hot === index ? 'pillar-face-hot' : ''}`} aria-label={pillar.name}>
                     <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="240px" />
-                    <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-3 pt-16 pb-3 text-left text-[18px] leading-snug font-semibold text-white">
-                      {pillar.name}
-                    </span>
                   </Link>
                 </div>
               ))}
             </div>
+          </div>
+          <div className="concept-names">
+            {PILLARS.map((pillar) => (
+              <p key={`${pillar.slug}-name`} className="text-left text-[15px] leading-snug font-semibold text-white">{pillar.name}</p>
+            ))}
           </div>
           <div className="pillar-base" aria-hidden="true" />
           <div className="concept-reflect" aria-hidden="true">
@@ -75,9 +77,6 @@ export function PillarRing() {
                 <div key={`${pillar.slug}-r`} className="pillar-col" style={{ transform: `rotateY(${TILT[index]}deg) scale(${hot === index ? 1.045 : 1})` }}>
                   <div className={`pillar-face ${pillar.slug === 'cpa-bookkeeping' ? 'pillar-books' : ''} ${hot === index ? 'pillar-face-hot' : ''}`}>
                     <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="240px" />
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-3 pt-16 pb-3 text-left text-[18px] leading-snug font-semibold text-white">
-                      {pillar.name}
-                    </span>
                   </div>
                 </div>
               ))}
@@ -91,12 +90,12 @@ export function PillarRing() {
           </div>
           <div className="mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
             {PILLARS.map((pillar) => (
-              <Link key={pillar.slug} to={pillar.to} className="pillar-face w-[210px] shrink-0 snap-center">
-                <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="240px" />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-3 pt-14 pb-3 text-left text-base leading-snug font-semibold">
-                  {pillar.name}
-                </span>
-              </Link>
+              <div key={pillar.slug} className="w-[210px] shrink-0 snap-center">
+                <Link to={pillar.to} className="pillar-face" aria-label={pillar.name}>
+                  <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="240px" />
+                </Link>
+                <p className="mt-2 text-left text-sm leading-snug font-semibold text-white">{pillar.name}</p>
+              </div>
             ))}
           </div>
         </div>

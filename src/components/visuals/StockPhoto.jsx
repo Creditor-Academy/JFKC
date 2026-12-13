@@ -28,7 +28,7 @@ export function StockPhoto({
           height={photo.height}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
-          decoding="async"
+          decoding={priority ? 'sync' : 'async'}
           className="absolute inset-0 h-full w-full object-cover"
         />
       </picture>

@@ -50,7 +50,7 @@ export function PillarRing() {
           </p>
         </div>
 
-        <div className="hidden lg:block">
+        <div className="pillar-fit hidden lg:block">
           <div className="flex h-14 items-center justify-center bg-black">
             <p className="text-4xl font-bold tracking-[0.14em] text-white">JFKC</p>
           </div>

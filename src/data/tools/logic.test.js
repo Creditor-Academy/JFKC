@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  amcChecklist,
+  bookkeepingHealth,
+  courseOutline,
+  deliveryFit,
+  hiringBrief,
+  lmsFit,
+  localizationScope,
+  scenarioStep,
+  scoreAudit,
+  seoChecklist,
+  SCENARIO,
+} from './logic.js';
+
+test('audit score and three recommendations', () => {
+  const none = scoreAudit({});
+  assert.equal(none.score, 0);
+  assert.equal(none.band, 'Early');
+  assert.equal(none.recommendations.length, 3);
+  const ready = scoreAudit({
+    goal: 2, audience: 2, records: 2, reviewer: 2, system: 2, owner: 2, brief: 2,
+  });
+  assert.equal(ready.score, 100);
+  assert.equal(ready.band, 'Ready to scope');
+  assert.equal(ready.recommendations.length, 3);
+});
+
+test('bookkeeping health lists gaps and services, not prices', () => {
+  const result = bookkeepingHealth({
+    transactions: '500-plus', entities: 2, ap: false, ar: true, reconcile: 'never',
+  });
+  assert.ok(result.gaps.length >= 3);
+  assert.ok(result.handles.includes('Monthly bookkeeping'));
+  assert.doesNotMatch(JSON.stringify(result), /\$|₹|save|%/);
+});
+
+test('course outline follows duration and format', () => {
+  const outline = courseOutline({ topic: 'Safety checks', audience: 'New hires', duration: 15, format: 'micro' });
+  assert.equal(outline.lessons.length, 3);
+  assert.match(outline.lessons[0].title, /Safety checks/);
+  assert.match(outline.formatNote, /job/);
+});
+
+test('scenario branches and ends', () => {
+  const first = scenarioStep(SCENARIO.start, 'pause');
+  assert.equal(first.nextId, 'pause');
+  assert.equal(first.done, false);
+  const end = scenarioStep('pause', 'note');
+  assert.equal(end.done, true);
+  assert.match(end.feedback, /guidance/i);
+});
+
+test('localization checklist does not confirm languages', () => {
+  const result = localizationScope({ languages: 'French, Arabic', types: ['courses'], voice: true, subtitles: false });
+  assert.match(result.items[0], /ask us about yours/);
+  assert.match(result.items.join(' '), /does not confirm/);
+  assert.match(result.items.join(' '), /Voice-over/);
+});
+
+test('hiring brief has no salary', () => {
+  const brief = hiringBrief({ role: 'Instructional designer', skills: 'Storyline, workshops', seniority: 'senior', location: 'Remote' });
+  assert.equal(brief.role, 'Instructional designer');
+  assert.deepEqual(brief.skills, ['Storyline', 'workshops']);
+  assert.match(brief.notes.join(' '), /no salary/i);
+});
+
+test('AMC checklist echoes selected coverage', () => {
+  const list = amcChecklist({ laptops: true, websites: true, software: false, servers: false, helpdesk: true });
+  assert.match(list.items.join(' '), /Laptops/);
+  assert.match(list.items.join(' '), /Website/);
+  assert.match(list.items.join(' '), /helpdesk/i);
+  assert.match(list.items.join(' '), /location/);
+});
+
+test('SEO quiz scores yes answers and lists fixes', () => {
+  const result = seoChecklist({ titles: true, mobile: false, cta: true, links: false, intent: true });
+  assert.equal(result.score, 3);
+  assert.equal(result.total, 5);
+  assert.equal(result.fixes.length, 2);
+  assert.match(result.fixes.join(' '), /phone|next step|Link/);
+});
+
+test('LMS fit does not price by learners', () => {
+  const withLms = lmsFit({ learners: '200 store staff', scorm: true, xapi: false, haveLms: 'yes', integrations: 'HR system' });
+  assert.match(withLms.items.join(' '), /SCORM/);
+  assert.match(withLms.items.join(' '), /does not price/);
+  const without = lmsFit({ haveLms: 'no' });
+  assert.match(without.items.join(' '), /Athena/);
+});
+
+test('delivery fit picks a published format', () => {
+  assert.equal(deliveryFit({ setting: 'remote', live: true }).format, 'vilt');
+  assert.equal(deliveryFit({ setting: 'job' }).format, 'micro');
+  assert.equal(deliveryFit({ setting: 'room', live: true }).format, 'ilt');
+});

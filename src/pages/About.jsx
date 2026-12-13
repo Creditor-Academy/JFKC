@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { resolveSlot } from '../data/sampleVideos';
-import { videoObjectSchema } from '../data/schema';
-import { ClickVideo, PosterStill } from '../components/media/VideoSlot';
+import { MockScreen } from '../components/visuals/MockScreen';
 import { ClosingBand, SectionIntro } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
 import { offices } from '../data/site';
@@ -16,7 +14,7 @@ const guides = [
 
 const About = () => (
   <main className="bg-[#f6f7f9]">
-    <SEO {...seo.about} jsonLd={videoObjectSchema(resolveSlot('about.hero'))} />
+    <SEO {...seo.about} />
     <PageHero
       eyebrow="About us"
       title={<>About <span className="text-[#F97316]">JF Knowledge Centre</span></>}
@@ -36,7 +34,7 @@ const About = () => (
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {guides.map(([slot, title, text]) => (
           <article key={title} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-            <PosterStill slot={slot} />
+            <MockScreen kind="course" title={title} />
             <div className="p-4">
               <h2 className="text-xl font-semibold text-[#0A0A12]">{title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-[#475569]">{text}</p>
@@ -54,8 +52,8 @@ const About = () => (
           <Link to="/contact" className="font-semibold text-[#F97316]">Contact the team</Link>
         </p>
       </div>
-      <div className="overflow-hidden rounded-[1.5rem] bg-[#0A0A12]">
-        <ClickVideo slot="about.sample" rounded="rounded-none" />
+      <div className="overflow-hidden rounded-[1.5rem]">
+        <MockScreen kind="map" title="New Delhi and Seattle" />
       </div>
     </section>
     <ClosingBand title="Work with the team" text="Tell us the learning problem, or the operational one, and we will say which service fits." section="about" />

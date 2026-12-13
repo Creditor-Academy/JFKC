@@ -1,10 +1,10 @@
 import { services } from '../../data/services';
-import { resolveSlot } from '../../data/sampleVideos';
 import { serviceNavLabel, serviceOrder } from '../../data/site';
 import { seo } from '../../data/seo';
-import { faqSchemaFromItems, videoObjectSchema } from '../../data/schema';
+import { faqSchemaFromItems } from '../../data/schema';
 import SEO from '../SEO';
-import { ClickVideo, PosterStill } from '../media/VideoSlot';
+import { MockScreen } from '../visuals/MockScreen';
+import { OFFERING_TOOL, ToolGate } from '../tools/ToolGate';
 import { ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from './Blocks';
 import { PageHero, reassuranceChips } from './PageHero';
 
@@ -23,13 +23,9 @@ export default function OfferingPage({
   auditText,
   faqs,
 }) {
-  const sample = resolveSlot(`${seoKey}.sample`);
   return (
     <main className="bg-[#f6f7f9]">
-      <SEO
-        {...seo[seoKey]}
-        jsonLd={[faqSchemaFromItems(faqs), videoObjectSchema(resolveSlot(`${seoKey}.hero`))]}
-      />
+      <SEO {...seo[seoKey]} jsonLd={faqSchemaFromItems(faqs)} />
       <PageHero
         eyebrow={eyebrow}
         title={title}
@@ -45,7 +41,7 @@ export default function OfferingPage({
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map((topic, index) => (
             <article key={topic.name} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-              <PosterStill slot={`${seoKey}.topic.${index}`} />
+              <MockScreen kind={index % 2 ? 'chat' : 'course'} title={topic.name} />
               <div className="p-4">
                 <h2 className="text-lg font-semibold text-[#0A0A12]">{topic.name}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{topic.text}</p>
@@ -62,9 +58,9 @@ export default function OfferingPage({
       </section>
       <section className="bg-[#FFF7ED]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <SectionIntro eyebrow="Watch · sample" title="See a sample" text={`${sample.title}. ${sample.description}`} />
-          <div className="mt-6 overflow-hidden rounded-[1.5rem] bg-[#0A0A12]">
-            <ClickVideo slot={`${seoKey}.sample`} rounded="rounded-none" />
+          <SectionIntro eyebrow="Try it yourself" title="A live demo" text="It runs in the browser. The result is guidance, not a score you can quote." />
+          <div className="mt-6">
+            <ToolGate tool={OFFERING_TOOL[seoKey]} />
           </div>
         </div>
       </section>

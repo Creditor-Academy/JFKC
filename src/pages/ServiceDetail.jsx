@@ -2,11 +2,11 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { getServiceBySlug, services } from '../data/services';
 import { serviceExtras } from '../data/serviceExtras';
 import { serviceNavLabel, serviceOrder } from '../data/site';
-import { resolveSlot } from '../data/sampleVideos';
 import SEO from '../components/SEO';
 import { getServiceSeo } from '../data/seo';
-import { faqSchemaFromItems, serviceSchema, videoObjectSchema } from '../data/schema';
-import { ClickVideo, PosterStill } from '../components/media/VideoSlot';
+import { faqSchemaFromItems, serviceSchema } from '../data/schema';
+import { MockScreen } from '../components/visuals/MockScreen';
+import { SERVICE_TOOL, ToolGate } from '../components/tools/ToolGate';
 import { ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from '../components/site/Blocks';
 import { PageHero, reassuranceChips } from '../components/site/PageHero';
 
@@ -23,7 +23,6 @@ const ServiceDetail = () => {
 
   const label = serviceNavLabel(service);
   const metadata = getServiceSeo(slug);
-  const sample = resolveSlot(`service.${slug}.sample`);
   const checklist = service.blocks[0];
   const aside = service.blocks.length > 2 ? service.blocks[1] : service.blocks[1];
   const why = service.blocks[2];
@@ -37,11 +36,7 @@ const ServiceDetail = () => {
       <SEO
         {...metadata}
         breadcrumbLabel={label}
-        jsonLd={[
-          serviceSchema(service),
-          faqSchemaFromItems(extra.faqs),
-          videoObjectSchema(resolveSlot(`service.${slug}.hero`)),
-        ]}
+        jsonLd={[serviceSchema(service), faqSchemaFromItems(extra.faqs)]}
       />
       <PageHero
         eyebrow={label}
@@ -70,20 +65,17 @@ const ServiceDetail = () => {
           <CtaRow text="Want to know if this fits your team?" label="Talk to our Specialist" section={slug} />
         </div>
         <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-sm ring-1 ring-slate-200">
-          <PosterStill slot={`service.${slug}.overview`} />
+          <MockScreen kind="course" title={label} />
         </div>
       </section>
 
       <section className="bg-[#FFF7ED]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <SectionIntro eyebrow="Watch · sample" title="See it in action" />
-          <div className="mt-6 overflow-hidden rounded-[1.5rem] bg-[#0A0A12] shadow-xl">
-            <ClickVideo slot={`service.${slug}.sample`} rounded="rounded-none" />
-            <p className="px-4 py-3 text-sm text-white/80">
-              {sample.title}. {sample.description}
-            </p>
+          <SectionIntro eyebrow="Try it yourself" title="A tool for this service" text="It runs in your browser. The result is guidance from the published service, not a quote." />
+          <div className="mt-6">
+            <ToolGate tool={SERVICE_TOOL[slug]} />
           </div>
-          <CtaRow text="Liked the sample? Get one for your own use case." label="Talk to our Team" section={`${slug}-sample`} />
+          <CtaRow text="Want this scoped for your team?" label="Talk to our Team" section={`${slug}-tool`} />
         </div>
       </section>
 
@@ -92,7 +84,7 @@ const ServiceDetail = () => {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {extra.capabilities.map(([title, text], index) => (
             <article key={title} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-              <PosterStill slot={`service.${slug}.capability.${index}`} />
+              <MockScreen kind={index % 2 === 0 ? 'dashboard' : 'course'} title={title} />
               <div className="p-4">
                 <h3 className="font-semibold text-[#0A0A12]">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{text}</p>
@@ -109,7 +101,7 @@ const ServiceDetail = () => {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {extra.process.map(([title, text], index) => (
               <li key={title} className="overflow-hidden rounded-2xl bg-white ring-1 ring-orange-100">
-                <PosterStill slot={`service.${slug}.process.${index}`} />
+                <MockScreen kind="portal" title={title} />
                 <div className="p-4">
                   <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
                   <h3 className="mt-1 font-semibold text-[#0A0A12]">{title}</h3>
@@ -134,7 +126,7 @@ const ServiceDetail = () => {
             ))}
           </ul>
           <div className="mt-6 overflow-hidden rounded-2xl">
-            <PosterStill slot={`service.${slug}.deliver`} />
+            <MockScreen kind="books" title={checklist.title} />
           </div>
         </div>
         {aside ? (
@@ -162,7 +154,7 @@ const ServiceDetail = () => {
               </ul>
             </div>
             <div className="overflow-hidden rounded-2xl">
-              <PosterStill slot={`service.${slug}.why`} />
+              <MockScreen kind="people" title={why.title} />
             </div>
           </div>
         </section>
@@ -194,7 +186,7 @@ const ServiceDetail = () => {
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {related.map((item) => (
             <Link key={item.slug} to={`/services/${item.slug}`} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-              <PosterStill slot={`services.card.${item.slug}`} />
+              <MockScreen kind="course" title={serviceNavLabel(item)} />
               <div className="p-4">
                 <h3 className="font-semibold text-[#0A0A12]">{serviceNavLabel(item)}</h3>
                 <p className="mt-2 text-sm text-[#475569]">{item.text}</p>

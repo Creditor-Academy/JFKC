@@ -1,9 +1,7 @@
 import { email } from '../data/site';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { resolveSlot } from '../data/sampleVideos';
-import { videoObjectSchema } from '../data/schema';
-import { ClickVideo } from '../components/media/VideoSlot';
+import { MockScreen } from '../components/visuals/MockScreen';
 import { ClosingBand, SectionIntro } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
 
@@ -16,7 +14,7 @@ const highlights = [
 
 const Career = () => (
   <main className="bg-[#f6f7f9]">
-    <SEO {...seo.career} jsonLd={videoObjectSchema(resolveSlot('career.hero'))} />
+    <SEO {...seo.career} />
     <PageHero
       eyebrow="Careers"
       title={<>Careers at <span className="text-[#F97316]">JF Knowledge Centre</span></>}
@@ -49,7 +47,7 @@ const Career = () => (
     </section>
     <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6 lg:px-8">
       <div className="overflow-hidden rounded-[1.5rem] bg-[#0A0A12]">
-        <ClickVideo slot="career.sample" rounded="rounded-none" />
+        <MockScreen kind="people" title="Careers" />
       </div>
     </section>
     <ClosingBand title="Send us your CV" text="No open roles right now. Email project.manager@jfknowledge.com and we'll be in touch." section="career" />

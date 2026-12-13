@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { phones } from '../../data/site';
 import { track } from '../../lib/track';
-import { ClickVideo } from '../media/VideoSlot';
+import { ToolGate } from '../tools/ToolGate';
 
 const buttonClass = {
   primary:
@@ -379,9 +379,7 @@ export function FreeAiAudit({ title, text, points, posterSlot, section }) {
           </Button>
         </div>
       </div>
-      <div className="overflow-hidden rounded-[1.5rem] bg-[#0A0A12] shadow-xl">
-        <ClickVideo slot={posterSlot} rounded="rounded-none" />
-      </div>
+      <ToolGate tool="audit" />
     </section>
   );
 }

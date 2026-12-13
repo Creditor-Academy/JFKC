@@ -231,17 +231,6 @@ export const faqSchemaFromItems = (items) => {
   };
 };
 
-export const videoObjectSchema = (media) => ({
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: media.title,
-  description: media.description,
-  thumbnailUrl: absoluteUrl(media.poster),
-  contentUrl: absoluteUrl(media.src),
-  uploadDate: '2026-12-13',
-  duration: media.duration,
-});
-
 export const faqPageSchema = (post) => {
   const items = (post.body || [])
     .filter((block) => block && block.type === 'faq')

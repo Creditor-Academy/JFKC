@@ -215,7 +215,7 @@
       "id": "portfolio-samples",
       "title": "Portfolio samples",
       "questions": ["show me samples", "showreel", "portfolio videos", "sample work", "watch a demo", "clear conversations"],
-      "answer": "The portfolio showreel is the JFKC Clear Conversations showreel. Sample work also includes a Storyline branching scenario, a gamified learning module, an AI avatar presenter lesson, a whiteboard explainer, and custom e-learning interactions. These are samples, not client case studies.",
+      "answer": "The portfolio describes six sample types: a Clear Conversations e-learning demo, a Storyline branching scenario, a gamified module, an avatar presenter lesson, a whiteboard explainer, and custom interactions. The site does not play those files. They are samples, not client case studies.",
       "links": [{ "label": "Portfolio", "to": "/portfolio" }]
     },
     {
@@ -411,7 +411,7 @@
       "id": "not-a-case-study",
       "title": "Client stories",
       "questions": ["client logos", "testimonials", "case studies", "who are your clients", "customer reviews"],
-      "answer": "Client logos, testimonials, and case-study results are not published on the site. Portfolio videos are JFKC samples, not client case studies.",
+      "answer": "Client logos, testimonials, and case-study results are not published on the site. Portfolio cards describe sample types. They are not client case studies.",
       "links": [{ "label": "Portfolio", "to": "/portfolio" }]
     },
     {
@@ -439,7 +439,7 @@
       "id": "samples-industry",
       "title": "Industry sample",
       "questions": ["watch a sample for my industry", "industry video", "sample module for healthcare", "bfsi sample"],
-      "answer": "Open an industry page from the portfolio to watch its sample. The video is a JFKC sample, custom interactions, not a client film for that sector.",
+      "answer": "Open an industry page for that sector. The page shows a designed screen and a description. It is not a client film.",
       "links": [{ "label": "Portfolio", "to": "/portfolio" }]
     },
     {

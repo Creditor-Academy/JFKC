@@ -3,11 +3,10 @@ import { services } from '../data/services';
 import { industries } from '../data/industries';
 import { homeFaqs } from '../data/serviceExtras';
 import { serviceNavLabel, serviceOrder, solutionsNav } from '../data/site';
-import { resolveSlot } from '../data/sampleVideos';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { faqSchemaFromItems, organizationSchema, videoObjectSchema } from '../data/schema';
-import { ClickVideo, PosterStill } from '../components/media/VideoSlot';
+import { faqSchemaFromItems, organizationSchema } from '../data/schema';
+import { MockScreen } from '../components/visuals/MockScreen';
 import { Button, ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
 
@@ -70,14 +69,21 @@ const posts = [
 ];
 
 const formOptions = [...ordered.map((item) => serviceNavLabel(item)), 'Free AI Audit for your organisation'];
-const showreel = resolveSlot('home.sample');
+const sampleTypes = [
+  ['Clear Conversations', 'An e-learning course demo, described here rather than played.'],
+  ['Branching scenario', 'A learner makes choices in a workplace conversation.'],
+  ['Learning game', 'A gamified module with a quiz and points.'],
+  ['Avatar presenter', 'An AI avatar presenter lesson.'],
+  ['Whiteboard explainer', 'A whiteboard explainer animation.'],
+  ['Custom interactions', 'Custom e-learning interactions.'],
+];
 
 const Home = () => {
   return (
     <main className="bg-[#f6f7f9]">
       <SEO
         {...seo.home}
-        jsonLd={[organizationSchema, faqSchemaFromItems(homeFaqs), videoObjectSchema(resolveSlot('home.hero'))]}
+        jsonLd={[organizationSchema, faqSchemaFromItems(homeFaqs)]}
       />
       <PageHero
         eyebrow="Custom eLearning · Training · Athena LMS"
@@ -85,7 +91,7 @@ const Home = () => {
         lead="Training your people finish and use. We design, build and deliver eLearning, instructor-led and immersive training, power it with Athena, our own AI-powered LMS, and support your business with talent, IT, finance and marketing services."
         slot="home.hero"
         primary={{ label: 'Book a free consultation', href: '#consult', params: { label: 'Book a free consultation', section: 'home-hero' } }}
-        secondary={{ label: 'Watch our showreel', href: '#showreel', params: { label: 'Watch our showreel', section: 'home-hero' } }}
+        secondary={{ label: 'See sample types', href: '#samples', params: { label: 'See sample types', section: 'home-hero' } }}
         chips={['ILT & VILT', 'eLearning Level 1–5', 'SCORM / xAPI-ready', 'Mobile-first', '13 industries', 'Athena LMS', 'New Delhi & Seattle, serving India & worldwide']}
       />
 
@@ -94,7 +100,7 @@ const Home = () => {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {trust.map(([slot, title, text]) => (
             <article key={slot} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-              <PosterStill slot={slot} />
+              <MockScreen kind="dashboard" title={title} />
               <div className="p-4">
                 <h3 className="font-semibold text-[#0A0A12]">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{text}</p>
@@ -113,7 +119,7 @@ const Home = () => {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ordered.map((service, index) => (
             <article key={service.slug} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-              <PosterStill slot={`home.service.${service.slug}`} />
+              <MockScreen kind={index % 2 ? 'people' : 'course'} title={serviceNavLabel(service)} />
               <div className="flex flex-1 flex-col p-4">
                 <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
                 <h3 className="mt-1 font-semibold text-[#0A0A12]">{serviceNavLabel(service)}</h3>
@@ -141,7 +147,7 @@ const Home = () => {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {solutionsNav.map((item) => (
               <article key={item.to} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-                <PosterStill slot={`home.solution.${item.to.slice(1)}`} />
+                <MockScreen kind="portal" title={item.label} />
                 <div className="p-4">
                   <h3 className="font-semibold text-[#0A0A12]">{item.label}</h3>
                   <Link to={item.to} className="mt-3 inline-block text-sm font-semibold text-[#F97316]">Explore</Link>
@@ -153,15 +159,20 @@ const Home = () => {
         </div>
       </section>
 
-      <section id="showreel" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <SectionIntro eyebrow="See our work" title="See how we build learning" />
-        <div className="mt-6 overflow-hidden rounded-[1.5rem] bg-[#0A0A12] shadow-xl">
-          <ClickVideo slot="home.sample" />
-          <p className="px-4 py-3 text-sm text-white/80">
-            {showreel.title}. {showreel.description} Press play to watch. It stays paused until you do.
-          </p>
+      <section id="samples" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <SectionIntro eyebrow="Sample types" title="What the samples are" text="These describe JFKC sample work. They are not client case studies, and this page does not play them." />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {sampleTypes.map(([title, text], index) => (
+            <article key={title} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+              <MockScreen kind={index % 2 ? 'chat' : 'course'} title={title} />
+              <div className="p-4">
+                <h3 className="font-semibold text-[#0A0A12]">{title}</h3>
+                <p className="mt-2 text-sm text-[#475569]">{text}</p>
+              </div>
+            </article>
+          ))}
         </div>
-        <CtaRow text="Want a sample module for your industry?" label="Request a sample" section="home-showreel" />
+        <CtaRow text="Want a sample discussed for your industry?" label="Request a sample" href="/contact#consult" section="home-samples" />
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
@@ -169,7 +180,7 @@ const Home = () => {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pillars.map(([slot, title, text]) => (
             <article key={slot} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-              <PosterStill slot={slot} />
+              <MockScreen kind="dashboard" title={title} />
               <div className="p-4">
                 <h3 className="font-semibold text-[#0A0A12]">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#475569]">{text}</p>
@@ -186,7 +197,7 @@ const Home = () => {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {process.map(([slot, title, text], index) => (
               <li key={slot} className="overflow-hidden rounded-2xl bg-white ring-1 ring-orange-100">
-                <PosterStill slot={slot} />
+                <MockScreen kind="dashboard" title={title} />
                 <div className="p-4">
                   <p className="text-xs font-bold text-[#F97316]">{index + 1}</p>
                   <h3 className="mt-1 font-semibold">{title}</h3>
@@ -217,7 +228,7 @@ const Home = () => {
             </div>
           </div>
           <div className="overflow-hidden rounded-[1.5rem]">
-            <PosterStill slot="home.athena" />
+            <MockScreen kind="dashboard" title="Athena LMS" />
           </div>
         </div>
       </section>
@@ -226,16 +237,16 @@ const Home = () => {
         <SectionIntro
           eyebrow="Portfolio & samples"
           title={<>We shape learning across <span className="text-[#F97316]">13 industries</span></>}
-          text="Open an industry page for the sample video and the work we do in that sector."
+          text="Open an industry page for the work in that sector. The pictures are designed screens, not client films."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {industries.map((industry) => (
             <Link key={industry.slug} to={`/portfolio/${industry.slug}`} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-              <PosterStill slot={`home.industry.${industry.slug}`} />
+              <MockScreen kind="people" title={industry.name} />
               <div className="p-4">
                 <h3 className="font-semibold text-[#0A0A12]">{industry.name}</h3>
                 <p className="mt-2 text-sm text-[#475569]">{industry.short}</p>
-                <p className="mt-3 text-sm font-semibold text-[#F97316]">Watch sample</p>
+                <p className="mt-3 text-sm font-semibold text-[#F97316]">See the sector</p>
               </div>
             </Link>
           ))}
@@ -255,7 +266,7 @@ const Home = () => {
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {guides.map(([slot, title, text], index) => (
             <article key={slot} className={`overflow-hidden rounded-2xl ring-1 ring-slate-200 ${index === 1 ? 'bg-[#0A0A12] text-white' : 'bg-white'}`}>
-              <PosterStill slot={slot} />
+              <MockScreen kind="dashboard" title={title} />
               <div className="p-4">
                 <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
                 <h3 className="mt-1 text-xl font-semibold">{title}</h3>
@@ -271,7 +282,7 @@ const Home = () => {
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {posts.map((post) => (
             <Link key={post.slug} to={`/blog/${post.slug}`} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-              <PosterStill slot={post.slot} />
+              <MockScreen kind="course" title={post.category} />
               <div className="p-4">
                 <p className="text-xs font-semibold tracking-wide text-[#F97316] uppercase">{post.category}</p>
                 <h3 className="mt-2 font-semibold text-[#0A0A12]">{post.title}</h3>

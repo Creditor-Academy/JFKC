@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { services } from '../data/services';
 import { serviceNavLabel, serviceOrder } from '../data/site';
-import { resolveSlot } from '../data/sampleVideos';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { faqSchemaFromItems, videoObjectSchema } from '../data/schema';
-import { ClickVideo, PosterStill } from '../components/media/VideoSlot';
+import { faqSchemaFromItems } from '../data/schema';
+import { MockScreen } from '../components/visuals/MockScreen';
 import { Button, ClosingBand, CtaRow, FaqList, FreeAiAudit, LeadForm, SectionIntro } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
 import { homeFaqs } from '../data/serviceExtras';
@@ -18,7 +17,7 @@ const Services = () => {
     <main className="bg-[#f6f7f9]">
       <SEO
         {...seo.services}
-        jsonLd={[faqSchemaFromItems(homeFaqs), videoObjectSchema(resolveSlot('services.hero'))]}
+        jsonLd={faqSchemaFromItems(homeFaqs)}
       />
       <PageHero
         eyebrow="Our services"
@@ -34,7 +33,7 @@ const Services = () => {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ordered.map((service, index) => (
             <article key={service.slug} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-              <PosterStill slot={`services.card.${service.slug}`} />
+              <MockScreen kind="course" title={serviceNavLabel(service)} />
               <div className="flex flex-1 flex-col p-4">
                 <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
                 <h2 className="mt-1 text-lg font-semibold text-[#0A0A12]">{serviceNavLabel(service)}</h2>
@@ -67,13 +66,6 @@ const Services = () => {
         posterSlot="services.audit"
         section="services"
       />
-      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
-        <SectionIntro eyebrow="Watch" title="Services overview video" text="Press play. The clip stays unloaded until you do." />
-        <div className="mt-6 overflow-hidden rounded-[1.5rem] bg-[#0A0A12]">
-          <ClickVideo slot="services.sample" />
-          <p className="px-4 py-3 text-sm text-white/80">{resolveSlot('services.sample').title}</p>
-        </div>
-      </section>
       <LeadForm
         title="Tell us which service you need"
         points={['Free consultation', 'We will point you to one service', 'Or start with the free AI audit']}

@@ -4,7 +4,6 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
 import ChatLauncher from './components/chat/ChatLauncher';
-import { ActiveVideoProvider } from './components/media/VideoSlot';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -27,7 +26,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 
 export function AppShell() {
   return (
-    <ActiveVideoProvider>
+    <>
       <Navbar />
       <Suspense
         fallback={
@@ -62,7 +61,7 @@ export function AppShell() {
         <ChatLauncher />
         <FloatingContact />
       </div>
-    </ActiveVideoProvider>
+    </>
   );
 }
 

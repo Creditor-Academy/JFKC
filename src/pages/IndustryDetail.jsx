@@ -1,10 +1,8 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { getIndustryBySlug, industries } from '../data/industries';
-import { resolveSlot } from '../data/sampleVideos';
 import SEO from '../components/SEO';
 import { getIndustrySeo } from '../data/seo';
-import { videoObjectSchema } from '../data/schema';
-import { ClickVideo } from '../components/media/VideoSlot';
+import { MockScreen } from '../components/visuals/MockScreen';
 import { ClosingBand, CtaRow, SectionIntro } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
 
@@ -14,11 +12,10 @@ const IndustryDetail = () => {
   if (!industry) return <Navigate to="/portfolio" replace />;
   const metadata = getIndustrySeo(slug);
   const others = industries.filter((item) => item.slug !== slug).slice(0, 3);
-  const sample = resolveSlot(`industry.${slug}.sample`);
 
   return (
     <main className="bg-[#f6f7f9]">
-      <SEO {...metadata} breadcrumbLabel={industry.name} jsonLd={videoObjectSchema(resolveSlot(`industry.${slug}.hero`))} />
+      <SEO {...metadata} breadcrumbLabel={industry.name} />
       <PageHero
         eyebrow={industry.name}
         title={industry.h1}
@@ -33,13 +30,12 @@ const IndustryDetail = () => {
           <SectionIntro eyebrow="The work" title={`Learning for ${industry.name}`} />
           <p className="mt-4 text-base leading-relaxed text-[#475569]">{industry.text}</p>
           <p className="mt-4 text-sm text-[#475569]">
-            The video on this page is a JFKC sample, {sample.title}. It is not a client case study for this industry.
+            The screen on this page is a designed stand-in. It is not a client case study for this industry.
           </p>
           <CtaRow text="Want this discussed for your team?" label="Request a sample" href="/contact#consult" section={slug} />
         </div>
         <div className="overflow-hidden rounded-[1.5rem] bg-[#0A0A12]">
-          <ClickVideo slot={`industry.${slug}.sample`} rounded="rounded-none" />
-          <p className="px-4 py-3 text-sm text-white/80">{sample.title}. {sample.description}</p>
+          <MockScreen kind="course" title={industry.name} />
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">

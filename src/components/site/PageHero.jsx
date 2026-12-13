@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
-import { HeroVideo } from '../media/VideoSlot';
+import { MockScreen } from '../visuals/MockScreen';
 import { Button } from './Blocks';
 
 export function PageHero({
   eyebrow,
   title,
   lead,
-  slot,
   crumbs = [],
   primary,
   secondary,
@@ -50,7 +49,9 @@ export function PageHero({
             ) : null}
           </div>
         </div>
-        <HeroVideo slot={slot} />
+        <div className="overflow-hidden rounded-[1.4rem] shadow-2xl ring-1 ring-white/10">
+          <MockScreen kind="course" title={typeof eyebrow === 'string' ? eyebrow : ''} />
+        </div>
       </div>
       {chips.length ? (
         <div className="border-t border-white/10">

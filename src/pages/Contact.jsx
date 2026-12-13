@@ -1,10 +1,8 @@
 import { services } from '../data/services';
 import { email, offices, phones, serviceNavLabel, serviceOrder } from '../data/site';
-import { resolveSlot } from '../data/sampleVideos';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { videoObjectSchema } from '../data/schema';
-import { ClickVideo } from '../components/media/VideoSlot';
+import { MockScreen } from '../components/visuals/MockScreen';
 import { LeadForm } from '../components/site/Blocks';
 import { PageHero } from '../components/site/PageHero';
 import { track } from '../lib/track';
@@ -14,7 +12,7 @@ const formOptions = [...ordered.map((item) => serviceNavLabel(item)), 'Free AI A
 
 const Contact = () => (
   <main className="bg-[#f6f7f9]">
-    <SEO {...seo.contact} jsonLd={videoObjectSchema(resolveSlot('contact.hero'))} />
+    <SEO {...seo.contact} />
     <PageHero
       eyebrow="Contact"
       title={<>Contact <span className="text-[#F97316]">JF Knowledge Centre</span></>}
@@ -46,7 +44,7 @@ const Contact = () => (
           <a href={`mailto:${email}`} className="font-semibold text-[#0A0A12]" onClick={() => track('email_click', { section: 'contact' })}>{email}</a>
         </p>
         <div className="mt-6 max-w-xl overflow-hidden rounded-2xl bg-[#0A0A12]">
-          <ClickVideo slot="contact.sample" rounded="rounded-none" />
+          <MockScreen kind="map" title="New Delhi and Seattle" />
         </div>
       </article>
     </section>

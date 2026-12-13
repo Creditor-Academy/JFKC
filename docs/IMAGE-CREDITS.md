@@ -18,5 +18,8 @@ Photos on the Bookkeeping & Accounting page are self-hosted in `public/photos/`.
 | `work-books` | Homepage “AI at work” bookkeeping card | RDNE Stock project | https://www.pexels.com/photo/7821702/ | [Pexels License](https://www.pexels.com/license/) |
 | `work-staff` | Homepage “AI at work” staffing card | Ron Lach | https://www.pexels.com/photo/man-and-woman-sitting-on-opposite-sides-of-desk-9869647/ | [Pexels License](https://www.pexels.com/license/) |
 | `work-brand` | Homepage “AI at work” marketing card | Walls.io | https://www.pexels.com/photo/marketing-team-familiarizing-themselves-with-a-pie-chart-17713779/ | [Pexels License](https://www.pexels.com/license/) |
+| `scene-12` | Storyboard thumbnail, cropped from `books-review` | Christina Morillo | https://www.pexels.com/photo/1181533/ | [Pexels License](https://www.pexels.com/license/) |
+| `scene-34` | Storyboard thumbnail, cropped from `books-meeting` | fauxels | https://www.pexels.com/photo/group-of-people-gathered-around-wooden-table-3184360/ | [Pexels License](https://www.pexels.com/license/) |
+| `scene-51` | Storyboard thumbnail, cropped from `hero-team` | fauxels | https://www.pexels.com/photo/3184339/ | [Pexels License](https://www.pexels.com/license/) |
 
 Other pages still use designed screens, not these photographs.

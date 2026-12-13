@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { StockPhoto } from '../visuals/StockPhoto';
 
 const SCENES = [
-  { time: '00:12', sky: '#93c5fd', ground: '#44403c' },
-  { time: '00:34', sky: '#fdba74', ground: '#1f2937' },
-  { time: '00:51', sky: '#86efac', ground: '#374151' },
+  { time: '00:12', src: '/photos/scene-12.webp' },
+  { time: '00:34', src: '/photos/scene-34.webp' },
+  { time: '00:51', src: '/photos/scene-51.webp' },
 ];
 
 const CANDIDATES = [
@@ -20,10 +20,7 @@ function StoryboardWidget() {
       <div className="mt-2 grid grid-cols-3 gap-2">
         {SCENES.map((scene) => (
           <div key={scene.time}>
-            <div className="overflow-hidden rounded-md border border-black/10">
-              <div className="h-8" style={{ background: scene.sky }} />
-              <div className="h-6" style={{ background: scene.ground }} />
-            </div>
+            <img src={scene.src} alt="" className="h-14 w-full rounded-md border border-black/10 object-cover" />
             <p className="mt-1 text-center text-[11px] font-medium text-[#444]">{scene.time}</p>
           </div>
         ))}

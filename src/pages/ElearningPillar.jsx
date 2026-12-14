@@ -19,10 +19,10 @@ const SERVICES = [
     photo: 'tile-learn',
     alt: 'A young woman with headphones learning at a laptop',
     video: {
-      title: 'Customer service onboarding',
-      line: 'A realistic AI presenter with lip-synced voice-over, motion graphics and knowledge checks.',
-      src: '/videos/elearning/ai-avatar-onboarding.mp4',
-      poster: '/videos/elearning/ai-avatar-onboarding.jpg',
+      title: 'VILT showcase',
+      line: 'A live virtual classroom with a facilitator, a presenter and learners on the call.',
+      src: '/videos/elearning/vilt.mp4',
+      poster: '/videos/elearning/vilt.jpg',
     },
   },
   {
@@ -32,10 +32,10 @@ const SERVICES = [
     photo: 'books-meeting',
     alt: 'Professionals reviewing papers and laptops around a meeting table',
     video: {
-      title: 'Phishing',
-      line: 'A timed, scored game where learners spot phishing red flags in realistic emails.',
-      src: '/videos/elearning/phishing-game.mp4',
-      poster: '/videos/elearning/phishing-game.jpg',
+      title: 'Security Squad: Spot the Threat',
+      line: 'A sample game where learners spot security threats, score points and move through levels.',
+      src: '/videos/elearning/gamification.mp4',
+      poster: '/videos/elearning/gamification.jpg',
     },
   },
   {
@@ -44,6 +44,12 @@ const SERVICES = [
     people: 'Editors confirm each nugget is accurate and on-brand before it goes live.',
     photo: 'work-learn',
     alt: 'A designer working at a large monitor',
+    video: {
+      title: 'The STAR Framework',
+      line: 'A short avatar nugget that teaches one skill: answering a question with the STAR framework.',
+      src: '/videos/elearning/microlearning.mp4',
+      poster: '/videos/elearning/microlearning.jpg',
+    },
   },
   {
     title: 'Branching-scenario learning',
@@ -132,8 +138,9 @@ function CardMedia({ item }) {
   }
   const start = () => {
     const el = videoRef.current;
-    if (!el) return;
+    if (!el || started) return;
     el.controls = true;
+    el.src = item.video.src;
     setStarted(true);
     el.play();
   };
@@ -147,9 +154,7 @@ function CardMedia({ item }) {
         playsInline
         controls={started}
         aria-label={item.video.title}
-      >
-        <source src={item.video.src} type="video/mp4" />
-      </video>
+      />
       {started ? null : (
         <button
           type="button"

@@ -2,292 +2,823 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>JFKC Talent Platform</title>
+  <title>JFKC HR</title>
   <style>
+    @font-face { font-family: Inter; src: url("fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-Bold.ttf") format("truetype"); font-weight: 700; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: #070b14; color: #f4f6fb; font-family: ui-sans-serif, system-ui, sans-serif; }
-    body { overflow: hidden; }
-    #shell { display: grid; grid-template-columns: 248px 1fr; height: 100vh; }
-    aside { background: #0c1222; border-right: 1px solid rgba(255,255,255,.08); padding: 22px 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.01em; }
-    .mark { width: 28px; height: 28px; border-radius: 8px; background: #F97316; display: grid; place-items: center; color: #1a0d04; font-weight: 800; font-size: 14px; }
-    .brand small { display: block; color: rgba(255,255,255,.45); font-weight: 500; font-size: 12px; margin-top: 2px; }
-    nav { margin-top: 28px; display: flex; flex-direction: column; gap: 4px; }
-    nav button { text-align: left; background: transparent; color: rgba(255,255,255,.72); border: 0; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 14px; }
-    nav button.on { background: rgba(249,115,22,.16); color: #fff; }
-    main { padding: 28px 36px 28px; min-width: 0; display: flex; flex-direction: column; height: 100vh; }
-    #stage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-    .kicker { color: #F97316; font-size: 12px; font-weight: 700; letter-spacing: .16em; }
-    h1 { font-size: 34px; font-weight: 600; margin: 8px 0 6px; letter-spacing: -.02em; }
-    .sub { color: rgba(255,255,255,.62); margin: 0 0 18px; max-width: 760px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
-    .card { background: #111827; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; min-height: 0; }
-    .row > .card, #stage > .card { flex: 1; }
-    .card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
-    label { display: block; font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 6px; }
-    textarea, .fake { width: 100%; flex: 1; min-height: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: #0b1020; color: #fff; padding: 14px; font: inherit; font-size: 16px; line-height: 1.5; resize: none; }
-    .draft { flex: 1; min-height: 0; border-radius: 12px; background: #0b1020; border: 1px solid rgba(249,115,22,.35); padding: 14px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.88); }
-    .draft p { margin: 0 0 8px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .chip { border-radius: 999px; padding: 6px 10px; background: rgba(255,255,255,.06); font-size: 13px; }
-    .chip strong { color: #F97316; font-weight: 650; }
-    .actions { margin-top: 16px; display: flex; gap: 10px; align-items: center; }
-    button.go { background: #F97316; color: #1a0d04; border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700; }
-    button.go.done { background: #16351f; color: #b6f0c8; }
-    .person { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .person:last-child { border-bottom: 0; }
-    .score { color: #F97316; font-weight: 700; }
-    .tags { margin-top: 4px; color: rgba(255,255,255,.55); font-size: 13px; }
-    .check { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 14px; }
-    .ok { color: #86efac; }
-    .flag { color: #F97316; font-weight: 700; }
-    .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 8px; }
-    .bar span { display: block; height: 100%; width: 0; background: #F97316; }
-    .hidden { display: none; }
-    #cursor { position: fixed; z-index: 50; width: 22px; height: 22px; margin-left: -2px; margin-top: -2px; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); transition: left .45s ease, top .45s ease; }
-    #cursor svg { width: 22px; height: 22px; }
-    .pop { transform: scale(.98); }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F7F8FA; color: #0F172A; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    #frame { width: 1920px; height: 1080px; overflow: hidden; position: relative; background: #F7F8FA; }
+    #app { width: 1920px; height: 1080px; position: absolute; left: 0; top: 0; display: grid; grid-template-columns: 240px 1fr; background: #F7F8FA; transform-origin: 0 0; }
+    aside { background: #fff; border-right: 1px solid #E5E7EB; padding: 18px 14px 16px; display: flex; flex-direction: column; }
+    .brand { display: flex; gap: 10px; align-items: center; padding: 0 8px 14px; }
+    .logo { width: 34px; height: 34px; border-radius: 10px; background: #F97316; color: #fff; display: grid; place-items: center; font-weight: 700; }
+    .brand b { display: block; font-size: 15px; letter-spacing: -.02em; }
+    .brand span { display: block; color: #64748B; font-size: 12px; font-weight: 500; }
+    .ws { margin: 0 8px 14px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; background: #F7F8FA; }
+    .ws small { display: block; font-weight: 500; color: #64748B; font-size: 11px; }
+    nav { display: flex; flex-direction: column; gap: 2px; }
+    nav button { display: flex; align-items: center; gap: 10px; text-align: left; background: transparent; border: 0; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 500; color: #334155; }
+    nav button.on { background: #FFF7ED; color: #C2410C; }
+    nav button .ico { width: 18px; height: 18px; flex: none; }
+    .workspace { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .top { height: 64px; background: #fff; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+    .search { flex: 1; max-width: 460px; display: flex; align-items: center; gap: 8px; background: #F7F8FA; border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 12px; color: #94A3B8; font-size: 14px; }
+    .search input { border: 0; background: transparent; outline: none; width: 100%; color: #0F172A; font-size: 14px; }
+    .top-gap { flex: 1; }
+    .btn { border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+    .btn.primary { background: #F97316; color: #fff; }
+    .btn.ghost { background: #fff; border: 1px solid #E5E7EB; color: #0F172A; }
+    .btn.navy { background: #1E3A5F; color: #fff; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E5E7EB; background: #fff; display: grid; place-items: center; position: relative; }
+    .badge { position: absolute; top: -4px; right: -4px; background: #F97316; color: #fff; border-radius: 99px; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; display: grid; place-items: center; }
+    .who { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 1px solid #E5E7EB; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; }
+    .who small { display: block; font-weight: 500; color: #64748B; font-size: 11px; }
+    .av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; flex: none; }
+    .av.lg { width: 40px; height: 40px; font-size: 13px; }
+    .av.sm { width: 22px; height: 22px; font-size: 9px; }
+    #view { flex: 1; min-height: 0; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .crumb { color: #64748B; font-size: 12px; font-weight: 500; }
+    .crumb b { color: #0F172A; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -.03em; font-weight: 650; }
+    .sub { margin: 4px 0 0; color: #64748B; font-size: 13px; }
+    .tabs { display: flex; gap: 4px; background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 3px; }
+    .tabs span { padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #64748B; }
+    .tabs span.on { background: #FFF7ED; color: #C2410C; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr .9fr; gap: 12px; min-height: 0; }
+    .grid-main { display: grid; grid-template-columns: 1.4fr .8fr; gap: 12px; align-items: start; }
+    .card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.04); padding: 14px 16px; }
+    .card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+    .kpi .label { color: #64748B; font-size: 12px; font-weight: 600; }
+    .kpi .val { font-size: 28px; font-weight: 650; letter-spacing: -.03em; margin-top: 4px; }
+    .kpi .delta { margin-top: 6px; display: inline-flex; font-size: 12px; font-weight: 600; color: #047857; background: #ECFDF5; border-radius: 99px; padding: 2px 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #64748B; font-weight: 650; padding: 6px 8px; border-bottom: 1px solid #E5E7EB; }
+    td { padding: 8px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    .person { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .pill { display: inline-flex; align-items: center; border-radius: 99px; padding: 2px 8px; font-size: 12px; font-weight: 650; background: #F1F5F9; color: #334155; }
+    .pill.orange { background: #FFF7ED; color: #C2410C; }
+    .pill.green { background: #ECFDF5; color: #047857; }
+    .pill.blue { background: #EFF6FF; color: #1D4ED8; }
+    .pill.red { background: #FEF2F2; color: #B91C1C; }
+    .muted { color: #64748B; font-size: 12px; font-weight: 500; }
+    .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: #64748B; font-size: 12px; }
+    .bars { display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 92px 1fr 28px; gap: 8px; align-items: center; font-size: 12px; color: #334155; }
+    .track { height: 8px; background: #F1F5F9; border-radius: 99px; overflow: hidden; }
+    .track > i { display: block; height: 100%; border-radius: 99px; background: #1E3A5F; }
+    .track > i.alt { background: #3B82F6; }
+    .track > i.hot { background: #F97316; }
+    .mini-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 100%; }
+    svg.chart { width: 100%; height: 120px; }
+    .menu { position: absolute; top: 58px; right: 248px; background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 12px 32px rgba(15,23,42,.12); padding: 6px; z-index: 30; min-width: 180px; }
+    .menu button { display: block; width: 100%; text-align: left; background: #fff; border: 0; border-radius: 8px; padding: 8px 10px; font-weight: 600; font-size: 14px; }
+    .menu button:hover, .menu button.hot { background: #FFF7ED; }
+    .hidden { display: none !important; }
+    #overlay, #drawer, #toast, #payslip { position: absolute; z-index: 40; }
+    #overlay { inset: 0; background: rgba(15, 23, 42, .12); display: flex; align-items: center; justify-content: center; }
+    .modal { width: 920px; max-height: 860px; background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 24px 60px rgba(15,23,42,.16); padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .modal header, .drawer header, .sheet header { display: flex; justify-content: space-between; align-items: center; }
+    label.f { display: block; font-size: 12px; font-weight: 650; color: #475569; margin-bottom: 6px; }
+    textarea, .editor { width: 100%; border: 1px solid #E5E7EB; border-radius: 10px; background: #fff; padding: 10px 12px; font-size: 14px; line-height: 1.45; }
+    textarea { min-height: 68px; resize: none; outline: none; }
+    .toolbar { display: flex; gap: 6px; padding: 6px; border: 1px solid #E5E7EB; border-bottom: 0; border-radius: 10px 10px 0 0; background: #F7F8FA; }
+    .toolbar i { font-style: normal; font-size: 12px; font-weight: 700; background: #fff; border: 1px solid #E5E7EB; border-radius: 6px; padding: 3px 7px; color: #334155; }
+    .editor { border-radius: 0 0 10px 10px; min-height: 250px; }
+    .editor p { margin: 0 0 8px; }
+    .editor ul { margin: 0 0 8px; padding-left: 18px; }
+    .checks { display: flex; gap: 14px; flex-wrap: wrap; }
+    .checks label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+    .actions { display: flex; justify-content: space-between; align-items: center; }
+    .who-line { font-size: 12px; color: #64748B; font-weight: 600; }
+    #drawer { top: 0; right: 0; bottom: 0; width: 440px; background: #fff; border-left: 1px solid #E5E7EB; box-shadow: -12px 0 32px rgba(15,23,42,.08); padding: 18px; z-index: 45; overflow: auto; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { background: #F1F5F9; border-radius: 99px; padding: 4px 8px; font-size: 12px; font-weight: 650; color: #334155; }
+    #toast { top: 78px; right: 22px; background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #059669; border-radius: 10px; box-shadow: 0 10px 24px rgba(15,23,42,.08); padding: 12px 14px; z-index: 60; min-width: 280px; }
+    #toast b { display: block; font-size: 14px; }
+    #toast span { color: #64748B; font-size: 12px; }
+    .split { display: grid; grid-template-columns: 250px 1fr; gap: 12px; align-items: start; }
+    .filters .group { margin-bottom: 12px; }
+    .filters h3 { margin: 0 0 6px; font-size: 12px; color: #64748B; letter-spacing: .04em; text-transform: uppercase; }
+    .opt { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; font-weight: 550; }
+    .clist { display: flex; flex-direction: column; gap: 8px; }
+    .ccard { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; }
+    .ring { width: 46px; height: 46px; }
+    .kanban { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: start; }
+    .col { background: #F7F8FA; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 248px; }
+    .col header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+    .kcard { background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px; box-shadow: 0 1px 2px rgba(15,23,42,.04); display: flex; gap: 8px; }
+    .cal { display: grid; grid-template-columns: 64px repeat(5, 1fr); border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; background: #fff; }
+    .cal div { border-right: 1px solid #F1F5F9; border-bottom: 1px solid #F1F5F9; min-height: 86px; padding: 4px; position: relative; font-size: 12px; }
+    .cal .hh { background: #F7F8FA; font-weight: 700; min-height: 36px; display: flex; align-items: center; justify-content: center; }
+    .cal .time { color: #64748B; font-weight: 600; display: flex; align-items: flex-start; justify-content: flex-end; padding: 4px 6px; }
+    .evt { position: absolute; inset: 4px; border-radius: 8px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A5F; padding: 4px 6px; font-weight: 650; font-size: 11px; display: flex; flex-direction: column; gap: 2px; }
+    .evt.ai { background: #FFF7ED; border-color: #FDBA74; }
+    .letter { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 8px 24px rgba(15,23,42,.05); padding: 22px 26px; }
+    .letter .rule { height: 4px; width: 72px; background: #F97316; border-radius: 99px; margin-bottom: 12px; }
+    .letter h2 { margin: 0 0 4px; font-size: 18px; }
+    .letter p { margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: #334155; }
+    .sign { margin-top: 8px; height: 54px; }
+    .sign path { fill: none; stroke: #1E3A5F; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 320; stroke-dashoffset: 320; }
+    .sign path.on { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s ease; }
+    .checkline { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; font-weight: 600; }
+    .timeline { display: flex; flex-direction: column; gap: 8px; }
+    .tl { display: grid; grid-template-columns: 64px 1fr; gap: 8px; font-size: 13px; }
+    .tl b { color: #C2410C; }
+    .vthumb { height: 120px; border-radius: 10px; background: linear-gradient(135deg, #FFF7ED, #E0E7FF); border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; }
+    .play { width: 36px; height: 36px; border-radius: 50%; background: #F97316; color: #fff; display: grid; place-items: center; }
+    .mod { margin-bottom: 8px; }
+    .mod .toprow { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .bigpct { font-size: 32px; font-weight: 700; letter-spacing: -.03em; }
+    #payslip { inset: 0; background: rgba(15,23,42,.12); display: flex; align-items: center; justify-content: center; z-index: 50; }
+    .sheet { width: 560px; background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 24px 60px rgba(15,23,42,.16); padding: 22px 24px; }
+    .sheet table td { font-size: 14px; }
+    #cursor { position: absolute; z-index: 80; width: 22px; height: 22px; margin-left: -2px; margin-top: -2px; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(15,23,42,.25)); transition: left .42s cubic-bezier(.2,.7,.2,1), top .42s cubic-bezier(.2,.7,.2,1); }
+    .ripple { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(249,115,22,.35); z-index: 70; pointer-events: none; }
+    .ripple.on { transform: scale(3.4); opacity: 0; transition: transform .45s ease, opacity .45s ease; }
+    .row-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 12px; align-items: start; }
+    .grow { flex: 1; min-height: 0; overflow: hidden; }
   </style>
 </head>
 <body>
-  <div id="shell">
-    <aside>
-      <div class="brand"><span class="mark">J</span><span>JFKC Talent Platform<small>Acme Co. workspace</small></span></div>
-      <nav id="nav"></nav>
-    </aside>
-    <main id="main"></main>
-  </div>
-  <div id="cursor" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L11 20z" fill="#F97316" stroke="#1a0d04" stroke-width="1"/></svg>
+  <div id="frame">
+    <div id="app">
+      <aside>
+        <div class="brand"><div class="logo">J</div><div><b>JFKC HR</b><span>Talent platform</span></div></div>
+        <div class="ws"><div>Acme Co.<small>Workspace</small></div><span>▾</span></div>
+        <nav id="nav"></nav>
+      </aside>
+      <div class="workspace">
+        <header class="top">
+          <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Search people, jobs, pay runs" /></div>
+          <div class="top-gap"></div>
+          <button class="btn primary" id="createBtn" type="button">Create</button>
+          <button class="icon-btn" type="button" aria-label="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge">3</span></button>
+          <div class="who" id="userMenu"><span class="av" style="background:#1E3A5F">SR</span><div>Sample Recruiter<small>Talent team</small></div></div>
+        </header>
+        <div id="view"></div>
+      </div>
+      <div id="createMenu" class="menu hidden"></div>
+      <div id="overlay" class="hidden"></div>
+      <aside id="drawer" class="hidden"></aside>
+      <div id="toast" class="hidden"></div>
+      <div id="payslip" class="hidden"></div>
+      <div id="cursor" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l16 10-7 1.5L11 20z" fill="#F97316" stroke="#fff" stroke-width="1.2"/></svg></div>
+    </div>
   </div>
   <script>
-    const CHAPTERS = [
-      ['post', 'Job posting'],
-      ['search', 'Candidate search'],
-      ['screen', 'Screening'],
-      ['interview', 'Interview'],
-      ['onboard', 'Onboarding'],
-      ['induction', 'Induction'],
-      ['payroll', 'Payroll'],
+    const NAV = [
+      ['dashboard', 'Dashboard', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
+      ['jobs', 'Jobs', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'],
+      ['candidates', 'Candidates', '<circle cx="9" cy="8" r="3"/><path d="M3 19c1-3 3.5-4.5 6-4.5S14 16 15 19"/><circle cx="17" cy="9" r="2.2"/><path d="M16 19c.4-2 1.6-3.2 3.2-3.6 1.2.2 2.2.9 2.8 2"/>'],
+      ['interviews', 'Interviews', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+      ['onboarding', 'Onboarding', '<path d="M8 4h8v16H8z"/><path d="M10 8h4M10 12h4M10 16h2"/>'],
+      ['induction', 'Induction', '<path d="M5 20V6l7-3 7 3v14"/><path d="M9 20v-6h6v6"/>'],
+      ['employees', 'Employees', '<circle cx="12" cy="8" r="3"/><path d="M5 20c1.2-3.2 3.4-4.8 7-4.8S17.8 16.8 19 20"/>'],
+      ['payroll', 'Payroll', '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>'],
+      ['reports', 'Reports', '<path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/>'],
+      ['settings', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'],
     ];
     const nav = document.getElementById('nav');
-    CHAPTERS.forEach(([id, label]) => {
+    NAV.forEach(([id, label, path]) => {
       const b = document.createElement('button');
-      b.textContent = label;
       b.dataset.id = id;
+      b.innerHTML = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${path}</svg>${label}`;
       nav.append(b);
     });
-    const main = document.getElementById('main');
+    const view = document.getElementById('view');
+    const app = document.getElementById('app');
     const cursor = document.getElementById('cursor');
+    const PEOPLE = [
+      ['A', 'SA', '#F97316', 'Sample Candidate A', 'Operations Coordinator', 'Austin', '6 yrs', 86, 'Scheduling, Vendors'],
+      ['B', 'SB', '#1E3A5F', 'Sample Candidate B', 'Office Coordinator', 'Austin', '4 yrs', 74, 'Calendar, Office ops'],
+      ['C', 'SC', '#0F766E', 'Sample Candidate C', 'Support Specialist', 'Dallas', '3 yrs', 61, 'Support, Notes'],
+      ['D', 'SD', '#7C3AED', 'Sample Candidate D', 'Operations Assistant', 'Austin', '5 yrs', 58, 'Scheduling, Records'],
+      ['E', 'SE', '#BE123C', 'Sample Candidate E', 'Coordinator', 'Houston', '8 yrs', 55, 'Handoffs, Vendors'],
+      ['F', 'SF', '#0369A1', 'Sample Candidate F', 'Admin Specialist', 'San Antonio', '2 yrs', 49, 'Notes, Calendar'],
+    ];
+    function av(ini, color, size) { return `<span class="av ${size || ''}" style="background:${color}">${ini}</span>`; }
+    function pill(text, kind) { return `<span class="pill ${kind || ''}">${text}</span>`; }
+    function setNav(id) { nav.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id)); }
+    function ring(n) {
+      const c = 2 * Math.PI * 16;
+      const off = c * (1 - n / 100);
+      return `<svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#E5E7EB" stroke-width="3.5"/><circle cx="20" cy="20" r="16" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 20 20)"/><text x="20" y="23" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">${n}</text></svg>`;
+    }
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const marks = [];
-    const mark = (id) => { marks.push({ id, t: performance.now() }); window.CHAPTER_MARKS = marks; document.body.dataset.chapter = id; };
-
-    function setNav(id) {
-      nav.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+    function mark(id) { marks.push({ id, t: performance.now() }); window.CHAPTER_MARKS = marks; document.body.dataset.chapter = id; }
+    let cam = { x: 960, y: 540, s: 1 };
+    function applyCam() {
+      app.style.transform = `translate(${960 - cam.x * cam.s}px, ${540 - cam.y * cam.s}px) scale(${cam.s})`;
     }
-    function placeCursor(x, y) { cursor.style.left = x + 'px'; cursor.style.top = y + 'px'; }
-    async function glide(x, y) { placeCursor(x, y); await sleep(520); }
+    function clamp(c) {
+      const vw = 1920 / c.s, vh = 1080 / c.s;
+      return { x: Math.min(1920 - vw / 2, Math.max(vw / 2, c.x)), y: Math.min(1080 - vh / 2, Math.max(vh / 2, c.y)), s: c.s };
+    }
+    function appPoint(el, ox = 0.5, oy = 0.5) {
+      const r = el.getBoundingClientRect();
+      const a = app.getBoundingClientRect();
+      return { x: (r.left - a.left) / cam.s + (r.width / cam.s) * ox, y: (r.top - a.top) / cam.s + (r.height / cam.s) * oy };
+    }
+    function ease(t) { return t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2; }
+    function glideCam(to, ms) {
+      const from = { ...cam };
+      const dest = clamp(to);
+      const t0 = performance.now();
+      return new Promise((resolve) => {
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / ms);
+          const e = ease(p);
+          cam = clamp({ x: from.x + (dest.x - from.x) * e, y: from.y + (dest.y - from.y) * e, s: from.s + (dest.s - from.s) * e });
+          applyCam();
+          if (p < 1) requestAnimationFrame(frame); else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+    function lookAt(el, scale, ms) {
+      const p = appPoint(el);
+      return glideCam({ x: p.x, y: p.y, s: scale }, ms || 700);
+    }
+    function resetCam(ms) { return glideCam({ x: 960, y: 540, s: 1 }, ms || 650); }
+    async function glide(el, ox, oy) {
+      const p = appPoint(el, ox, oy);
+      cursor.style.left = p.x + 'px';
+      cursor.style.top = p.y + 'px';
+      await sleep(460);
+    }
+    function ripple() {
+      const dot = document.createElement('i');
+      dot.className = 'ripple';
+      dot.style.left = cursor.style.left;
+      dot.style.top = cursor.style.top;
+      app.appendChild(dot);
+      requestAnimationFrame(() => dot.classList.add('on'));
+      setTimeout(() => dot.remove(), 480);
+    }
+    async function clickAt(el, ox, oy) { await glide(el, ox, oy); ripple(); await sleep(160); }
+    function toast(title, text) {
+      const el = document.getElementById('toast');
+      el.innerHTML = `<b>${title}</b><span>${text}</span>`;
+      el.classList.remove('hidden');
+    }
+    function hideToast() { document.getElementById('toast').classList.add('hidden'); }
+    function crumb(parts) { return `<div class="crumb">${parts.map((p, i) => i === parts.length - 1 ? `<b>${p}</b>` : `${p} / `).join('')}</div>`; }
 
-    const screens = {
-      post() {
-        return `
-          <p class="kicker">JOB POSTING</p>
-          <h1>Operations Coordinator</h1>
-          <p class="sub">Acme Co. · Austin · Full time</p>
-          <div class="row">
-            <div class="card"><h2>Role brief</h2><label>Hiring manager notes</label><textarea id="brief" readonly></textarea></div>
-            <div class="card"><h2>AI draft</h2><div class="draft" id="draft"><p style="color:rgba(255,255,255,.4)">Waiting for the brief.</p></div></div>
+    function dashboard() {
+      setNav('dashboard');
+      view.innerHTML = `
+        ${crumb(['Home', 'Dashboard'])}
+        <div class="head"><div><h1>Dashboard</h1><p class="sub">Acme Co. · sample workspace · week of March 9</p></div><div class="tabs"><span class="on">Overview</span><span>Hiring</span><span>Workforce</span></div></div>
+        <div class="grid-4">
+          ${[['Open roles', '12', '3 accepting applicants'], ['Candidates in pipeline', '48', '6 new today'], ['Interviews this week', '9', '2 already booked'], ['Employees onboarding', '4', '1 starting April 6']].map((k) => `<div class="card kpi"><div class="label">${k[0]}</div><div class="val">${k[1]}</div><div class="delta">${k[2]}</div></div>`).join('')}
+        </div>
+        <div class="grid-2">
+          <div class="card"><h2>Hiring funnel</h2>
+            <div class="bars">
+              ${[['Applied', 48, 100, ''], ['Screened', 22, 46, 'alt'], ['Shortlisted', 9, 28, 'alt'], ['Interview', 6, 18, 'hot'], ['Offer', 2, 10, 'hot']].map((r) => `<div class="bar-row"><span>${r[0]}</span><div class="track"><i class="${r[3]}" style="width:${r[2]}%"></i></div><b>${r[1]}</b></div>`).join('')}
+            </div>
           </div>
-          <div class="chips" id="boards"></div>
-          <div class="actions"><button class="go" id="approve" type="button">Approve and post</button><span id="posted"></span></div>`;
-      },
-      search() {
-        return `
-          <p class="kicker">CANDIDATE SEARCH</p>
-          <h1>Ranked matches</h1>
-          <p class="sub">AI searched the Acme Co. talent pool for Operations Coordinator.</p>
-          <div class="card" id="list"></div>`;
-      },
-      screen() {
-        return `
-          <p class="kicker">SCREENING</p>
-          <h1>Short screening</h1>
-          <p class="sub">Three questions, then a shortlist for recruiter review.</p>
-          <div class="row">
-            <div class="card"><h2>Questions</h2><div id="qs"></div></div>
-            <div class="card"><h2>Shortlist</h2><div id="short"></div><div class="actions"><button class="go" id="confirm" type="button">Recruiter confirms</button></div></div>
-          </div>`;
-      },
-      interview() {
-        return `
-          <p class="kicker">INTERVIEW</p>
-          <h1>Schedule and scorecard</h1>
-          <p class="sub">Sample Candidate A · Operations Coordinator</p>
-          <div class="row">
-            <div class="card"><h2>Calendar</h2><div id="cal"></div></div>
-            <div class="card"><h2>Scorecard</h2><div id="scorecard"><p style="color:rgba(255,255,255,.4)">Notes appear after the interview is set.</p></div></div>
-          </div>`;
-      },
-      onboard() {
-        return `
-          <p class="kicker">ONBOARDING</p>
-          <h1>Offer and checklist</h1>
-          <p class="sub">Sample Candidate A · Acme Co.</p>
-          <div class="row">
-            <div class="card"><h2>Offer letter</h2><div class="draft" id="offer"></div></div>
-            <div class="card"><h2>Checklist</h2><div id="checks"></div></div>
-          </div>`;
-      },
-      induction() {
-        return `
-          <p class="kicker">INDUCTION</p>
-          <h1>Personalized plan</h1>
-          <p class="sub">Welcome modules for Sample Candidate A.</p>
-          <div class="card"><div id="mods"></div><div class="bar"><span id="prog"></span></div><p id="progLabel" class="tags">Progress 0%</p></div>`;
-      },
-      payroll() {
-        return `
-          <p class="kicker">PAYROLL</p>
-          <h1>Pay run · March</h1>
-          <p class="sub">Acme Co. · USD · weekly</p>
-          <div class="row">
-            <div class="card"><h2>Gross to net</h2><div id="pay"></div></div>
-            <div class="card"><h2>Payslip</h2><div class="draft" id="slip"><p style="color:rgba(255,255,255,.4)">Waiting for approval.</p></div><div class="actions"><button class="go" id="payok" type="button">Payroll specialist approves</button></div></div>
-          </div>`;
-      },
-    };
-
-    function show(id) {
-      setNav(id);
-      main.innerHTML = `<div id="stage">${screens[id]()}</div>`;
+          <div class="mini-charts">
+            <div class="card"><h2>Time to hire</h2><svg class="chart" viewBox="0 0 260 120"><polyline fill="none" stroke="#3B82F6" stroke-width="2.5" points="10,30 50,42 90,50 140,62 190,74 240,86"/><g fill="#1E3A5F" font-size="10"><text x="8" y="114">Oct</text><text x="80" y="114">Dec</text><text x="160" y="114">Feb</text><text x="214" y="114">Mar</text></g></svg><p class="muted">Days, sample roles</p></div>
+            <div class="card"><h2>Headcount</h2><svg class="chart" viewBox="0 0 260 120">${[40, 42, 42, 44, 45, 46].map((n, i) => `<rect x="${16 + i * 40}" y="${110 - n}" width="22" height="${n}" rx="4" fill="${i === 5 ? '#F97316' : '#1E3A5F'}"/>`).join('')}</svg><p class="muted">Acme Co. employees</p></div>
+          </div>
+        </div>
+        <div class="grid-main">
+          <div class="card grow"><h2>Open jobs</h2>
+            <table><thead><tr><th>Role</th><th>Location</th><th>Status</th><th>Owner</th></tr></thead><tbody>
+              <tr><td>Operations Coordinator</td><td>Austin</td><td>${pill('Draft', 'orange')}</td><td class="person">${av('SR', '#1E3A5F', 'sm')} Sample Recruiter</td></tr>
+              <tr><td>Payroll Specialist</td><td>Dallas</td><td>${pill('Open', 'green')}</td><td class="person">${av('SR', '#1E3A5F', 'sm')} Sample Recruiter</td></tr>
+              <tr><td>Office Assistant</td><td>Austin</td><td>${pill('Open', 'green')}</td><td class="person">${av('HR', '#0F766E', 'sm')} Sample HR A</td></tr>
+              <tr><td>Team Lead, Operations</td><td>Houston</td><td>${pill('Interview', 'blue')}</td><td class="person">${av('SR', '#1E3A5F', 'sm')} Sample Recruiter</td></tr>
+              <tr><td>HR Coordinator</td><td>Houston</td><td>${pill('Open', 'green')}</td><td class="person">${av('HR', '#0F766E', 'sm')} Sample HR A</td></tr>
+              <tr><td>Reception Coordinator</td><td>Dallas</td><td>${pill('Filled', '')}</td><td class="person">${av('SR', '#1E3A5F', 'sm')} Sample Recruiter</td></tr>
+            </tbody></table>
+            <div class="pager"><span>1–4 of 12</span><span>Previous · Next</span></div>
+          </div>
+          <div class="card"><h2>Interviews this week</h2>
+            ${[['Tue 10:00', 'Sample Candidate A', 'SA', '#F97316'], ['Wed 14:00', 'Sample Candidate B', 'SB', '#1E3A5F'], ['Thu 09:30', 'Sample Candidate C', 'SC', '#0F766E'], ['Fri 15:00', 'Sample Candidate D', 'SD', '#7C3AED']].map((e) => `<div class="checkline"><span class="person">${av(e[2], e[3], 'sm')}<span>${e[1]}<br><span class="muted">${e[0]} · video</span></span></span>${pill('Open', 'blue')}</div>`).join('')}
+          </div>
+        </div>`;
     }
 
-    async function typeBrief() {
-      const el = document.getElementById('brief');
-      const text = 'Operations Coordinator at Acme Co. Coordinate schedules, vendors, and the office calendar. On site in Austin.';
-      const box = el.getBoundingClientRect();
-      await glide(box.left + 40, box.top + 36);
+    const JOBS = [
+      ['Operations Coordinator', 'Austin', 'Draft', 'orange'],
+      ['Payroll Specialist', 'Dallas', 'Open', 'green'],
+      ['Office Assistant', 'Austin', 'Open', 'green'],
+      ['HR Coordinator', 'Houston', 'Interview', 'blue'],
+      ['Reception Coordinator', 'Dallas', 'Filled', ''],
+      ['Team Lead, Operations', 'Houston', 'On hold', 'orange'],
+    ];
+    function jobs(published) {
+      setNav('jobs');
+      const rows = JOBS.map((j, i) => {
+        const status = i === 0 && published ? ['Published', 'green'] : [j[2], j[3]];
+        return `<tr><td>${j[0]}</td><td>${j[1]}</td><td>Full time</td><td>${pill(status[0], status[1])}</td><td class="person">${av('SR', '#1E3A5F', 'sm')} Sample Recruiter</td></tr>`;
+      }).join('');
+      view.innerHTML = `
+        ${crumb(['Home', 'Jobs'])}
+        <div class="head"><div><h1>Jobs</h1><p class="sub">Acme Co. roles · USD pay ranges on each post</p></div><div class="tabs"><span class="on">All jobs</span><span>Drafts</span><span>Published</span></div></div>
+        <div class="card"><table><thead><tr><th>Role</th><th>Location</th><th>Type</th><th>Status</th><th>Recruiter</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="pager"><span>1–6 of 12</span><span>Filters · Previous · Next</span></div></div>
+        <div class="grid-4">
+          <div class="card kpi"><div class="label">Published</div><div class="val">${published ? '4' : '3'}</div><div class="muted">Live on boards</div></div>
+          <div class="card kpi"><div class="label">Drafts</div><div class="val">${published ? '1' : '2'}</div><div class="muted">Waiting on a recruiter</div></div>
+          <div class="card kpi"><div class="label">Applicants</div><div class="val">48</div><div class="muted">Across open roles</div></div>
+          <div class="card kpi"><div class="label">Boards</div><div class="val">3</div><div class="muted">Job Board A, B, and C</div></div>
+        </div>`;
+    }
+    function openComposer() {
+      document.getElementById('overlay').classList.remove('hidden');
+      document.getElementById('overlay').innerHTML = `
+        <div class="modal" id="modalCard">
+          <header><div><div class="muted">New job</div><h1 style="font-size:22px">Operations Coordinator</h1></div>${pill('Draft', 'orange')}</header>
+          <div><label class="f">Role brief · hiring manager notes</label><textarea id="brief" readonly></textarea></div>
+          <div>
+            <div class="toolbar"><i>B</i><i>I</i><i>List</i><i>H2</i><span class="muted" style="margin-left:auto">Rich text</span></div>
+            <div class="editor" id="draft"><p class="muted">The draft appears here after AI writes it.</p></div>
+          </div>
+          <div><label class="f">Suggested job boards</label><div class="checks" id="boards"></div></div>
+          <div class="actions"><span class="who-line" id="whoAct">Recruiter reviews before publish</span><button class="btn primary" id="approve" type="button">Approve & publish</button></div>
+        </div>`;
+    }
+    const JD = [
+      ['p', '<strong>Operations Coordinator</strong> · Acme Co. · Austin · Full time'],
+      ['p', 'Acme Co. is hiring an Operations Coordinator in Austin. The role keeps schedules, vendors, and the office calendar in order.'],
+      ['h', 'Responsibilities'],
+      ['li', 'Coordinate daily schedules for the operations team'],
+      ['li', 'Follow up with vendors and track open items'],
+      ['li', 'Keep the shared office calendar accurate'],
+      ['li', 'Write clear status updates for the hiring manager'],
+      ['h', 'Requirements'],
+      ['li', 'Experience coordinating calendars and vendor work'],
+      ['li', 'Clear written updates'],
+      ['li', 'On site in Austin'],
+      ['p', '<strong>Pay range:</strong> $58,000–$66,000 per year, USD'],
+    ];
+    function renderDraft(n) {
+      const parts = JD.slice(0, n);
+      let html = '';
+      let list = false;
+      parts.forEach((item, i) => {
+        const next = parts[i + 1];
+        if (item[0] === 'li') {
+          if (!list) { html += '<ul>'; list = true; }
+          html += `<li>${item[1]}</li>`;
+          if (!next || next[0] !== 'li') { html += '</ul>'; list = false; }
+        } else if (item[0] === 'h') html += `<p><strong>${item[1]}</strong></p>`;
+        else html += `<p>${item[1]}</p>`;
+      });
+      document.getElementById('draft').innerHTML = html || '<p class="muted">The draft appears here after AI writes it.</p>';
+    }
+
+    function candidates() {
+      setNav('candidates');
+      view.innerHTML = `
+        ${crumb(['Home', 'Candidates'])}
+        <div class="head"><div><h1>Candidates</h1><p class="sub">AI search · Operations Coordinator · Acme Co. talent pool</p></div><div class="tabs"><span class="on">Ranked</span><span id="pipeTab">Pipeline</span></div></div>
+        <div class="split">
+          <div class="card filters"><h2>Filters</h2>
+            <div class="group"><h3>Role</h3><div class="opt"><span>Operations</span>${pill('On', 'orange')}</div></div>
+            <div class="group"><h3>Location</h3><div class="opt"><span>Austin</span>${pill('On', 'orange')}</div><div class="opt"><span>Dallas</span><span class="muted">Include</span></div><div class="opt"><span>Houston</span><span class="muted">Include</span></div></div>
+            <div class="group"><h3>Match</h3><div class="opt"><span>60% and up</span>${pill('On', 'orange')}</div></div>
+            <div class="group"><h3>Experience</h3><div class="opt"><span>3 years and up</span>${pill('On', 'orange')}</div></div>
+          </div>
+          <div class="card" style="overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">6 ranked matches</h2><span class="muted">Sort: match</span></div>
+            <div class="clist" id="clist">
+              ${PEOPLE.map((p) => `<article class="card ccard" data-id="${p[0]}" style="box-shadow:none"><span>${av(p[1], p[2], 'lg')}</span><div><strong>${p[3]}</strong><div class="muted">${p[4]} · ${p[5]} · ${p[6]}</div><div class="chips" style="margin-top:6px">${p[8].split(', ').map((s) => `<span class="chip">${s}</span>`).join('')}</div></div>${ring(p[7])}</article>`).join('')}
+            </div>
+            <div class="pager"><span>Showing 6 sample profiles</span><span>Previous · Next</span></div>
+          </div>
+        </div>`;
+    }
+    function openProfile() {
+      document.getElementById('drawer').classList.remove('hidden');
+      document.getElementById('drawer').innerHTML = `
+        <header><div class="person">${av('SA', '#F97316', 'lg')}<div><strong>Sample Candidate A</strong><div class="muted">Austin · 6 years</div></div></div><button class="btn ghost" id="closeDrawer" type="button">Close</button></header>
+        <p class="muted" style="margin-top:12px">Match 86 · Operations Coordinator</p>
+        <h2 style="font-size:15px;margin:14px 0 6px">Resume summary</h2>
+        <p style="font-size:14px;line-height:1.5;margin:0">Office coordinator at Sample Retail Co. from 2021 to 2025. Rebuilt a shared calendar, followed up with vendors, and sent a weekly written update. AI highlights scheduling and vendor follow-up for this role.</p>
+        <h2 style="font-size:15px;margin:14px 0 6px">Skills</h2>
+        <div class="chips"><span class="chip">Scheduling</span><span class="chip">Vendors</span><span class="chip">Written updates</span><span class="chip">Austin</span></div>
+        <h2 style="font-size:15px;margin:14px 0 6px">Screening note</h2>
+        <p style="font-size:14px;margin:0">Ready for a short screen. A recruiter confirms before any interview is booked.</p>
+        <div class="actions" style="margin-top:18px"><span class="who-line">Recruiter</span><button class="btn primary" id="advance" type="button">Advance to screening</button></div>`;
+    }
+
+    function pipeline(moved) {
+      setNav('candidates');
+      const cards = {
+        applied: [['D', 'SD', '#7C3AED', 'Sample Candidate D', '58']],
+        screened: [['A', 'SA', '#F97316', 'Sample Candidate A', '86'], ['B', 'SB', '#1E3A5F', 'Sample Candidate B', '74'], ['C', 'SC', '#0F766E', 'Sample Candidate C', '61']],
+        short: [],
+        interview: [['E', 'SE', '#BE123C', 'Sample Candidate E', '55']],
+        offer: [['F', 'SF', '#0369A1', 'Sample Candidate F', 'Offer']],
+      };
+      if (moved) { cards.short = [cards.screened[0], cards.screened[1]]; cards.screened = [cards.screened[2]]; }
+      const col = (title, items, id) => `<section class="col" id="col-${id}"><header><span>${title}</span><span class="pill">${items.length}</span></header>${items.map((p) => kcard(p)).join('')}</section>`;
+      view.innerHTML = `
+        ${crumb(['Home', 'Candidates', 'Pipeline'])}
+        <div class="head"><div><h1>Screening pipeline</h1><p class="sub">Applied, screened, shortlisted, interview, offer · recruiter confirms the shortlist</p></div><div class="tabs"><span>Ranked</span><span class="on">Pipeline</span></div></div>
+        <div class="kanban">
+          ${col('Applied', cards.applied, 'applied')}
+          ${col('Screened', cards.screened, 'screened')}
+          ${col('Shortlisted', cards.short, 'short')}
+          ${col('Interview', cards.interview, 'interview')}
+          ${col('Offer', cards.offer, 'offer')}
+        </div>
+        <div class="card"><h2>AI screening results</h2>
+          <table><thead><tr><th>Person</th><th>Answered</th><th>Score</th><th>Recommendation</th></tr></thead><tbody>
+            <tr><td class="person">${av('SA', '#F97316', 'sm')} Sample Candidate A</td><td>3 of 3</td><td>86</td><td>${pill(moved ? 'Shortlist' : 'Review', moved ? 'green' : 'blue')}</td></tr>
+            <tr><td class="person">${av('SB', '#1E3A5F', 'sm')} Sample Candidate B</td><td>3 of 3</td><td>74</td><td>${pill(moved ? 'Shortlist' : 'Review', moved ? 'green' : 'blue')}</td></tr>
+            <tr><td class="person">${av('SC', '#0F766E', 'sm')} Sample Candidate C</td><td>2 of 3</td><td>61</td><td>${pill('Hold', 'orange')}</td></tr>
+            <tr><td class="person">${av('SD', '#7C3AED', 'sm')} Sample Candidate D</td><td>1 of 3</td><td>58</td><td>${pill('Screening', 'blue')}</td></tr>
+          </tbody></table>
+        </div>
+        <div class="actions"><span class="who-line">Recruiter confirms who moves forward</span><button class="btn primary" id="confirm" type="button">Confirm shortlist</button></div>`;
+    }
+    function kcard(p) {
+      const score = p[4] === 'Offer' ? 'Offer sent' : `AI score ${p[4]}`;
+      return `<article class="kcard" data-id="${p[0]}"><span>${av(p[1], p[2])}</span><div style="flex:1"><strong style="font-size:13px">${p[3]}</strong><div class="muted">${score}</div></div></article>`;
+    }
+
+    function interviews(booked, scored) {
+      setNav('interviews');
+      const days = ['Mon 9', 'Tue 10', 'Wed 11', 'Thu 12', 'Fri 13'];
+      const times = ['9:00', '10:00', '11:00', '14:00', '15:00'];
+      let cells = `<div class="hh"></div>${days.map((d) => `<div class="hh">${d}</div>`).join('')}`;
+      times.forEach((t) => {
+        cells += `<div class="time">${t}</div>`;
+        for (let d = 0; d < 5; d += 1) {
+          let evt = '';
+          if (d === 0 && t === '11:00') evt = `<div class="evt">Team sync<br><span class="muted">Sample Recruiter</span></div>`;
+          if (booked && d === 1 && t === '10:00') evt = `<div class="evt ai">${av('SA', '#F97316', 'sm')} Sample Candidate A<br>▶ Video call</div>`;
+          if (booked && d === 2 && t === '14:00') evt = `<div class="evt ai">${av('SB', '#1E3A5F', 'sm')} Sample Candidate B<br>▶ Video call</div>`;
+          if (booked && d === 3 && t === '9:00') evt = `<div class="evt">Hold<br><span class="muted">Open</span></div>`;
+          if (booked && d === 4 && t === '15:00') evt = `<div class="evt ai">${av('SD', '#7C3AED', 'sm')} Sample Candidate D<br>▶ Video call</div>`;
+          cells += `<div>${evt}</div>`;
+        }
+      });
+      const score = scored
+        ? `<div class="checkline"><span>Communication</span><b>4 / 5</b></div><div class="checkline"><span>Organization</span><b>5 / 5</b></div><div class="checkline"><span>Vendor follow-up</span><b>4 / 5</b></div><p style="font-size:13px;line-height:1.45">AI notes: clear examples of rebuilding a calendar and writing a weekly vendor update. Interviewer still scores the person.</p>`
+        : `<p class="muted">Notes appear after the interview is on the calendar.</p>`;
+      view.innerHTML = `
+        ${crumb(['Home', 'Interviews'])}
+        <div class="head"><div><h1>Interviews</h1><p class="sub">Week of March 9 · Acme Co. calendars · video holds</p></div><div class="tabs"><span class="on">Week</span><span>Scorecards</span></div></div>
+        <div class="row-2">
+          <div class="cal">${cells}</div>
+          <div class="card" id="scorecard"><h2>Scorecard · Sample Candidate A</h2>${score}<div class="actions" style="margin-top:12px"><span class="who-line">Interviewer</span><button class="btn primary" id="submitScore" type="button">Submit scorecard</button></div></div>
+        </div>`;
+    }
+
+    function onboarding(signed, doneCount) {
+      setNav('onboarding');
+      const items = ['ID documents', 'Background check', 'Tax forms', 'Equipment', 'Accounts'];
+      const states = ['Received', 'Clear', 'Received', 'Assigned', 'Created'];
+      view.innerHTML = `
+        ${crumb(['Home', 'Onboarding'])}
+        <div class="head"><div><h1>Onboarding</h1><p class="sub">Sample Candidate A · Operations Coordinator · start April 6, 2026</p></div>${pill(doneCount >= 5 ? 'File complete' : 'In progress', doneCount >= 5 ? 'green' : 'orange')}</div>
+        <div class="row-2">
+          <div class="letter" id="letter">
+            <div class="rule"></div>
+            <div class="muted">Acme Co. · Austin</div>
+            <h2>Offer of employment</h2>
+            <p>April 1, 2026</p>
+            <p>Dear Sample Candidate A,</p>
+            <p>Acme Co. offers you the full-time role of Operations Coordinator in Austin.</p>
+            <p><strong>Start date:</strong> April 6, 2026<br><strong>Pay:</strong> $62,000 per year, paid weekly in USD.</p>
+            <p>You report to Sample Manager A in Operations. Hours are Monday to Friday, 9:00 to 5:30, on site in Austin.</p>
+            <p>Pay is issued on the weekly Acme Co. calendar. A laptop and accounts are prepared before April 6.</p>
+            <p>The offer depends on documents and a background check. HR confirms the file before day one.</p>
+            <p>Sample Recruiter · Talent team</p>
+            <svg class="sign" viewBox="0 0 280 56" id="sign"><path d="M6 36 C 18 8, 36 8, 46 34 S 70 52, 88 26 S 112 6, 128 32 S 156 50, 176 28 S 206 10, 250 34" class="${signed ? 'on' : ''}"/></svg>
+            <div class="muted">${signed ? 'E-signed by Sample Candidate A' : 'Waiting for e-sign'}</div>
+          </div>
+          <div class="card" id="checks"><h2>Checklist · ${doneCount} of 5</h2>
+            ${items.map((item, i) => `<div class="checkline"><span>${item}</span>${i < doneCount ? pill(states[i], 'green') : pill('Waiting', '')}</div>`).join('')}
+            <div class="track" style="margin-top:12px"><i class="hot" style="width:${doneCount * 20}%"></i></div>
+            <h2 style="margin-top:16px">Notes</h2>
+            <div class="checkline"><span>Sample Recruiter<br><span class="muted">Offer sent April 1</span></span>${pill('Done', 'green')}</div>
+            <div class="checkline"><span>Sample HR A<br><span class="muted">Background check ordered</span></span>${pill(doneCount >= 2 ? 'Done' : 'Open', doneCount >= 2 ? 'green' : 'blue')}</div>
+            <div class="actions" style="margin-top:14px"><span class="who-line">HR</span><button class="btn primary" id="hrOk" type="button">HR confirms file</button></div>
+          </div>
+        </div>`;
+    }
+
+    function induction(pct) {
+      setNav('induction');
+      const mods = [['Welcome from the team', 100], ['Workplace policies', 70], ['Tools and accounts', 40], ['Meet the operations group', 25]];
+      view.innerHTML = `
+        ${crumb(['Home', 'Induction'])}
+        <div class="head"><div><h1>Induction plan</h1><p class="sub">Personalized for Sample Candidate A · Operations Coordinator</p></div><div class="card" style="padding:8px 14px"><div class="muted">Completion</div><div class="bigpct" id="pct">${pct}%</div></div></div>
+        <div class="row-2">
+          <div class="card"><h2>Day 1 · April 6</h2><div class="timeline">
+            ${[['9:00', 'Welcome with Sample Recruiter'], ['10:00', 'Workplace policies'], ['11:00', 'Meet Sample Buddy A'], ['13:00', 'Desk, accounts, and equipment']].map((t) => `<div class="tl"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}
+          </div><h2 style="margin-top:16px">Week 1</h2><div class="timeline">
+            ${[['Tue', 'Shadow the operations group'], ['Wed', 'First vendor follow-up'], ['Fri', 'End-of-week check-in']].map((t) => `<div class="tl"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}
+          </div>
+          <h2 style="margin-top:16px">Read before day one</h2>
+          <div class="checkline"><span>Workplace policies</span>${pill('Assigned', 'blue')}</div>
+          <div class="checkline"><span>Pay calendar</span>${pill('Assigned', 'blue')}</div>
+          <div class="checkline"><span>Who to call</span>${pill('Assigned', 'blue')}</div>
+          <h2 style="margin-top:16px">People to meet</h2>
+          <div class="person" style="margin-bottom:8px">${av('SR', '#1E3A5F')} Sample Recruiter</div>
+          <div class="person" style="margin-bottom:8px">${av('BA', '#0F766E')} Sample Buddy A</div>
+          <div class="person">${av('MA', '#7C3AED')} Sample Manager A</div>
+          </div>
+          <div>
+            <div class="card vthumb" style="margin-bottom:12px"><span class="play">▶</span><div>Welcome from the team<div class="muted">2 min · Acme Co.</div></div></div>
+            <div class="card" style="margin-bottom:12px"><h2>Policy modules</h2>
+              ${mods.map((m) => `<div class="mod"><div class="toprow"><span>${m[0]}</span><span>${Math.min(m[1], pct)}%</span></div><div class="track"><i class="${m[1] === 100 ? 'hot' : 'alt'}" style="width:${Math.min(m[1], pct)}%"></i></div></div>`).join('')}
+            </div>
+            <div class="card"><h2>Buddy</h2><div class="person">${av('BA', '#0F766E', 'lg')}<div><strong>Sample Buddy A</strong><div class="muted">Operations · assigned by HR</div></div></div>
+              <div class="actions" style="margin-top:12px"><span class="who-line">HR</span><button class="btn navy" id="planOk" type="button">HR confirms plan</button></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function payroll(approved) {
+      setNav('payroll');
+      const rows = [
+        ['SA', '#F97316', 'Sample Candidate A', 'Operations Coordinator', '$4,800', '$720', '$0', '$4,080', approved ? 'Posted' : 'Ready', approved ? 'green' : 'blue'],
+        ['EB', '#1E3A5F', 'Sample Employee B', 'Office lead', '$5,200', '$780', '$120', '$4,300', 'Review', 'red'],
+        ['EC', '#0F766E', 'Sample Employee C', 'Coordinator', '$4,400', '$660', '$0', '$3,740', 'Ready', 'blue'],
+        ['ED', '#7C3AED', 'Sample Employee D', 'Assistant', '$3,900', '$585', '$80', '$3,235', 'Review', 'orange'],
+        ['EE', '#BE123C', 'Sample Employee E', 'Specialist', '$6,100', '$915', '$200', '$4,985', 'Ready', 'blue'],
+      ];
+      view.innerHTML = `
+        ${crumb(['Home', 'Payroll'])}
+        <div class="head"><div><h1>Pay run · March 1–7</h1><p class="sub">Acme Co. · USD · weekly · 5 people</p></div>${pill(approved ? 'Approved' : 'Needs approval', approved ? 'green' : 'orange')}</div>
+        <div class="grid-4">
+          ${[['Gross', '$24,400'], ['Taxes', '$3,660'], ['Deductions', '$400'], ['Net', '$20,340']].map((k) => `<div class="card kpi"><div class="label">${k[0]}</div><div class="val">${k[1]}</div><div class="muted">USD</div></div>`).join('')}
+        </div>
+        <div class="row-2">
+          <div class="card grow"><h2>Employees</h2>
+            <table><thead><tr><th>Person</th><th>Gross</th><th>Taxes</th><th>Deductions</th><th>Net</th><th>Status</th></tr></thead><tbody>
+              ${rows.map((r) => `<tr><td class="person">${av(r[0], r[1], 'sm')}<span>${r[2]}<br><span class="muted">${r[3]}</span></span></td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td><b>${r[7]}</b></td><td>${pill(r[8], r[9])}</td></tr>`).join('')}
+            </tbody></table>
+          </div>
+          <div class="card" id="except"><h2>AI exceptions</h2>
+            <div class="checkline"><span>Sample Employee B<br><span class="muted">$120 reimbursement has no approval</span></span>${pill('Review', 'red')}</div>
+            <div class="checkline"><span>Sample Employee D<br><span class="muted">Hours are 2 short of the week</span></span>${pill('Review', 'orange')}</div>
+            <p class="muted">Other rows have no flags. A payroll specialist approves the run.</p>
+            <div class="actions"><span class="who-line">Payroll specialist</span><button class="btn primary" id="payok" type="button">${approved ? 'Approved' : 'Approve pay run'}</button></div>
+          </div>
+        </div>
+        <div class="card"><h2>Recent pay runs</h2>
+          <table><thead><tr><th>Period</th><th>People</th><th>Gross</th><th>Net</th><th>Status</th></tr></thead><tbody>
+            <tr><td>Feb 23–Mar 1</td><td>5</td><td>$23,900</td><td>$19,880</td><td>${pill('Paid', 'green')}</td></tr>
+            <tr><td>Feb 16–22</td><td>5</td><td>$23,400</td><td>$19,420</td><td>${pill('Paid', 'green')}</td></tr>
+            <tr><td>Feb 9–15</td><td>5</td><td>$24,100</td><td>$20,050</td><td>${pill('Paid', 'green')}</td></tr>
+          </tbody></table>
+        </div>`;
+    }
+    function showPayslip() {
+      document.getElementById('payslip').classList.remove('hidden');
+      document.getElementById('payslip').innerHTML = `
+        <div class="sheet" id="slip">
+          <header><div><div class="muted">Acme Co. · USD</div><h2 style="margin:4px 0 0;font-size:20px">Payslip</h2></div>${pill('Posted', 'green')}</header>
+          <p><strong>Sample Candidate A</strong><br><span class="muted">Operations Coordinator · March 1–7</span></p>
+          <table><tbody>
+            <tr><td>Gross</td><td style="text-align:right">$4,800</td></tr>
+            <tr><td>Taxes</td><td style="text-align:right">$720</td></tr>
+            <tr><td>Deductions</td><td style="text-align:right">$0</td></tr>
+            <tr><td><b>Net pay</b></td><td style="text-align:right"><b>$4,080</b></td></tr>
+          </tbody></table>
+          <p class="muted" style="margin-top:12px">Approved by the payroll specialist. Sample data only.</p>
+        </div>`;
+    }
+
+    async function typeInto(el, text) {
       for (let i = 1; i <= text.length; i += 1) {
         el.value = text.slice(0, i);
-        if (i % 2 === 0) await sleep(48);
+        if (i % 2 === 0) await sleep(34);
       }
     }
+    function place(x, y) { cursor.style.left = x + 'px'; cursor.style.top = y + 'px'; }
 
     async function run() {
       cursor.style.display = 'block';
-      placeCursor(180, 120);
-      mark('post');
-      show('post');
-      await sleep(500);
-      await typeBrief();
+      place(280, 160);
+      dashboard();
+      await sleep(700);
+      await glide(document.querySelector('.kpi'));
+      await lookAt(document.querySelector('.grid-4'), 1.18, 800);
       await sleep(900);
-      document.getElementById('draft').innerHTML = '<p><strong>Operations Coordinator</strong></p><p>Acme Co. is hiring an Operations Coordinator in Austin. The role keeps schedules, vendors, and the office calendar in order.</p><p>Must-haves: calendar coordination, vendor follow-up, clear written updates.</p>';
-      await sleep(2200);
-      document.getElementById('boards').innerHTML = '<span class="chip"><strong>Suggested</strong> Sample Board A</span><span class="chip"><strong>Suggested</strong> Sample Board B</span><span class="chip"><strong>Suggested</strong> Sample Board C</span>';
-      await sleep(1800);
-      const approve = document.getElementById('approve');
-      const ab = approve.getBoundingClientRect();
-      await glide(ab.left + 70, ab.top + 18);
+      await resetCam(600);
+
+      mark('post');
+      await clickAt(document.getElementById('createBtn'));
+      const menu = document.getElementById('createMenu');
+      const br = document.getElementById('createBtn').getBoundingClientRect();
+      const ar = app.getBoundingClientRect();
+      menu.style.left = ((br.left - ar.left) / cam.s) + 'px';
+      menu.style.top = ((br.bottom - ar.top) / cam.s + 8) + 'px';
+      menu.style.right = 'auto';
+      menu.classList.remove('hidden');
+      menu.innerHTML = `<button type="button" id="newJob">New job</button><button type="button">Add candidate</button><button type="button">Run payroll</button>`;
+      await sleep(280);
+      await clickAt(document.getElementById('newJob'));
+      menu.classList.add('hidden');
+      jobs(false);
+      openComposer();
       await sleep(250);
-      approve.classList.add('done');
-      approve.textContent = 'Posted';
-      document.getElementById('posted').textContent = 'Recruiter approved the post.';
-      await sleep(3400);
+      await lookAt(document.getElementById('modalCard'), 1.16, 700);
+      const brief = document.getElementById('brief');
+      await clickAt(brief, 0.2, 0.35);
+      await typeInto(brief, 'Coordinate schedules, vendors, and the office calendar. On site in Austin.');
+      await sleep(350);
+      const ai = document.createElement('button');
+      ai.className = 'btn navy';
+      ai.id = 'aiBtn';
+      ai.type = 'button';
+      ai.textContent = 'Draft with AI';
+      document.querySelector('.toolbar').append(ai);
+      await clickAt(ai);
+      for (let i = 1; i <= JD.length; i += 1) { renderDraft(i); await sleep(280); }
+      document.getElementById('boards').innerHTML = ['Job Board A', 'Job Board B', 'Job Board C'].map((n, i) => `<label><input type="checkbox" ${i < 2 ? 'checked' : ''} id="bd${i}"/> ${n}</label>`).join('');
+      await sleep(1800);
+      await clickAt(document.getElementById('bd2'), 0.1, 0.5);
+      document.getElementById('bd2').checked = true;
+      await sleep(300);
+      await clickAt(document.getElementById('approve'));
+      document.getElementById('approve').textContent = 'Published';
+      document.getElementById('overlay').classList.add('hidden');
+      jobs(true);
+      await resetCam(500);
+      toast('Job published', 'Recruiter approved the Operations Coordinator post.');
+      await sleep(2400);
+      hideToast();
 
       mark('search');
-      show('search');
+      await clickAt(nav.querySelector('[data-id="candidates"]'));
+      candidates();
+      await resetCam(400);
       await sleep(1800);
-      const people = [
-        ['Sample Candidate A', '86', 'Scheduling · Vendors'],
-        ['Sample Candidate B', '74', 'Calendar · Office ops'],
-        ['Sample Candidate C', '61', 'Support · Notes'],
-      ];
-      const list = document.getElementById('list');
-      for (const [name, score, tags] of people) {
-        list.insertAdjacentHTML('beforeend', `<div class="person"><div><strong>${name}</strong><div class="tags">${tags}</div></div><div class="score">${score}</div></div>`);
-        const row = list.lastElementChild.getBoundingClientRect();
-        await glide(row.left + 80, row.top + 24);
-        await sleep(1400);
-      }
-      await sleep(2400);
+      const cardA = document.querySelector('[data-id="A"]');
+      await lookAt(cardA, 1.2, 700);
+      await clickAt(cardA, 0.4, 0.5);
+      openProfile();
+      await sleep(400);
+      await glide(document.getElementById('advance'));
+      await sleep(2600);
+      await clickAt(document.getElementById('advance'));
+      toast('Moved to screening', 'Recruiter advanced Sample Candidate A.');
+      await sleep(1100);
+      hideToast();
+      document.getElementById('drawer').classList.add('hidden');
+      await resetCam(500);
 
       mark('screen');
-      show('screen');
+      pipeline(false);
       await sleep(1600);
-      const qs = ['Tell us about a schedule you rebuilt.', 'How do you follow up with a vendor?', 'What does a clear handoff look like?'];
-      for (const q of qs) {
-        document.getElementById('qs').insertAdjacentHTML('beforeend', `<div class="check"><span>${q}</span><span class="ok">Answered</span></div>`);
-        await sleep(1100);
+      await lookAt(document.getElementById('col-screened'), 1.18, 650);
+      document.querySelectorAll('.kcard .muted').forEach((n) => { n.style.color = '#C2410C'; });
+      await sleep(900);
+      const colShort = document.getElementById('col-short');
+      for (const id of ['A', 'B']) {
+        const card = document.querySelector(`.kcard[data-id="${id}"]`);
+        const first = card.getBoundingClientRect();
+        colShort.appendChild(card);
+        const last = card.getBoundingClientRect();
+        const dx = (first.left - last.left) / cam.s;
+        const dy = (first.top - last.top) / cam.s;
+        card.style.transform = `translate(${dx}px, ${dy}px)`;
+        card.style.transition = 'none';
+        requestAnimationFrame(() => {
+          card.style.transition = 'transform .7s cubic-bezier(.2,.7,.2,1)';
+          card.style.transform = 'translate(0,0)';
+        });
+        await sleep(800);
       }
-      document.getElementById('short').innerHTML = '<div class="person"><div><strong>Sample Candidate A</strong><div class="tags">On shortlist</div></div><div class="score">Ready</div></div><div class="person"><div><strong>Sample Candidate B</strong><div class="tags">On shortlist</div></div><div class="score">Ready</div></div>';
-      await sleep(600);
-      const confirm = document.getElementById('confirm');
-      const cb = confirm.getBoundingClientRect();
-      await glide(cb.left + 80, cb.top + 18);
-      confirm.classList.add('done');
-      confirm.textContent = 'Confirmed';
-      await sleep(2800);
+      document.querySelectorAll('.col header .pill').forEach((el, i) => {
+        const counts = [1, 1, 2, 1, 1];
+        el.textContent = counts[i];
+      });
+      document.querySelectorAll('#view tbody tr').forEach((row, i) => {
+        if (i > 1) return;
+        const badge = row.querySelector('.pill');
+        badge.textContent = 'Shortlist';
+        badge.className = 'pill green';
+      });
+      await sleep(1000);
+      await resetCam(500);
+      await clickAt(document.getElementById('confirm'));
+      document.getElementById('confirm').textContent = 'Shortlist confirmed';
+      toast('Shortlist confirmed', 'Recruiter confirmed Sample Candidate A and Sample Candidate B.');
+      await sleep(1300);
+      hideToast();
 
       mark('interview');
-      show('interview');
-      await sleep(1600);
-      document.getElementById('cal').innerHTML = '<div class="check"><span>Tue 10:00</span><span class="ok">Held</span></div><div class="check"><span>Wed 14:00</span><span>Open</span></div><div class="check"><span>Thu 09:30</span><span>Open</span></div>';
+      await clickAt(nav.querySelector('[data-id="interviews"]'));
+      interviews(false, false);
+      await sleep(500);
+      await lookAt(document.querySelector('.cal'), 1.12, 650);
+      await sleep(1200);
+      interviews(true, false);
+      await lookAt(document.querySelector('.evt.ai'), 1.22, 700);
       await sleep(2000);
-      document.getElementById('scorecard').innerHTML = '<div class="check"><span>Communication</span><span>4 / 5</span></div><div class="check"><span>Organization</span><span>5 / 5</span></div><div class="check"><span>Notes</span><span class="ok">Clear examples</span></div>';
-      await sleep(3200);
+      interviews(true, true);
+      await lookAt(document.getElementById('scorecard'), 1.2, 700);
+      await sleep(1800);
+      await clickAt(document.getElementById('submitScore'));
+      document.getElementById('submitScore').textContent = 'Scorecard submitted';
+      toast('Scorecard in', 'Interviewer submitted notes for Sample Candidate A.');
+      await sleep(1200);
+      hideToast();
+      await resetCam(500);
 
       mark('onboard');
-      show('onboard');
-      await sleep(1600);
-      document.getElementById('offer').innerHTML = '<p><strong>Offer</strong></p><p>Acme Co. offers Sample Candidate A the Operations Coordinator role. Start date April 6. Pay $62,000 per year.</p><p class="ok">E-signed</p>';
-      const items = ['Identity document', 'Tax form', 'Handbook'];
-      for (const item of items) {
-        document.getElementById('checks').insertAdjacentHTML('beforeend', `<div class="check"><span>${item}</span><span class="ok">Received</span></div>`);
-        await sleep(1000);
-      }
-      await sleep(2200);
+      await clickAt(nav.querySelector('[data-id="onboarding"]'));
+      onboarding(false, 0);
+      await sleep(400);
+      await lookAt(document.getElementById('letter'), 1.16, 700);
+      await sleep(1200);
+      document.querySelector('#sign path').classList.add('on');
+      await sleep(2000);
+      onboarding(true, 0);
+      await lookAt(document.getElementById('checks'), 1.18, 650);
+      for (let n = 1; n <= 5; n += 1) { onboarding(true, n); await sleep(450); }
+      await clickAt(document.getElementById('hrOk'));
+      document.getElementById('hrOk').textContent = 'File confirmed';
+      toast('Onboarding file confirmed', 'HR signed off documents for Sample Candidate A.');
+      await sleep(1200);
+      hideToast();
+      await resetCam(450);
 
       mark('induction');
-      show('induction');
-      await sleep(1600);
-      const mods = ['Welcome from the team', 'Workplace policies', 'Meet the operations group'];
-      mods.forEach((m) => document.getElementById('mods').insertAdjacentHTML('beforeend', `<div class="check"><span>${m}</span><span class="ok">Assigned</span></div>`));
-      const bar = document.getElementById('prog');
-      bar.style.transition = 'width 1.6s ease';
-      requestAnimationFrame(() => { bar.style.width = '40%'; });
-      document.getElementById('progLabel').textContent = 'Progress 40%';
-      await sleep(3600);
+      await clickAt(nav.querySelector('[data-id="induction"]'));
+      induction(35);
+      await sleep(400);
+      await lookAt(document.querySelector('.vthumb'), 1.16, 650);
+      await sleep(2800);
+      induction(68);
+      await lookAt(document.getElementById('planOk'), 1.14, 600);
+      await clickAt(document.getElementById('planOk'));
+      document.getElementById('planOk').textContent = 'Plan confirmed';
+      toast('Induction plan confirmed', 'HR assigned Sample Buddy A and the week-one plan.');
+      await sleep(1200);
+      hideToast();
+      await resetCam(450);
 
       mark('payroll');
-      show('payroll');
+      await clickAt(nav.querySelector('[data-id="payroll"]'));
+      payroll(false);
+      await sleep(500);
+      await lookAt(document.querySelector('.grid-4'), 1.16, 650);
       await sleep(1600);
-      document.getElementById('pay').innerHTML = '<div class="check"><span>Sample Candidate A</span><span>Gross $4,800</span></div><div class="check"><span>Taxes</span><span>$720</span></div><div class="check"><span>Net</span><span class="ok">$4,080 · Posted</span></div><div class="check"><span>Sample Candidate B</span><span class="flag">Review</span></div>';
-      await sleep(1800);
-      document.getElementById('slip').innerHTML = '<p><strong>Payslip · Sample Candidate A</strong></p><p>Gross $4,800 · Taxes $720 · Net $4,080</p><p>Period: March 1–7</p>';
-      await sleep(1400);
-      const payok = document.getElementById('payok');
-      const pb = payok.getBoundingClientRect();
-      await glide(pb.left + 110, pb.top + 18);
-      payok.classList.add('done');
-      payok.textContent = 'Approved';
-      await sleep(4200);
+      await lookAt(document.getElementById('except'), 1.2, 700);
+      await sleep(1700);
+      await clickAt(document.getElementById('payok'));
+      payroll(true);
+      toast('Pay run approved', 'Payroll specialist approved the March 1–7 run.');
+      await sleep(900);
+      hideToast();
+      showPayslip();
+      await resetCam(400);
+      await lookAt(document.getElementById('slip'), 1.18, 700);
+      await sleep(3400);
       document.body.dataset.done = '1';
     }
 
-    const params = new URLSearchParams(location.search);
-    if (params.get('poster') === '1') {
+    function shot(name) {
       cursor.style.display = 'none';
-      show('post');
-      document.getElementById('brief').value = 'Operations Coordinator at Acme Co. Coordinate schedules, vendors, and the office calendar. On site in Austin.';
-      document.getElementById('draft').innerHTML = '<p><strong>Operations Coordinator</strong></p><p>Acme Co. is hiring an Operations Coordinator in Austin. The role keeps schedules, vendors, and the office calendar in order.</p>';
-      document.getElementById('boards').innerHTML = '<span class="chip"><strong>Suggested</strong> Sample Board A</span><span class="chip"><strong>Suggested</strong> Sample Board B</span>';
-    } else if (params.get('play') === '1') {
-      run();
-    } else {
-      cursor.style.display = 'none';
-      show('post');
+      const map = {
+        dashboard, jobs: () => jobs(true),
+        composer: () => {
+          jobs(false);
+          openComposer();
+          document.getElementById('brief').value = 'Coordinate schedules, vendors, and the office calendar. On site in Austin.';
+          renderDraft(JD.length);
+          document.getElementById('boards').innerHTML = ['Job Board A', 'Job Board B', 'Job Board C'].map((n, i) => `<label><input type="checkbox" checked/> ${n}</label>`).join('');
+        },
+        candidates: () => { candidates(); openProfile(); },
+        pipeline: () => pipeline(true),
+        interview: () => interviews(true, true),
+        onboard: () => onboarding(true, 5),
+        induction: () => induction(68),
+        payroll: () => { payroll(true); showPayslip(); },
+      };
+      (map[name] || dashboard)();
     }
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('play') === '1') run();
+    else if (params.get('play') === 'hold') {
+      cursor.style.display = 'none';
+      dashboard();
+      window.__start = run;
+    }
+    else if (params.get('shot')) shot(params.get('shot'));
+    else { cursor.style.display = 'none'; dashboard(); }
   </script>
 </body>
 </html>

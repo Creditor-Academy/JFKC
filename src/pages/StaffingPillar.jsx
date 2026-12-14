@@ -5,13 +5,13 @@ import { StaffClip } from '../components/staffing/StaffClip';
 import SEO from '../components/SEO';
 
 const DEMO_CHAPTERS = [
-  { label: 'Job posting', at: 0 },
-  { label: 'Candidate search', at: 13 },
-  { label: 'Screening', at: 23 },
-  { label: 'Interview', at: 32 },
-  { label: 'Onboarding', at: 38 },
-  { label: 'Induction', at: 45 },
-  { label: 'Payroll', at: 50 },
+  { label: 'Job posting', at: 5 },
+  { label: 'Candidate search', at: 20 },
+  { label: 'Screening', at: 30 },
+  { label: 'Interview', at: 38 },
+  { label: 'Onboarding', at: 48 },
+  { label: 'Induction', at: 59 },
+  { label: 'Payroll', at: 66 },
 ];
 
 const SERVICES = [

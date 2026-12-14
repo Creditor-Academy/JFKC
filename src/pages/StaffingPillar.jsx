@@ -1,81 +1,73 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
-import { StaffMini } from '../components/staffing/StaffAi';
 import { StaffClip } from '../components/staffing/StaffClip';
 import SEO from '../components/SEO';
+
+const DEMO_CHAPTERS = [
+  { label: 'Job posting', at: 0 },
+  { label: 'Candidate search', at: 13 },
+  { label: 'Screening', at: 23 },
+  { label: 'Interview', at: 32 },
+  { label: 'Onboarding', at: 38 },
+  { label: 'Induction', at: 45 },
+  { label: 'Payroll', at: 50 },
+];
 
 const SERVICES = [
   {
     title: 'Role intake and job posting',
     body: 'Define the role, skills and must-haves, then publish to the right channels. A clear brief at the start saves effort at every later stage.',
-    people: 'Recruiters and hiring managers agree the final role brief.',
     clip: 'role',
     alt: 'A woman reviewing work on a laptop in a conference room',
-    ai: 'post',
   },
   {
     title: 'Sourcing',
     body: 'Finding candidates from talent pools, job channels and referrals, with outreach tailored to the role. Sourcing runs on modern applicant tracking and HRIS systems.',
-    people: 'Recruiters choose who to approach and personalize the outreach.',
     clip: 'source',
     alt: 'A woman typing on a laptop at a desk',
-    ai: 'source',
   },
   {
     title: 'Screening and shortlisting',
     body: 'The AI tool reads applications, compares them to the role’s criteria and surfaces a ranked shortlist with reasons. Recruiters make every final call.',
-    people: 'Recruiters review every shortlist and make every hiring decision.',
     clip: 'screen',
     alt: 'Two colleagues reviewing a laptop together',
-    ai: 'screen',
   },
   {
     title: 'Interviews',
     body: 'Scheduling, structured interview kits and scorecards that keep assessments fair and comparable.',
-    people: 'Interviewers assess candidates. AI only prepares and summarizes.',
     clip: 'interview',
     alt: 'A recruiter and a candidate in a job interview',
-    ai: 'interview',
   },
   {
     title: 'Background verification',
     body: 'Identity, education, employment and reference checks, run with candidate consent and recorded for audit.',
-    people: 'Verification specialists review every flag before a decision.',
     clip: 'background',
     alt: 'A professional reading documents',
-    ai: 'background',
   },
   {
     title: 'Offer and onboarding',
     body: 'Offer letters, document collection, e-signatures and first-day setup, so new people are productive sooner.',
-    people: 'HR staff welcome new hires and handle anything sensitive.',
     clip: 'offer',
     alt: 'An interviewer and a candidate shaking hands after a meeting',
-    ai: 'onboard',
   },
   {
     title: 'Staff augmentation models',
     body: 'Contract, contract-to-hire and dedicated-team arrangements that flex with demand. Timesheet and engagement data stay with the assignment.',
-    people: 'Account managers agree team plans with the client.',
     clip: 'team',
     alt: 'A group working around a conference table',
-    ai: 'model',
   },
   {
     title: 'Payroll processing',
     body: 'Collecting inputs, calculating pay, issuing payslips and handling disbursement on a reliable calendar. Weekly, every two weeks, and monthly cycles can be set up to match the client’s calendar.',
-    people: 'Payroll specialists approve every run before it is paid.',
     clip: 'payroll',
     alt: 'An accountant working at a desk with a calculator and a laptop',
-    ai: 'payroll',
   },
   {
     title: 'Payroll compliance',
     body: 'Statutory deductions, filings, records and changes in regulation handled to calendar. Compliance follows the rules of each country where the client’s people are paid.',
-    people: 'Compliance specialists interpret rule changes and sign off filings.',
     clip: 'compliance',
     alt: 'Colleagues reviewing a document across a table',
-    ai: 'compliance',
   },
 ];
 
@@ -123,6 +115,71 @@ const FAQ = [
   },
 ];
 
+function DemoSection() {
+  const videoRef = useRef(null);
+  const [started, setStarted] = useState(false);
+  const start = (at = 0) => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (!started) {
+      el.controls = true;
+      el.src = '/videos/staffing/talent-demo.mp4';
+      setStarted(true);
+    }
+    const seek = () => {
+      if (at > 0) el.currentTime = at;
+    };
+    if (el.readyState >= 1) seek();
+    else if (at > 0) el.addEventListener('loadedmetadata', seek, { once: true });
+    el.play();
+  };
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <p className="text-sm font-semibold tracking-[0.16em] text-[#F97316]">AI-POWERED TOOL</p>
+      <h2 className="mt-3 max-w-3xl text-3xl font-semibold">Our In-House AI-Powered Recruitment & Staffing Tool</h2>
+      <p className="mt-3 max-w-2xl text-white/65">See how AI supports each step, from the job post to payroll, with a specialist reviewing every decision.</p>
+      <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-2xl bg-[#111]">
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          poster="/videos/staffing/talent-demo.jpg"
+          preload="none"
+          playsInline
+          controls={started}
+          aria-label="JFKC Talent Platform walkthrough"
+        />
+        {started ? null : (
+          <button
+            type="button"
+            className="absolute inset-0 flex items-center justify-center"
+            aria-label="Play the talent platform walkthrough"
+            onClick={() => start(0)}
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+      <ol className="mt-4 flex flex-wrap gap-2">
+        {DEMO_CHAPTERS.map((chapter, index) => (
+          <li key={chapter.label}>
+            <button
+              type="button"
+              className="rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/80"
+              onClick={() => start(chapter.at)}
+            >
+              {index + 1}. {chapter.label}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export default function StaffingPillar() {
   const [stepsRef, drawn] = useDrawnOnce();
   return (
@@ -159,13 +216,13 @@ export default function StaffingPillar() {
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/70">{item.body}</p>
-                <StaffMini kind={item.ai} />
-                <p className="mt-3 text-sm leading-relaxed text-white/50">{item.people}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
+
+      <DemoSection />
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-2">
         <div>

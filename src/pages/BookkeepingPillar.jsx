@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import InHouseAi, { useDrawnOnce } from '../components/bookkeeping/InHouseAi';
+import { AiMini, AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import SEO from '../components/SEO';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 
@@ -11,6 +11,7 @@ const SERVICES = [
     photo: 'tile-books',
     alt: 'An accountant working through documents with a calculator and a laptop',
     position: '[&_img]:object-[center_28%]',
+    ai: 'capture',
   },
   {
     title: 'Accounts payable',
@@ -18,6 +19,7 @@ const SERVICES = [
     people: 'Finance staff approve payments. AI never releases money on its own.',
     photo: 'acct-talk',
     alt: 'Two colleagues talking through notes at an office table',
+    ai: 'payable',
   },
   {
     title: 'Accounts receivable',
@@ -25,6 +27,7 @@ const SERVICES = [
     people: 'Account managers decide who to contact and how, and send the final wording.',
     photo: 'books-review',
     alt: 'Two colleagues talking through notes on a whiteboard',
+    ai: 'receivable',
   },
   {
     title: 'Reconciliations',
@@ -32,6 +35,7 @@ const SERVICES = [
     people: 'Accountants investigate and clear every exception.',
     photo: 'acct-statement',
     alt: 'Hands reviewing a bank statement beside a laptop and a calculator',
+    ai: 'reconcile',
   },
   {
     title: 'Payroll accounting',
@@ -39,6 +43,7 @@ const SERVICES = [
     people: 'Accountants review variances and post corrections.',
     photo: 'acct-payroll',
     alt: 'Two colleagues in conversation at a bright office table',
+    ai: 'payroll',
   },
   {
     title: 'Financial statements and reporting',
@@ -46,6 +51,7 @@ const SERVICES = [
     people: 'Accountants check every figure and finalise the commentary.',
     photo: 'books-meeting',
     alt: 'Professionals reviewing papers and laptops around a meeting table',
+    ai: 'report',
   },
   {
     title: 'Tax preparation support',
@@ -53,6 +59,7 @@ const SERVICES = [
     people: 'JFKC’s accounting and CPA professionals review every package before it goes for filing.',
     photo: 'acct-return',
     alt: 'A calculator and a magnifying glass on tax forms',
+    ai: 'tax',
   },
   {
     title: 'CPA and advisory services',
@@ -61,6 +68,7 @@ const SERVICES = [
     photo: 'acct-advisor',
     alt: 'An advisor standing in front of a whiteboard of figures',
     position: '[&_img]:object-[center_30%]',
+    ai: 'variance',
   },
   {
     title: 'Bookkeeping staffing and engagement models',
@@ -69,6 +77,7 @@ const SERVICES = [
     photo: 'books-team',
     alt: 'A diverse group of colleagues standing together in an office',
     position: '[&_img]:object-top',
+    ai: 'queue',
   },
 ];
 
@@ -135,9 +144,11 @@ export default function BookkeepingPillar() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="text-3xl font-semibold">What we handle</h2>
         <p className="mt-3 max-w-2xl text-white/60">AI reads documents, matches transactions and drafts reports. Accountants review every entry and stand behind the numbers. The same team supports businesses directly and accounting firms that need a back office.</p>
+        <p className="mt-2 max-w-2xl text-sm text-white/50">Each service runs on JFKC’s in-house AI platform, and an accountant reviews every result.</p>
+        <AiStyles />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((item) => (
-            <article key={item.title} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
+            <article key={item.title} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
               <StockPhoto
                 name={item.photo}
                 alt={item.alt}
@@ -146,15 +157,14 @@ export default function BookkeepingPillar() {
               />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{item.body}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-white/70">{item.body}</p>
+                <AiMini kind={item.ai} />
                 <p className="mt-3 text-sm leading-relaxed text-white/50">{item.people}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
-
-      <InHouseAi />
 
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-2">
         <div>

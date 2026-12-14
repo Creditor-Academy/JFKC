@@ -27,7 +27,7 @@ const titles = {
     description: 'Staff augmentation and payroll from JF Knowledge Centre. AI can sort a role. A person still decides who proceeds.',
   },
   'digital-marketing': {
-    title: 'Digital Marketing, Websites and Brand | JFKC',
+    title: 'Digital Marketing, Website Creation & Brand Building | JFKC',
     description: 'Websites, digital marketing, and brand building from JF Knowledge Centre. A person reviews claims. Rankings are not guaranteed.',
   },
 };

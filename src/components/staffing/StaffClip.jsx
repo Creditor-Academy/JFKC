@@ -8,7 +8,7 @@ function shouldStayStill() {
   return reduce || saveData;
 }
 
-export function StaffClip({ name, label, className = '', fit = '' }) {
+export function StaffClip({ name, label, className = '', fit = '', dir = 'staffing' }) {
   const boxRef = useRef(null);
 
   useEffect(() => {
@@ -19,10 +19,10 @@ export function StaffClip({ name, label, className = '', fit = '' }) {
     const arm = () => {
       if (video.querySelector('source')) return;
       const webm = document.createElement('source');
-      webm.src = `/videos/staffing/${name}.webm`;
+      webm.src = `/videos/${dir}/${name}.webm`;
       webm.type = 'video/webm';
       const mp4 = document.createElement('source');
-      mp4.src = `/videos/staffing/${name}.mp4`;
+      mp4.src = `/videos/${dir}/${name}.mp4`;
       mp4.type = 'video/mp4';
       video.append(webm, mp4);
       video.load();
@@ -38,7 +38,7 @@ export function StaffClip({ name, label, className = '', fit = '' }) {
     }, { threshold: 0.45 });
     observer.observe(box);
     return () => observer.disconnect();
-  }, [name]);
+  }, [name, dir]);
 
   return (
     <div ref={boxRef} className={`relative overflow-hidden bg-[#111] ${className}`}>
@@ -49,7 +49,7 @@ export function StaffClip({ name, label, className = '', fit = '' }) {
         loop
         autoPlay
         preload="none"
-        poster={`/videos/staffing/${name}.jpg`}
+        poster={`/videos/${dir}/${name}.jpg`}
         aria-label={label}
       />
     </div>

@@ -163,9 +163,9 @@ export const getServiceSeo = (slug) => {
       path: '/services/data-translation-localization',
     },
     'digital-marketing': {
-      title: 'Digital Marketing, Website Creation & Brand Building | JFKC',
+      title: 'Digital Marketing, Website & Brand Building | JFKC',
       description:
-        'Digital marketing services from JF Knowledge Centre covering SEO, social media optimization and performance campaigns.',
+        'A brand, a site, and a growth engine built by strategists, designers, and writers, with AI speeding up content, testing, and lead handling.',
       keywords:
         'digital marketing services, SEO services, content marketing, online marketing, digital strategy, business visibility',
       path: '/digital-marketing-web-brand',

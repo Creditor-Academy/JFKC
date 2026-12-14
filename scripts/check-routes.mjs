@@ -137,6 +137,10 @@ const notFoundCases = [
   '/product_detail/',
   '/careers/',
   '/term_conditions/',
+  '/blog/not-a-real-post',
+  '/blog/not-a-real-post/',
+  '/services/not-a-real-service',
+  '/portfolio/not-a-real-industry',
 ]
 
 const main = async () => {
@@ -238,13 +242,6 @@ const main = async () => {
       if (res.status !== 404) fail(`${requestPath} status ${res.status}, want 404`)
       report.push(`${requestPath} ${res.status}`)
     }
-
-    const unknownSlug = await request(port, '/blog/not-a-real-post')
-    const unknownSlashed = await request(port, '/blog/not-a-real-post/')
-    if (unknownSlug.status !== 200) fail(`/blog/not-a-real-post status ${unknownSlug.status}, want 200`)
-    if (unknownSlashed.status !== 200) fail(`/blog/not-a-real-post/ status ${unknownSlashed.status}, want 200`)
-    report.push(`/blog/not-a-real-post ${unknownSlug.status}`)
-    report.push(`/blog/not-a-real-post/ ${unknownSlashed.status}`)
 
     if (failures.length) {
       process.stderr.write(`${failures.length} check${failures.length === 1 ? '' : 's'} failed:\n`)

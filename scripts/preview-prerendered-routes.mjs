@@ -12,10 +12,9 @@ import path from 'node:path'
 // - `/route/` 301s to `/route` when that prerendered file (or another real
 //   file) exists, which matches the canonical. `/` is left as it is.
 // - A slashless route is rewritten to its prerendered file.
-// - One unknown slug under /blog, /services, or /portfolio still boots the
-//   app. Every other miss is a 404 with dist/404.html.
-
-const DYNAMIC_SLUG = /^\/(?:blog|portfolio|services)\/[^/]+\/?$/
+// - A miss, including an unknown /blog, /services, or /portfolio slug, is a
+//   404 with dist/404.html. dist/index.html is the homepage and is not a
+//   fallback, so another URL cannot inherit the home canonical.
 
 // Exact paths, plus at least one extra character under the old prefixes.
 // `/about-us/` and `/product_detail` alone are not in this list.
@@ -154,13 +153,6 @@ export function previewPrerenderedRoutes() {
             return
           }
           req.url = `${urlPath}${search}`
-          return next()
-        }
-
-        // Unknown single-segment slugs still boot the app so the page can
-        // redirect in the browser. Deeper paths and every other miss are 404.
-        if (DYNAMIC_SLUG.test(pathname) && asFile(distDir, 'index.html')) {
-          req.url = `/index.html${search}`
           return next()
         }
 

@@ -163,7 +163,7 @@ export const getServiceSeo = (slug) => {
       path: '/services/data-translation-localization',
     },
     'digital-marketing': {
-      title: 'Digital Marketing, Website Creation & Brand Building | JFKC',
+      title: 'Digital Marketing, Websites and Brand | JFKC',
       description:
         'Digital marketing services from JF Knowledge Centre covering SEO, social media optimization and performance campaigns.',
       keywords:

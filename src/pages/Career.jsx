@@ -100,6 +100,10 @@ const Career = () => {
                 src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1400&auto=format&fit=crop"
                 alt="JFKC team collaborating on learning solutions"
                 className="absolute inset-0 h-full w-full object-cover"
+                width={1400}
+                height={1050}
+                loading="lazy"
+                decoding="async"
               />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"

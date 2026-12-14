@@ -6,16 +6,36 @@ export const organizationSchema = {
   name: 'JF Knowledge Centre',
   alternateName: 'JFKC',
   url: `${SITE_ORIGIN}/`,
-  logo: `${SITE_ORIGIN}/logobg.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_ORIGIN}/logobg.png`,
+  },
+  image: `${SITE_ORIGIN}/og-image.png`,
+  description:
+    'JF Knowledge Centre builds custom eLearning, instructional design, immersive learning and LMS solutions for corporate teams.',
   email: 'info@jfknowledge.com',
   telephone: '+91-9818238969',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
     addressLocality: 'New Delhi',
+    addressRegion: 'Delhi',
     postalCode: '110025',
     addressCountry: 'IN',
   },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: '+91-9818238969',
+      email: 'info@jfknowledge.com',
+      url: `${SITE_ORIGIN}/contact`,
+      areaServed: 'Worldwide',
+      availableLanguage: ['English', 'Hindi'],
+    },
+  ],
+  // TODO(marketing): add `sameAs: [...]` with the official social profile
+  // URLs (LinkedIn, Facebook, Instagram, X) once confirmed. Not guessed here.
 };
 
 const CRUMB_LABELS = {
@@ -78,10 +98,7 @@ const publisher = {
   '@type': 'Organization',
   name: organizationSchema.name,
   url: organizationSchema.url,
-  logo: {
-    '@type': 'ImageObject',
-    url: organizationSchema.logo,
-  },
+  logo: organizationSchema.logo,
 };
 
 export const serviceSchema = (service) => ({

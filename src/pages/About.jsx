@@ -104,6 +104,10 @@ const About = () => {
                 src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop"
                 alt="JFKC team collaborating on e-learning solutions"
                 className="absolute inset-0 h-full w-full object-cover"
+                width={1400}
+                height={1120}
+                loading="lazy"
+                decoding="async"
               />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"
@@ -200,6 +204,10 @@ const About = () => {
                   src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1200&auto=format&fit=crop"
                   alt="JFKC professionals collaborating"
                   className="h-full w-full object-cover object-center"
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

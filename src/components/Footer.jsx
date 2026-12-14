@@ -3,8 +3,21 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import logo from '../assets/logo.webp';
 
+// Every sitemap hub is linked from the footer so no page is an orphan. The
+// Training pages are otherwise linked only from the navbar dropdown, which is
+// not in the prerendered HTML until it is opened.
+// (Ahrefs: "Orphan page" / "Page has no outgoing links").
 const generalLinks = [
-  // { label: 'Career', to: '/career' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Products', to: '/products' },
+  { label: 'Blog', to: '/blog' },
+  { label: 'Training Modules', to: '/training-modules' },
+  { label: 'Training Delivery', to: '/training-delivery' },
+  { label: 'Immersive Learning', to: '/immersive-learning' },
+  { label: 'Learning Technology', to: '/learning-technology' },
+  { label: 'Career', to: '/career' },
   { label: 'Contact Us', to: '/contact' },
   { label: 'Privacy Policy', to: '/privacy' },
   { label: 'Terms & Conditions', to: '/terms' },
@@ -118,7 +131,7 @@ const Footer = () => {
             <h4 className="text-lg font-bold text-white">General :</h4>
             <div className="mt-2 mb-5 h-0.5 w-14 bg-orange-500" />
 
-            <ul className="list-none space-y-2 text-sm text-white/85">
+            <ul className="grid list-none grid-cols-2 gap-x-6 text-sm text-white/85">
               {generalLinks.map((link) => (
                 <li key={link.label}>
                   {link.to ? (

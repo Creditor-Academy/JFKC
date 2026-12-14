@@ -26,6 +26,10 @@ const IndustryDetail = () => {
           src={industry.image}
           alt={industry.imageAlt || industry.name}
           className="absolute inset-0 h-full w-full object-cover"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="async"
         />
         <div
           className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/70 to-slate-950/40"
@@ -151,6 +155,10 @@ const IndustryDetail = () => {
                     src={item.image}
                     alt={item.name}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={270}
+                    height={169}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100"

@@ -143,6 +143,10 @@ const Services = () => {
                 src={current.image}
                 alt={current.name}
                 className="services-spotlight-in absolute inset-0 h-full w-full object-cover"
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
               />
               <div
                 className="absolute inset-0 bg-gradient-to-tr from-slate-900/55 via-slate-900/15 to-transparent"

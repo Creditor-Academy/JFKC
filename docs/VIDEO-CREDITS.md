@@ -18,18 +18,18 @@ Clips on `/staff-augmentation-payroll` are from Pexels. The [Pexels License](htt
 
 # Marketing page video credits
 
-Clips on `/digital-marketing-web-brand` are from Pexels, except `studio-demo`, which is an original screen recording of the JFKC Studio walkthrough. The [Pexels License](https://www.pexels.com/license/) allows commercial use without attribution. None of these files are watermarked. Each Pexels clip is used once. Channel marks are [Simple Icons](https://simpleicons.org/) (CC0), drawn in one color. WonderEngine is set as a text wordmark because its site did not serve a logo file.
+Clips on `/digital-marketing-web-brand` are from Pexels, except `studio-demo`, which is an original screen recording of the JFKC Studio walkthrough. The [Pexels License](https://www.pexels.com/license/) allows commercial use without attribution. None of these files are watermarked. Each Pexels clip is used once. Channel and tool marks are [Simple Icons](https://simpleicons.org/) (CC0), drawn in each brand’s colors. WonderEngine is a text wordmark because its site did not serve a logo file. The seven “What we handle” cards use still photos.
 
 | File | What it shows | Source | Creator | License |
 | --- | --- | --- | --- | --- |
 | `hero` | Four colleagues gathered around a laptop | https://www.pexels.com/video/7691633/ | Yan Krukau | [Pexels License](https://www.pexels.com/license/) |
-| `web` | Hands working on a laptop that shows a website layout | https://www.pexels.com/video/1350205/ | BuildWith Angga | [Pexels License](https://www.pexels.com/license/) |
-| `seo` | A person reviewing printed pages at a table | https://www.pexels.com/video/3205622/ | See source page | [Pexels License](https://www.pexels.com/license/) |
-| `paid` | Two colleagues reviewing a printed campaign chart | https://www.pexels.com/video/5725956/ | See source page | [Pexels License](https://www.pexels.com/license/) |
-| `social` | Two people working on laptops at a shared table | https://www.pexels.com/video/7966583/ | Darlene Alderson | [Pexels License](https://www.pexels.com/license/) |
-| `brand` | A group sketching ideas together around a table | https://www.pexels.com/video/3254065/ | fauxels | [Pexels License](https://www.pexels.com/license/) |
-| `lead` | Two colleagues in a conversation | https://www.pexels.com/video/4434065/ | See source page | [Pexels License](https://www.pexels.com/license/) |
-| `report` | A meeting in front of a chart on a screen | https://www.pexels.com/video/5725954/ | See source page | [Pexels License](https://www.pexels.com/license/) |
+| `web.webp` | A website layout on a laptop and the same layout on a phone | https://images.unsplash.com/photo-1545235617-9465d2a55698 | See source page | [Unsplash License](https://unsplash.com/license) |
+| `seo.webp` | A rising bar chart on a tablet | https://www.pexels.com/photo/6476589/ | See source page | [Pexels License](https://www.pexels.com/license/) |
+| `paid.webp` | A laptop screen showing an analytics overview with charts | https://www.pexels.com/photo/12969403/ | Atlantic Ambience | [Pexels License](https://www.pexels.com/license/) |
+| `social.webp` | Hands scrolling a photo feed on a phone | https://www.pexels.com/photo/5082579/ | cottonbro studio | [Pexels License](https://www.pexels.com/license/) |
+| `brand.webp` | Color swatches and brand sketches on a desk | https://images.unsplash.com/photo-1561070791-2526d30994b5 | See source page | [Unsplash License](https://unsplash.com/license) |
+| `lead.webp` | A hand drawing a flow of screens on paper | https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e | See source page | [Unsplash License](https://unsplash.com/license) |
+| `report.webp` | A large monitor filled with analytics charts | https://images.unsplash.com/photo-1551288049-bebda4e38f71 | See source page | [Unsplash License](https://unsplash.com/license) |
 | `steps` | A team gathered around a laptop | https://www.pexels.com/video/3251811/ | fauxels | [Pexels License](https://www.pexels.com/license/) |
 | `linkedin` | A professional working on a laptop with a phone nearby | https://www.pexels.com/video/3251808/ | fauxels | [Pexels License](https://www.pexels.com/license/) |
 | `instagram` | An overhead view of a phone showing a photo feed | https://www.pexels.com/video/3251809/ | fauxels | [Pexels License](https://www.pexels.com/license/) |

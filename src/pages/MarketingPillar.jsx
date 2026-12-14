@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import { StaffClip } from '../components/staffing/StaffClip';
@@ -20,44 +20,44 @@ const SERVICES = [
   {
     title: 'Website creation',
     body: 'Strategy, design, build and launch of fast, accessible, search-friendly websites with analytics and lead capture in place.',
-    clip: 'web',
-    alt: 'Hands working on a laptop that shows a website layout',
+    image: 'web',
+    alt: 'A website layout on a laptop and the same layout on a phone',
   },
   {
     title: 'SEO and organic campaigns',
     body: 'Technical health, keyword and topic planning, content production and ongoing optimization to earn steady organic traffic.',
-    clip: 'seo',
-    alt: 'A person reviewing printed pages at a table',
+    image: 'seo',
+    alt: 'A rising bar chart on a tablet',
   },
   {
     title: 'Paid campaigns',
     body: 'Search, social and display campaigns with clear targeting, budgets and conversion tracking. Campaigns run on the major ad and analytics platforms.',
-    clip: 'paid',
-    alt: 'Two colleagues reviewing a printed campaign chart',
+    image: 'paid',
+    alt: 'A laptop screen showing an analytics overview with charts',
   },
   {
     title: 'Social media channel handling',
     body: 'Planning, creating, posting and monitoring across the client’s social channels, with community replies and performance reporting.',
-    clip: 'social',
-    alt: 'Two people working on laptops at a shared table',
+    image: 'social',
+    alt: 'Hands scrolling a photo feed on a phone',
   },
   {
     title: 'Brand building and copywriting',
     body: 'Positioning, messaging, tone of voice, identity guidelines and the copy that carries them across site, ads and sales material.',
-    clip: 'brand',
-    alt: 'A group sketching ideas together around a table',
+    image: 'brand',
+    alt: 'Color swatches and brand sketches on a desk',
   },
   {
     title: 'Lead generation and funnel design',
     body: 'Offers, landing pages, forms and journeys that turn visitors into qualified inquiries, with a clear handoff to sales.',
-    clip: 'lead',
-    alt: 'Two colleagues in a conversation',
+    image: 'lead',
+    alt: 'A hand drawing a flow of screens on paper',
   },
   {
     title: 'Analytics and reporting',
     body: 'Dashboards and regular reviews that connect marketing activity to inquiries and revenue.',
-    clip: 'report',
-    alt: 'A meeting in front of a chart on a screen',
+    image: 'report',
+    alt: 'A large monitor filled with analytics charts',
   },
 ];
 
@@ -82,7 +82,7 @@ const CHANNELS = [
   },
 ];
 
-const SOURCES = [
+const LEAD_TILES = [
   ['linkedin', 'LinkedIn'],
   ['instagram', 'Instagram'],
   ['pinterest', 'Pinterest'],
@@ -90,6 +90,8 @@ const SOURCES = [
   ['x', 'X'],
   ['meta', 'Meta ads'],
   ['googleads', 'Google Ads'],
+  ['web', 'Website / SEO'],
+  ['email', 'Email'],
 ];
 
 const STAGES = [
@@ -142,37 +144,43 @@ const ROLES = [
 ];
 
 const FLOW_CSS = `
-.lead-board { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 12px; align-items: stretch; }
-.lead-sources { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
-.lead-source { display: grid; grid-template-columns: 1fr 36px; align-items: center; gap: 8px; color: rgba(255,255,255,.82); }
-.lead-source span { font-size: 13px; font-weight: 600; }
-.lead-dash { position: relative; height: 2px; background: rgba(249,115,22,.45); }
-.lead-dash i, .lead-join i {
-  position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 99px; background: #fff;
-  box-shadow: 0 0 8px #F97316; animation: lead-x 1.8s linear infinite;
-}
-.lead-dash i:nth-child(2) { animation-delay: .6s; }
+.logo-chip { width: 28px; height: 28px; border-radius: 8px; background: #fff; display: grid; place-items: center; flex: none; }
+.logo-chip svg { width: 16px; height: 16px; }
+.logo-chip.is-mail { background: #241C15; }
+.lead-tiles { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.lead-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
+.lead-tile .box { width: 68px; height: 68px; border-radius: 16px; background: #fff; display: grid; place-items: center; }
+.lead-tile .box.is-mail { background: #241C15; }
+.lead-tile .box svg { width: 40px; height: 40px; }
+.lead-tile .name { font-size: 11px; font-weight: 650; line-height: 1.25; color: rgba(255,255,255,.82); }
+.lead-fan { display: block; width: 100%; height: 36px; margin-top: 4px; }
+.lead-fan path { fill: none; stroke: #F97316; stroke-width: 1.6; }
+.lead-fan .dot { offset-distance: 0%; animation: lead-offset 2.2s linear infinite; }
+.lead-drop { display: none; }
 .lead-stages { display: flex; align-items: stretch; min-width: 0; }
 .lead-stage { flex: 1; min-width: 0; border: 1px solid rgba(255,255,255,.1); background: #111; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .lead-stage h3 { margin: 0; font-size: 14px; font-weight: 650; line-height: 1.25; }
 .lead-stage p { margin: 0; color: rgba(255,255,255,.62); font-size: 12px; line-height: 1.45; }
 .lead-join { position: relative; width: 22px; flex: none; }
 .lead-join::before { content: ""; position: absolute; left: 0; right: 0; top: 36px; height: 2px; background: #F97316; box-shadow: 0 0 10px rgba(249,115,22,.65); }
-.lead-join i { top: 33px; animation-duration: 1.4s; }
+.lead-join i { position: absolute; top: 33px; left: 0; width: 8px; height: 8px; border-radius: 99px; background: #fff; box-shadow: 0 0 8px #F97316; animation: lead-x 1.4s linear infinite; }
+.lead-join i:nth-child(2) { animation-delay: .5s; }
 .lead-chips, .lead-mini { display: flex; flex-wrap: wrap; gap: 4px; }
 .lead-chips b, .lead-mini b { font-size: 10px; font-weight: 700; letter-spacing: .02em; border-radius: 99px; padding: 2px 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.8); }
 .lead-chips b.hot { background: rgba(249,115,22,.2); color: #FDBA74; }
-.lead-loop { margin-top: 14px; display: grid; grid-template-columns: 168px 1fr; gap: 12px; align-items: center; }
+.lead-loop { margin-top: 14px; }
 .lead-loop p { margin: 0; text-align: center; font-size: 13px; font-weight: 650; color: #FDBA74; }
 .lead-return { width: 100%; height: 28px; overflow: visible; }
 .lead-return .mover { offset-path: path("M 980 8 H 24"); offset-distance: 0%; animation: lead-offset 4.2s linear infinite; }
 @keyframes lead-x { from { left: 0; } to { left: calc(100% - 8px); } }
 @keyframes lead-offset { to { offset-distance: 100%; } }
 @media (max-width: 900px) {
-  .lead-board, .lead-loop { grid-template-columns: 1fr; }
-  .lead-sources { flex-direction: row; flex-wrap: wrap; gap: 10px 14px; }
-  .lead-source { grid-template-columns: auto; }
-  .lead-dash { display: none; }
+  .lead-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+  .lead-tile .box { width: 52px; height: 52px; border-radius: 14px; }
+  .lead-tile .box svg { width: 30px; height: 30px; }
+  .lead-fan { display: none; }
+  .lead-drop { display: block; width: 2px; height: 28px; margin: 8px auto 0; background: #F97316; box-shadow: 0 0 10px rgba(249,115,22,.65); position: relative; }
+  .lead-drop i { position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 99px; background: #fff; box-shadow: 0 0 8px #F97316; animation: lead-y 1.6s linear infinite; }
   .lead-stages { flex-direction: column; gap: 0; }
   .lead-join { width: 100%; height: 28px; }
   .lead-join::before { left: 18px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
@@ -181,15 +189,80 @@ const FLOW_CSS = `
 }
 @keyframes lead-y { from { top: 0; } to { top: calc(100% - 8px); } }
 @media (prefers-reduced-motion: reduce) {
-  .lead-dash i, .lead-join i, .lead-return .mover { animation: none; }
+  .lead-join i, .lead-drop i, .lead-fan .dot, .lead-return .mover { animation: none; }
 }
 `;
 
-function Mark({ name, label, className = 'h-5 w-5' }) {
+const BRAND_FILL = {
+  linkedin: '#0A66C2',
+  pinterest: '#E60023',
+  quora: '#B92B27',
+  x: '#000000',
+  meta: '#0081FB',
+  hubspot: '#FF7A59',
+  salesforce: '#00A1E0',
+  zoho: '#C8202B',
+  mailchimp: '#FFE01B',
+};
+
+const GOOGLE_ADS = [
+  ['#FBBC04', 'M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998z'],
+  ['#34A853', 'M23.4641 16.9287L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644z'],
+  ['#4285F4', 'M7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z'],
+];
+
+function Logo({ name, label }) {
+  const gid = useId().replace(/:/g, '');
   const named = Boolean(label);
+  const shared = {
+    viewBox: '0 0 24 24',
+    role: named ? 'img' : 'presentation',
+    'aria-label': named ? label : undefined,
+    'aria-hidden': named ? undefined : true,
+  };
+  if (name === 'instagram') {
+    return (
+      <svg {...shared}>
+        <defs>
+          <radialGradient id={gid} cx="30%" cy="107%" r="150%">
+            <stop offset="0%" stopColor="#fccc63" />
+            <stop offset="28%" stopColor="#f77737" />
+            <stop offset="55%" stopColor="#e1306c" />
+            <stop offset="78%" stopColor="#c13584" />
+            <stop offset="100%" stopColor="#833ab4" />
+          </radialGradient>
+        </defs>
+        <path fill={`url(#${gid})`} fillRule="evenodd" d={MARKS.instagram} />
+      </svg>
+    );
+  }
+  if (name === 'googleads') {
+    return (
+      <svg {...shared}>
+        {GOOGLE_ADS.map(([fill, d]) => <path key={fill} fill={fill} d={d} />)}
+      </svg>
+    );
+  }
+  if (name === 'web') {
+    return (
+      <svg {...shared}>
+        <circle cx="12" cy="12" r="9" fill="none" stroke="#F97316" strokeWidth="1.8" />
+        <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="#F97316" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  if (name === 'email') {
+    return (
+      <svg {...shared}>
+        <rect x="3" y="5" width="18" height="14" rx="2" fill="#F97316" />
+        <path d="M4.5 7.2 12 12.2 19.5 7.2" fill="none" stroke="#fff" strokeWidth="1.6" />
+      </svg>
+    );
+  }
+  const even = name === 'linkedin' || name === 'quora';
   return (
-    <svg viewBox="0 0 24 24" className={className} role={named ? 'img' : 'presentation'} aria-label={named ? label : undefined} aria-hidden={named ? undefined : true}>
-      <path fill="currentColor" d={MARKS[name]} />
+    <svg {...shared}>
+      <path fill={BRAND_FILL[name]} fillRule={even ? 'evenodd' : undefined} d={MARKS[name]} />
     </svg>
   );
 }
@@ -317,7 +390,7 @@ export default function MarketingPillar() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((item) => (
             <article key={item.title} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
-              <StaffClip name={item.clip} dir="marketing" label={item.alt} className="aspect-[16/10] w-full shrink-0" />
+              <img src={`/videos/marketing/${item.image}.webp`} alt={item.alt} className="aspect-[16/10] w-full object-cover" />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/70">{item.body}</p>
@@ -336,18 +409,20 @@ export default function MarketingPillar() {
               <StaffClip name={item.clip} dir="marketing" label={item.name} className="aspect-[16/10] w-full shrink-0" />
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex items-center gap-2 text-white">
-                  {item.mark ? <Mark name={item.mark} label="" className="h-5 w-5 shrink-0" /> : null}
+                  {item.mark ? (
+                    <span className="logo-chip" aria-hidden="true"><Logo name={item.mark} /></span>
+                  ) : null}
                   <h3 className="text-base font-semibold">{item.name}</h3>
                 </div>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/70">{item.line}</p>
                 {item.logos ? (
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-white/80">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-white/90">
                     {item.logos.map(([name, label]) => (
-                      <span key={name} className="inline-flex items-center" title={label}>
-                        <Mark name={name} label={label} className="h-4 w-4" />
+                      <span key={name} className={name === 'mailchimp' ? 'logo-chip is-mail' : 'logo-chip'} title={label}>
+                        <Logo name={name} label={label} />
                       </span>
                     ))}
-                    <span className="text-xs font-semibold tracking-tight text-white/90">WonderEngine</span>
+                    <span className="text-xs font-semibold tracking-tight">WonderEngine</span>
                   </div>
                 ) : null}
               </div>
@@ -359,32 +434,30 @@ export default function MarketingPillar() {
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h2 className="text-3xl font-semibold">How leads come in and where they go</h2>
         <p className="mt-3 max-w-2xl text-white/60">From the channel to a landing page, into the CRM, through scoring and nurture, and on to a sales call.</p>
-        <div className="lead-board mt-8">
-          <ul className="lead-sources">
-            {SOURCES.map(([name, label]) => (
-              <li key={name} className="lead-source">
-                <span className="inline-flex items-center gap-2">
-                  <Mark name={name} className="h-4 w-4 shrink-0" />
-                  {label}
+        <div className="mt-8">
+          <ul className="lead-tiles">
+            {LEAD_TILES.map(([name, label]) => (
+              <li key={name} className="lead-tile">
+                <span className="box" aria-hidden="true">
+                  <Logo name={name} />
                 </span>
-                <span className="lead-dash" aria-hidden="true"><i /><i /></span>
+                <span className="name">{label}</span>
               </li>
             ))}
-            <li className="lead-source">
-              <span className="inline-flex items-center gap-2">
-                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
-                Website / SEO
-              </span>
-              <span className="lead-dash" aria-hidden="true"><i /><i /></span>
-            </li>
-            <li className="lead-source">
-              <span className="inline-flex items-center gap-2">
-                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
-                Email
-              </span>
-              <span className="lead-dash" aria-hidden="true"><i /><i /></span>
-            </li>
           </ul>
+          <svg className="lead-fan" viewBox="0 0 1000 36" aria-hidden="true">
+            {LEAD_TILES.map((_, index) => {
+              const x = ((index + 0.5) / LEAD_TILES.length) * 1000;
+              const d = `M ${x} 0 L 78 34`;
+              return (
+                <g key={d}>
+                  <path d={d} />
+                  <circle className="dot" r="3.2" fill="#fff" style={{ offsetPath: `path('${d}')`, animationDelay: `${index * 0.15}s` }} />
+                </g>
+              );
+            })}
+          </svg>
+          <div className="lead-drop" aria-hidden="true"><i /></div>
           <ol className="lead-stages">
             {STAGES.map((stage, index) => (
               <li key={stage.title} className="contents">
@@ -399,7 +472,6 @@ export default function MarketingPillar() {
           </ol>
         </div>
         <div className="lead-loop">
-          <span />
           <div>
             <svg className="lead-return" viewBox="0 0 1000 28" aria-hidden="true">
               <path d="M980 8 H 36" fill="none" stroke="#F97316" strokeWidth="2" />

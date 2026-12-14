@@ -7,7 +7,7 @@ import { StockPhoto } from '../components/visuals/StockPhoto';
 const SERVICES = [
   {
     title: 'Instructor-led training (ILT)',
-    body: 'Complete in-person programmes: content development, trainer arrangement, conducting the trainings and building the supporting materials.',
+    body: 'Complete in-person programs: content development, trainer arrangement, conducting the trainings and building the supporting materials.',
     people: 'Instructional designers and subject experts shape the learning goals, and trainers run the room.',
     photo: 'books-review',
     alt: 'Two colleagues talking through notes on a whiteboard',
@@ -28,7 +28,7 @@ const SERVICES = [
   {
     title: 'Gamification modules',
     body: 'Points, levels, challenges and leaderboards that make required training something learners choose to finish.',
-    people: 'Designers tune the mechanics to the behaviour the client wants to change and check every question.',
+    people: 'Designers tune the mechanics to the behavior the client wants to change and check every question.',
     photo: 'books-meeting',
     alt: 'Professionals reviewing papers and laptops around a meeting table',
     video: {
@@ -53,7 +53,7 @@ const SERVICES = [
   },
   {
     title: 'Branching-scenario learning',
-    body: 'Decision-based stories where each choice changes what happens next, so learners practise judgement on realistic situations.',
+    body: 'Decision-based stories where each choice changes what happens next, so learners practice judgment on realistic situations.',
     people: 'Subject experts make sure every choice and consequence reflects real workplace practice.',
     photo: 'work-staff',
     alt: 'A recruiter interviewing a candidate across a table',
@@ -70,6 +70,13 @@ const SERVICES = [
     people: 'Designers decide where immersion adds value and test the experience with real users.',
     photo: 'books-team',
     alt: 'A diverse group of colleagues standing together in an office',
+    video: {
+      title: '3D equipment model',
+      line: 'A trainee inspects a 3D equipment model in a headset before touching the real thing.',
+      src: '/videos/elearning/arvr.mp4',
+      poster: '/videos/elearning/arvr.jpg',
+      loop: true,
+    },
   },
   {
     title: 'Whiteboard and explainer videos',
@@ -92,18 +99,24 @@ const SERVICES = [
     alt: 'A diverse team collaborating around a wooden table',
     video: {
       title: 'Leading with Data',
-      line: 'Hotspots, drag-and-drop, a live slider-driven chart, a branching conversation with a trust score, a timeline builder and a personalised results screen.',
+      line: 'Hotspots, drag-and-drop, a live slider-driven chart, a branching conversation with a trust score, a timeline builder and a personalized results screen.',
       src: '/videos/elearning/leading-with-data.mp4',
       poster: '/videos/elearning/leading-with-data.jpg',
     },
   },
   {
-    title: 'AI content studio and localisation',
+    title: 'AI content studio and localization',
     body: 'Turn documents, SOPs and recordings into learning content, and carry one course into new languages and audiences.',
     people: 'Native-language reviewers check accuracy, tone and cultural fit.',
     photo: 'books-meeting',
     alt: 'A group of colleagues working through documents together',
-    position: '[&_img]:object-[30%_center]',
+    video: {
+      title: 'Localized avatar lesson',
+      line: 'The same avatar lesson, localized for a new audience.',
+      src: '/videos/elearning/localization.mp4',
+      poster: '/videos/elearning/localization.jpg',
+      loop: true,
+    },
   },
 ];
 
@@ -152,6 +165,7 @@ function CardMedia({ item }) {
         poster={item.video.poster}
         preload="none"
         playsInline
+        loop={Boolean(item.video.loop)}
         controls={started}
         aria-label={item.video.title}
       />
@@ -197,7 +211,7 @@ const FAQ = [
   },
   {
     q: 'What formats do you build?',
-    a: 'Instructor-led and virtual training, gamification, microlearning, branching scenarios, AR/VR where it adds value, explainer video, full custom courses, and localisation.',
+    a: 'Instructor-led and virtual training, gamification, microlearning, branching scenarios, AR/VR where it adds value, explainer video, full custom courses, and localization.',
   },
   {
     q: 'How does AI fit in?',
@@ -242,7 +256,7 @@ export default function ElearningPillar() {
               <CardMedia item={item} />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
-                {item.video ? <p className="mt-2 text-sm font-semibold text-[#F97316]">Watch a 1-minute sample</p> : null}
+                {item.video ? <p className="mt-2 text-sm font-semibold text-[#F97316]">{item.video.loop ? 'Watch a sample' : 'Watch a 1-minute sample'}</p> : null}
                 <p className="mt-2 text-sm leading-relaxed text-white/70">{item.body}</p>
                 <p className="mt-3 text-sm leading-relaxed text-white/50">{item.people}</p>
               </div>

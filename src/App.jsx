@@ -26,6 +26,7 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const Ai = lazy(() => import('./pages/Ai'));
 const PillarPage = lazy(() => import('./pages/PillarPage'));
 const ElearningPillar = lazy(() => import('./pages/ElearningPillar'));
+const BookkeepingPillar = lazy(() => import('./pages/BookkeepingPillar'));
 
 export function AppShell() {
   return (
@@ -41,7 +42,7 @@ export function AppShell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/elearning-digital-innovation" element={<ElearningPillar />} />
-          <Route path="/bookkeeping-accounting-cpa" element={<PillarPage slug="cpa-bookkeeping" />} />
+          <Route path="/bookkeeping-accounting-cpa" element={<BookkeepingPillar />} />
           <Route path="/staff-augmentation-payroll" element={<PillarPage slug="recruitment-staffing" />} />
           <Route path="/digital-marketing-web-brand" element={<PillarPage slug="digital-marketing" />} />
           <Route path="/about" element={<About />} />

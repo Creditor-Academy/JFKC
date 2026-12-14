@@ -149,7 +149,7 @@ export const getServiceSeo = (slug) => {
     'cpa-bookkeeping': {
       title: 'Bookkeeping, Accounting & CPA Services | JFKC',
       description:
-        'Bookkeeping and accounting services combining CPA expertise with AI-assisted workflows for clearer, faster financial reporting.',
+        'For businesses and accounting firms. JFKC’s 20–25 accounting and CPA professionals review every entry. AI reads documents and drafts reports.',
       keywords:
         'CPA bookkeeping services, AI bookkeeping, outsourced bookkeeping, accounting services, financial reporting, bookkeeping automation',
       path: '/bookkeeping-accounting-cpa',

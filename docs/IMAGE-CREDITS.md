@@ -21,5 +21,10 @@ Photos on the Bookkeeping & Accounting page are self-hosted in `public/photos/`.
 | `scene-12` | Storyboard thumbnail, cropped from `books-review` | Christina Morillo | https://www.pexels.com/photo/1181533/ | [Pexels License](https://www.pexels.com/license/) |
 | `scene-34` | Storyboard thumbnail, cropped from `books-meeting` | fauxels | https://www.pexels.com/photo/group-of-people-gathered-around-wooden-table-3184360/ | [Pexels License](https://www.pexels.com/license/) |
 | `scene-51` | Storyboard thumbnail, cropped from `hero-team` | fauxels | https://www.pexels.com/photo/3184339/ | [Pexels License](https://www.pexels.com/license/) |
+| `acct-statement` | Bookkeeping reconciliations card | RDNE Stock project | https://www.pexels.com/photo/7821708/ | [Pexels License](https://www.pexels.com/license/) |
+| `acct-return` | Bookkeeping tax preparation card | RDNE Stock project | https://www.pexels.com/photo/7821685/ | [Pexels License](https://www.pexels.com/license/) |
+| `acct-advisor` | Bookkeeping CPA and advisory card | Christina Morillo | https://www.pexels.com/photo/1181519/ | [Pexels License](https://www.pexels.com/license/) |
+| `acct-talk` | Bookkeeping accounts payable card | Christina Morillo | https://www.pexels.com/photo/1181605/ | [Pexels License](https://www.pexels.com/license/) |
+| `acct-talk2` | Bookkeeping payroll card | Christina Morillo | https://www.pexels.com/photo/1181715/ | [Pexels License](https://www.pexels.com/license/) |
 
 Other pages still use designed screens, not these photographs.

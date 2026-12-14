@@ -84,14 +84,20 @@ const CHANNELS = [
 
 const LEAD_TILES = [
   ['linkedin', 'LinkedIn'],
+  ['facebook', 'Facebook'],
   ['instagram', 'Instagram'],
+  ['x', 'X'],
   ['pinterest', 'Pinterest'],
   ['quora', 'Quora'],
-  ['x', 'X'],
+  ['tiktok', 'TikTok'],
+  ['youtube', 'YouTube'],
+  ['whatsapp', 'WhatsApp'],
   ['meta', 'Meta ads'],
   ['googleads', 'Google Ads'],
   ['web', 'Website / SEO'],
   ['email', 'Email'],
+  ['webinar', 'Webinars & events'],
+  ['referrals', 'Referrals'],
 ];
 
 const STAGES = [
@@ -131,11 +137,11 @@ const FLOW_CSS = `
 .logo-chip.is-mail { background: #241C15; }
 .lead-panel { border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: #111; padding: 22px 20px 18px; }
 .lead-panel h3 { margin: 0 0 18px; text-align: center; font-size: 13px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: #FDBA74; }
-.lead-tiles { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 16px 10px; list-style: none; margin: 0; padding: 0; }
-.lead-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
+.lead-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 12px; list-style: none; margin: 0; padding: 0; }
+.lead-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; flex: 0 0 calc((100% - 7 * 12px) / 8); }
 .lead-tile .box { width: 64px; height: 64px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
 .lead-tile .box svg { width: 36px; height: 36px; }
-.lead-tile .name { font-size: 11px; font-weight: 650; line-height: 1.25; color: rgba(255,255,255,.82); }
+.lead-tile .name { font-size: 11px; font-weight: 650; line-height: 1.25; min-height: 2.5em; color: rgba(255,255,255,.82); }
 .lead-drop { position: relative; height: 52px; margin: 8px auto 4px; width: 2px; background: #F97316; }
 .lead-drop i { position: absolute; left: -3px; width: 8px; height: 8px; border-radius: 99px; background: #fff; box-shadow: 0 0 8px #F97316; animation: lead-y 1.6s linear infinite; }
 .lead-drop svg { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); background: #0B0B0C; }
@@ -158,13 +164,14 @@ const FLOW_CSS = `
 .lead-return p svg { width: 16px; height: 16px; flex: none; }
 @keyframes lead-y { from { top: 0; } to { top: calc(100% - 10px); } }
 @media (max-width: 1100px) {
-  .lead-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lead-tile { flex-basis: calc((100% - 4 * 12px) / 5); }
   .journey { grid-template-columns: 1fr 1fr; gap: 14px; }
   .lead-chev { display: none; }
   .lead-card h3 { min-height: 0; }
 }
 @media (max-width: 700px) {
-  .lead-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+  .lead-tiles { gap: 14px 8px; }
+  .lead-tile { flex-basis: calc((100% - 2 * 8px) / 3); }
   .lead-tile .box { width: 52px; height: 52px; }
   .lead-tile .box svg { width: 28px; height: 28px; }
   .journey { display: flex; flex-direction: column; gap: 14px; padding-left: 40px; position: relative; }
@@ -188,7 +195,15 @@ const BRAND_FILL = {
   salesforce: '#00A1E0',
   zoho: '#C8202B',
   mailchimp: '#FFE01B',
+  facebook: '#0866FF',
+  whatsapp: '#25D366',
 };
+
+const TIKTOK = 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z';
+const YOUTUBE = [
+  'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z',
+  'M9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+];
 
 const GOOGLE_ADS = [
   ['#FBBC04', 'M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998z'],
@@ -244,7 +259,44 @@ function Logo({ name, label }) {
       </svg>
     );
   }
-  const even = name === 'linkedin' || name === 'quora';
+  if (name === 'youtube') {
+    return (
+      <svg {...shared}>
+        <path fill="#FF0000" d={YOUTUBE[0]} />
+        <path fill="#fff" d={YOUTUBE[1]} />
+      </svg>
+    );
+  }
+  if (name === 'tiktok') {
+    return (
+      <svg {...shared}>
+        <path fill="#25F4EE" d={TIKTOK} transform="translate(-0.55 0.4)" />
+        <path fill="#FE2C55" d={TIKTOK} transform="translate(0.55 -0.3)" />
+        <path fill="#000" d={TIKTOK} />
+      </svg>
+    );
+  }
+  if (name === 'webinar') {
+    return (
+      <svg {...shared}>
+        <rect x="3" y="5" width="13" height="13" rx="2" fill="none" stroke="#F97316" strokeWidth="1.6" />
+        <path d="M6 3.5v3M13 3.5v3M3 9h13" fill="none" stroke="#F97316" strokeWidth="1.6" strokeLinecap="round" />
+        <rect x="15.2" y="11" width="3.2" height="5" rx="1.6" fill="#F97316" />
+        <path d="M16.8 16v1.6M15.2 18.2h3.2" fill="none" stroke="#F97316" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === 'referrals') {
+    return (
+      <svg {...shared}>
+        <circle cx="9" cy="8" r="2.2" fill="none" stroke="#F97316" strokeWidth="1.6" />
+        <circle cx="16" cy="8.6" r="1.7" fill="none" stroke="#F97316" strokeWidth="1.6" />
+        <path d="M4.2 18.2c.5-2.7 2.3-4.1 4.8-4.1s4.3 1.4 4.8 4.1" fill="none" stroke="#F97316" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M13.6 14.4c1.1-.4 2.2-.5 3.2-.1 1.3.6 2.1 1.7 2.4 3.4" fill="none" stroke="#F97316" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  const even = name === 'linkedin' || name === 'quora' || name === 'facebook' || name === 'whatsapp';
   return (
     <svg {...shared}>
       <path fill={BRAND_FILL[name]} fillRule={even ? 'evenodd' : undefined} d={MARKS[name]} />

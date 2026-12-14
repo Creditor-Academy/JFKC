@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import InHouseAi, { useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import SEO from '../components/SEO';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 
@@ -108,6 +109,7 @@ const FAQ = [
 ];
 
 export default function BookkeepingPillar() {
+  const [stepsRef, drawn] = useDrawnOnce();
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
@@ -152,11 +154,14 @@ export default function BookkeepingPillar() {
         </div>
       </section>
 
+      <InHouseAi />
+
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold tracking-[0.16em] text-[#F97316]">HOW WE WORK</p>
           <h2 className="mt-3 text-3xl font-semibold">AI speed. Accountant review.</h2>
-          <ol className="mt-6 space-y-4">
+          <ol ref={stepsRef} className={drawn ? 'bk-steps is-drawn relative mt-6 space-y-4' : 'bk-steps relative mt-6 space-y-4'}>
+            <span className="bk-steps-line" aria-hidden="true"><span /></span>
             {STEPS.map((step, index) => (
               <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-3">
                 <span className="text-sm font-semibold text-[#F97316]">{index + 1}</span>

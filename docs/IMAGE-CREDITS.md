@@ -26,5 +26,14 @@ Photos on the Bookkeeping & Accounting page are self-hosted in `public/photos/`.
 | `acct-advisor` | Bookkeeping CPA and advisory card | Christina Morillo | https://www.pexels.com/photo/1181519/ | [Pexels License](https://www.pexels.com/license/) |
 | `acct-talk` | Bookkeeping accounts payable card | Christina Morillo | https://www.pexels.com/photo/1181605/ | [Pexels License](https://www.pexels.com/license/) |
 | `acct-talk2` | Bookkeeping payroll card | Christina Morillo | https://www.pexels.com/photo/1181715/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-group` | Staffing hero and onboarding card | Pexels | https://www.pexels.com/photo/7648047/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-desk` | Staffing role-intake card | Pexels | https://www.pexels.com/photo/5439432/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-talk` | Staffing sourcing card | Christina Morillo | https://www.pexels.com/photo/1181712/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-pay` | Staffing payroll card | Christina Morillo | https://www.pexels.com/photo/1181695/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-lead` | Staffing compliance card | Christina Morillo | https://www.pexels.com/photo/1181686/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-round` | Staffing how-we-work photo | Christina Morillo | https://www.pexels.com/photo/1181619/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-meet` | Staffing team-models card | Pexels | https://www.pexels.com/photo/3184338/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-screen` | Staffing screening card | Christina Morillo | https://www.pexels.com/photo/1181472/ | [Pexels License](https://www.pexels.com/license/) |
+| `staff-portrait` | Staffing onboarding card | Christina Morillo | https://www.pexels.com/photo/1181391/ | [Pexels License](https://www.pexels.com/license/) |
 
 Other pages still use designed screens, not these photographs.

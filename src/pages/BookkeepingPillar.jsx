@@ -23,7 +23,7 @@ const SERVICES = [
   },
   {
     title: 'Accounts receivable',
-    body: 'Invoicing, cash application, ageing review and collections follow-up. Helps clients get paid on time and see what is outstanding.',
+    body: 'Invoicing, cash application, aging review and collections follow-up. Helps clients get paid on time and see what is outstanding.',
     people: 'Account managers decide who to contact and how, and send the final wording.',
     photo: 'books-review',
     alt: 'Two colleagues talking through notes on a whiteboard',
@@ -48,14 +48,14 @@ const SERVICES = [
   {
     title: 'Financial statements and reporting',
     body: 'Profit and loss, balance sheet, cash flow and management reports delivered on a fixed schedule, with budget-versus-actual views.',
-    people: 'Accountants check every figure and finalise the commentary.',
+    people: 'Accountants check every figure and finalize the commentary.',
     photo: 'books-meeting',
     alt: 'Professionals reviewing papers and laptops around a meeting table',
     ai: 'report',
   },
   {
     title: 'Tax preparation support',
-    body: 'Organised workpapers, schedules, sales-tax data and year-end packages that make tax filing smoother. Accounting and CPA professionals prepare filing-ready packages and work alongside the client’s tax filer.',
+    body: 'Organized workpapers, schedules, sales-tax data and year-end packages that make tax filing smoother. Accounting and CPA professionals prepare filing-ready packages and work alongside the client’s tax filer.',
     people: 'JFKC’s accounting and CPA professionals review every package before it goes for filing.',
     photo: 'acct-return',
     alt: 'A calculator and a magnifying glass on tax forms',

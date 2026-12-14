@@ -1,35 +1,47 @@
 import { services } from '../data/services';
-import { serviceNavLabel, serviceOrder } from '../data/site';
+import { offices, serviceNavLabel, serviceOrder } from '../data/site';
 import SEO from '../components/SEO';
-import { seo } from '../data/seo';
 import { LeadForm } from '../components/site/Blocks';
-import { PageHero } from '../components/site/PageHero';
+import { DarkHero } from '../components/site/DarkPage';
 
 const ordered = serviceOrder.map((slug) => services.find((item) => item.slug === slug)).filter(Boolean);
-const formOptions = [...ordered.map((item) => serviceNavLabel(item)), 'Free AI Audit for your organisation', 'Careers'];
+const formOptions = [...ordered.map((item) => serviceNavLabel(item)), 'Free AI audit for your organization', 'Careers'];
 
-const Contact = () => (
-  <main className="bg-[#f6f7f9]">
-    <SEO {...seo.contact} />
-    <PageHero
-      eyebrow="Contact"
-      title={<>Contact <span className="text-[#F97316]">JF Knowledge Centre</span></>}
-      lead="Share a short brief. We reply within 1 business day. This is not a call centre."
-      slot="contact.hero"
-      crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
-      primary={{ label: 'Go to the form', href: '#consult', params: { label: 'Go to the form', section: 'contact' } }}
-    />
-    <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-      <p className="max-w-2xl text-sm text-[#475569]">Phone numbers and the India and United States offices are in the footer.</p>
-    </section>
-    <LeadForm
-      title="Send a brief"
-        points={['Name, phone, email and company', 'Tell us the service', 'We reply within 1 business day.']}
-      serviceOptions={formOptions}
-      defaultService="eLearning / any service"
-      section="contact"
-    />
-  </main>
-);
-
-export default Contact;
+export default function Contact() {
+  return (
+    <main className="bg-[#0B0B0C] text-white">
+      <SEO
+        title="Contact JF Knowledge Centre | Talk with the Team"
+        description="Share a short brief with JF Knowledge Centre. We reply within 1 business day. India and United States offices and hours are on this page."
+        path="/contact"
+        breadcrumbLabel="Contact"
+      />
+      <DarkHero
+        eyebrow="CONTACT"
+        title="Talk with JFKC"
+        lead="Share a short brief. We reply within 1 business day. This is not a call center."
+        image="/photos/staff-desk-1280.webp"
+        imageAlt="A person working at a desk"
+      >
+        <a href="#consult" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Go to the form</a>
+      </DarkHero>
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-10 sm:px-6 sm:grid-cols-2">
+        {[offices.india, offices.us].map((office) => (
+          <article key={office.label} className="rounded-2xl border border-white/10 bg-[#111] p-5">
+            <h2 className="text-lg font-semibold">{office.label}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/70">{office.lines.join(', ')}</p>
+            <p className="mt-2 text-sm text-white/70">{office.hoursNote}</p>
+          </article>
+        ))}
+      </section>
+      <LeadForm
+        dark
+        title="Send a brief"
+        points={['Name, phone, email, and company', 'Tell us the service', 'We reply within 1 business day.']}
+        serviceOptions={formOptions}
+        defaultService="eLearning / any service"
+        section="contact"
+      />
+    </main>
+  );
+}

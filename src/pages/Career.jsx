@@ -1,57 +1,46 @@
 import { email } from '../data/site';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { MockScreen } from '../components/visuals/MockScreen';
-import { ClosingBand, SectionIntro } from '../components/site/Blocks';
-import { PageHero } from '../components/site/PageHero';
+import { DarkCta, DarkHero } from '../components/site/DarkPage';
 
 const highlights = [
-  ['Shape learning', 'Work on courses, classrooms and digital programmes that people are expected to use.'],
-  ['Empower enterprises', 'Support teams in the industries we already publish on this site.'],
-  ['Make real impact', 'See a module through design, build and delivery.'],
-  ['Join a creative team', 'Instructional design, development and multimedia sit on the same briefs.'],
+  ['E-learning', 'Courses, classrooms, and digital programs that people are expected to use.', '/photos/work-learn-1280.webp', 'A person working on a laptop'],
+  ['Bookkeeping', 'Books, filings, and the reviews that sit beside them.', '/photos/work-books-1280.webp', 'An accountant at a desk'],
+  ['Staffing and payroll', 'Hiring briefs, onboarding, and pay runs.', '/photos/work-staff-1280.webp', 'Colleagues in a meeting'],
+  ['Marketing and web', 'Sites, campaigns, and brand work.', '/photos/work-brand-1280.webp', 'A team reviewing work'],
 ];
 
-const Career = () => (
-  <main className="bg-[#f6f7f9]">
-    <SEO {...seo.career} />
-    <PageHero
-      eyebrow="Careers"
-      title={<>Careers at <span className="text-[#F97316]">JF Knowledge Centre</span></>}
-      lead="No open roles right now. Send us your CV and we'll be in touch."
-      slot="career.hero"
-      crumbs={[{ label: 'Home', to: '/' }, { label: 'Careers' }]}
-      primary={{
-        label: 'Send your CV',
-        href: `mailto:${email}`,
-        event: 'email_click',
-        params: { section: 'career' },
-      }}
-    />
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <SectionIntro eyebrow="The work" title="What you would be part of" />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {highlights.map(([title, text]) => (
-          <article key={title} className="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
-            <h2 className="text-lg font-semibold text-[#0A0A12]">{title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#475569]">{text}</p>
-          </article>
-        ))}
-      </div>
-      <p className="mt-8 max-w-3xl text-base leading-relaxed text-[#1F2937]">
-        No open roles right now. Send us your CV and we'll be in touch.{' '}
-        <a className="font-semibold text-[#F97316]" href={`mailto:${email}`}>
-          {email}
-        </a>
-      </p>
-    </section>
-    <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6 lg:px-8">
-      <div className="overflow-hidden rounded-[1.5rem] bg-[#0A0A12]">
-        <MockScreen kind="people" title="Careers" />
-      </div>
-    </section>
-    <ClosingBand title="Send us your CV" text="No open roles right now. Email project.manager@jfknowledge.com and we'll be in touch." section="career" />
-  </main>
-);
-
-export default Career;
+export default function Career() {
+  return (
+    <main className="bg-[#0B0B0C] text-white">
+      <SEO {...seo.career} />
+      <DarkHero
+        eyebrow="CAREERS"
+        title="Careers at JF Knowledge Centre"
+        lead="No open roles right now. Send a CV and we will be in touch."
+        image="/photos/staff-group-1280.webp"
+        imageAlt="A group working around a table"
+      >
+        <a href={`mailto:${email}`} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Send your CV</a>
+      </DarkHero>
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <h2 className="text-3xl font-semibold">What you would be part of</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {highlights.map(([title, text, image, alt]) => (
+            <article key={title} className="overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
+              <img src={image} alt={alt} className="aspect-[16/10] w-full object-cover" />
+              <div className="p-5">
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-white/70">
+          Email <a className="font-semibold text-[#F97316]" href={`mailto:${email}`}>{email}</a>.
+        </p>
+      </section>
+      <DarkCta title="Send us your CV" text="No open roles right now. We will write back when there is a fit." />
+    </main>
+  );
+}

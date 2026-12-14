@@ -1,57 +1,32 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { getIndustryBySlug, industries } from '../data/industries';
+import { getIndustryBySlug } from '../data/industries';
 import SEO from '../components/SEO';
 import { getIndustrySeo } from '../data/seo';
-import { MockScreen } from '../components/visuals/MockScreen';
-import { ClosingBand, CtaRow, SectionIntro } from '../components/site/Blocks';
-import { PageHero } from '../components/site/PageHero';
+import { DarkCta, DarkHero } from '../components/site/DarkPage';
 
-const IndustryDetail = () => {
+export default function IndustryDetail() {
   const { slug } = useParams();
   const industry = getIndustryBySlug(slug);
   if (!industry) return <Navigate to="/portfolio" replace />;
   const metadata = getIndustrySeo(slug);
-  const others = industries.filter((item) => item.slug !== slug).slice(0, 3);
 
   return (
-    <main className="bg-[#f6f7f9]">
+    <main className="bg-[#0B0B0C] text-white">
       <SEO {...metadata} breadcrumbLabel={industry.name} />
-      <PageHero
-        eyebrow={industry.name}
+      <DarkHero
+        eyebrow={industry.name.toUpperCase()}
         title={industry.h1}
         lead={industry.short}
-        slot={`industry.${slug}.hero`}
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'Portfolio', to: '/portfolio' }, { label: industry.name }]}
-        primary={{ label: 'Request a sample', href: '/contact#consult', event: 'sample_request', params: { section: slug } }}
-        secondary={{ label: 'All industries', href: '/portfolio', params: { label: 'All industries', section: slug } }}
-      />
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-          <SectionIntro eyebrow="The work" title={`Learning for ${industry.name}`} />
-          <p className="mt-4 text-base leading-relaxed text-[#475569]">{industry.text}</p>
-          <p className="mt-4 text-sm text-[#475569]">
-            The screen on this page is a designed stand-in. It is not a client case study for this industry.
-          </p>
-          <CtaRow text="Want this discussed for your team?" label="Request a sample" href="/contact#consult" section={slug} />
-        </div>
-        <div className="overflow-hidden rounded-[1.5rem] bg-[#0A0A12]">
-          <MockScreen kind="course" title={industry.name} />
-        </div>
+        image="/photos/work-learn-1280.webp"
+        imageAlt="A person working on a laptop"
+      >
+        <Link to="/portfolio" className="mt-6 inline-flex text-sm font-semibold text-[#F97316]">Back to portfolio</Link>
+      </DarkHero>
+      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <h2 className="text-3xl font-semibold">Learning for {industry.name}</h2>
+        <p className="mt-4 text-base leading-relaxed text-white/70">{industry.text}</p>
       </section>
-      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
-        <SectionIntro eyebrow="More industries" title="Other sectors" />
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {others.map((item) => (
-            <Link key={item.slug} to={`/portfolio/${item.slug}`} className="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
-              <h2 className="font-semibold text-[#0A0A12]">{item.name}</h2>
-              <p className="mt-2 text-sm text-[#475569]">{item.short}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <ClosingBand title={`Talk about ${industry.name}`} text="Tell us the roles you need to train and we will suggest a starting format." section={slug} />
+      <DarkCta title="Talk about this sector" text="Tell us the audience and what they need to be able to do." />
     </main>
   );
-};
-
-export default IndustryDetail;
+}

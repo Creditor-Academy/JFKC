@@ -1,10 +1,8 @@
-import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { getBlogBySlug } from '../data/blogs';
 import SEO from '../components/SEO';
 import { absoluteUrl, blogPostingSchema, faqPageSchema } from '../data/schema';
-import { MockScreen } from '../components/visuals/MockScreen';
 
 const renderFormattedText = (text) => {
   if (typeof text !== 'string') return text;
@@ -73,7 +71,7 @@ const BlogDetail = () => {
   const structuredData = [blogPostingSchema(post, path), faqSchema].filter(Boolean);
 
   return (
-    <main className="min-h-screen bg-white font-[family-name:var(--font-display)]">
+    <main className="min-h-screen bg-[#0B0B0C] text-white">
       <SEO
         title={post.metaTitle || post.title}
         description={post.metaDescription || post.excerpt}
@@ -83,12 +81,8 @@ const BlogDetail = () => {
         breadcrumbLabel={post.title}
         jsonLd={structuredData}
       />
-      <section className="relative overflow-hidden bg-[#0c1220] pt-28 pb-14 sm:pt-32">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.2),transparent_55%)]"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
+      <section className="bg-[#0B0B0C] pt-16 pb-6">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Link
             to="/blog"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
@@ -112,10 +106,8 @@ const BlogDetail = () => {
       </section>
 
       <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="mb-10 overflow-hidden rounded-2xl">
-          <MockScreen kind="course" title={post.category} />
-        </div>
-        <div className="space-y-5 text-base leading-relaxed text-slate-600">
+        <img src={post.image} alt={post.imageAlt || ''} className="mb-10 aspect-[16/10] w-full rounded-2xl border border-[#F97316] object-cover" />
+        <div className="space-y-5 text-base leading-relaxed text-white/75">
           {post.body.map((block, index) => {
             if (typeof block === 'string') {
               return <p key={`str-${index}`}>{renderFormattedText(block)}</p>;
@@ -124,7 +116,7 @@ const BlogDetail = () => {
               return (
                 <h2
                   key={`h2-${index}`}
-                  className="pt-4 text-2xl tracking-tight text-slate-900"
+                  className="pt-4 text-2xl tracking-tight text-white"
                 >
                   {block.text}
                 </h2>
@@ -132,7 +124,7 @@ const BlogDetail = () => {
             }
             if (block.type === 'h3') {
               return (
-                <h3 key={`h3-${index}`} className="pt-2 text-lg font-semibold text-slate-900">
+                <h3 key={`h3-${index}`} className="pt-2 text-lg font-semibold text-white">
                   {block.text}
                 </h3>
               );
@@ -161,11 +153,11 @@ const BlogDetail = () => {
                     </thead>
                     <tbody>
                       {block.rows.map((row, rowIdx) => (
-                        <tr key={`row-${index}-${rowIdx}`} className="odd:bg-slate-50 even:bg-white">
+                        <tr key={`row-${index}-${rowIdx}`} className="odd:bg-white/5">
                           {row.map((cell, cellIndex) => (
                             <td
                               key={`cell-${index}-${rowIdx}-${cellIndex}`}
-                              className="border-t border-slate-200 px-4 py-3 align-top text-slate-600"
+                              className="border-t border-white/10 px-4 py-3 align-top text-white/75"
                             >
                               {cell}
                             </td>
@@ -182,7 +174,7 @@ const BlogDetail = () => {
                 <dl key={`faq-${index}`} className="space-y-5">
                   {block.items.map((item, itemIdx) => (
                     <div key={`faq-item-${index}-${itemIdx}`}>
-                      <dt className="font-semibold text-slate-900">{item.q}</dt>
+                      <dt className="font-semibold text-white">{item.q}</dt>
                       <dd className="mt-1.5">{renderFormattedText(item.a)}</dd>
                     </div>
                   ))}
@@ -196,7 +188,7 @@ const BlogDetail = () => {
                     <li key={item.href}>
                       <Link
                         to={item.href}
-                        className="inline-flex rounded-full bg-orange-50 px-3 py-1.5 text-sm font-semibold text-orange-600 ring-1 ring-orange-100 hover:bg-orange-100"
+                        className="inline-flex rounded-full border border-white/15 px-3 py-1.5 text-sm font-semibold text-[#F97316]"
                       >
                         {item.label}
                       </Link>
@@ -222,7 +214,7 @@ const BlogDetail = () => {
               return (
                 <p
                   key={`note-${index}`}
-                  className="rounded-2xl bg-slate-50 px-5 py-4 text-sm text-slate-500 ring-1 ring-slate-200"
+                  className="rounded-2xl bg-white/5 px-5 py-4 text-sm text-white/60 ring-1 ring-white/10"
                 >
                   {renderFormattedText(block.text)}
                 </p>
@@ -231,7 +223,7 @@ const BlogDetail = () => {
             if (block.type === 'references') {
               return (
                 <div key={`references-${index}`} className="pt-4">
-                  <h2 className="text-2xl tracking-tight text-slate-900">References</h2>
+                  <h2 className="text-2xl tracking-tight text-white">References</h2>
                   <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">
                     {block.items.map((item) => (
                       <li key={item.href}>
@@ -253,10 +245,10 @@ const BlogDetail = () => {
           })}
         </div>
 
-        <div className="mt-12 border-t border-slate-200 pt-8">
+        <div className="mt-12 border-t border-white/10 pt-8">
           <Link
             to="/blog"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-white"
           >
             <ArrowLeft className="h-4 w-4" />
             Go to all blogs

@@ -187,6 +187,7 @@ export function LeadForm({
   serviceOptions,
   defaultService,
   section = 'lead-form',
+  dark = false,
 }) {
   const [status, setStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -254,11 +255,18 @@ export function LeadForm({
   };
 
   return (
-    <section id={id} className="scroll-mt-24 bg-[#f6f7f9]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <section id={id} className={dark ? 'scroll-mt-24 bg-[#0B0B0C] text-white' : 'scroll-mt-24 bg-[#f6f7f9]'}>
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
         <div>
-          <SectionIntro eyebrow={eyebrow} title={title} />
-          <ul className="mt-6 space-y-2 text-sm text-[#1F2937]">
+          {dark ? (
+            <div>
+              <p className="text-sm font-semibold tracking-[0.16em] text-[#F97316]">{eyebrow.toUpperCase()}</p>
+              <h2 className="mt-3 text-3xl font-semibold">{title}</h2>
+            </div>
+          ) : (
+            <SectionIntro eyebrow={eyebrow} title={title} />
+          )}
+          <ul className={dark ? 'mt-6 space-y-2 text-sm text-white/80' : 'mt-6 space-y-2 text-sm text-[#1F2937]'}>
             {points.map((point) => (
               <li key={point} className="flex gap-2">
                 <span className="mt-0.5 text-[#F97316]" aria-hidden="true">✓</span>
@@ -266,18 +274,18 @@ export function LeadForm({
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm leading-relaxed text-[#475569]">
+          <p className={dark ? 'mt-6 text-sm leading-relaxed text-white/70' : 'mt-6 text-sm leading-relaxed text-[#475569]'}>
             Prefer to talk? Call{' '}
-            <a className="font-semibold text-[#0A0A12]" href={`tel:${phones.indiaTel}`} onClick={() => track('phone_click', { tel: phones.indiaTel, section })}>
+            <a className={dark ? 'font-semibold text-white' : 'font-semibold text-[#0A0A12]'} href={`tel:${phones.indiaTel}`} onClick={() => track('phone_click', { tel: phones.indiaTel, section })}>
               {phones.indiaDisplay}
             </a>{' '}
             (India, WhatsApp) or{' '}
-            <a className="font-semibold text-[#0A0A12]" href={`tel:${phones.usTel}`} onClick={() => track('phone_click', { tel: phones.usTel, section })}>
+            <a className={dark ? 'font-semibold text-white' : 'font-semibold text-[#0A0A12]'} href={`tel:${phones.usTel}`} onClick={() => track('phone_click', { tel: phones.usTel, section })}>
               {phones.usDisplay}
             </a>
             , or email{' '}
             <a
-              className="font-semibold text-[#0A0A12]"
+              className={dark ? 'font-semibold text-white' : 'font-semibold text-[#0A0A12]'}
               href="mailto:project.manager@jfknowledge.com"
               onClick={() => track('email_click', { section })}
             >
@@ -291,7 +299,7 @@ export function LeadForm({
           onFocus={onFocus}
           className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6"
         >
-          <p className="text-sm font-semibold text-[#0A0A12]">Enquire about {defaultService}</p>
+          <p className="text-sm font-semibold text-[#0A0A12]">Ask about {defaultService}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <label className="text-sm font-medium text-[#1F2937]">
               Name *

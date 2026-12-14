@@ -1,71 +1,71 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { industries } from '../data/industries';
 import SEO from '../components/SEO';
+import { DarkCta, DarkHero } from '../components/site/DarkPage';
 import { seo } from '../data/seo';
-import { MockScreen } from '../components/visuals/MockScreen';
-import { ClosingBand, CtaRow, SectionIntro } from '../components/site/Blocks';
-import { PageHero } from '../components/site/PageHero';
+import { portfolioItems, portfolioTypes } from '../data/portfolio';
 
-const samples = [
-  ['Clear Conversations showreel', 'An e-learning course demo. Shown here as a description, not a player.', 'course'],
-  ['Storyline branching scenario', 'A learner makes choices in a workplace conversation.', 'chat'],
-  ['Gamified learning module', 'A module with a quiz and points.', 'dashboard'],
-  ['AI avatar presenter', 'An avatar presenter lesson.', 'people'],
-  ['Whiteboard explainer', 'A whiteboard explainer animation.', 'portal'],
-  ['Custom interactions', 'Custom e-learning interactions.', 'course'],
-];
+export default function Portfolio() {
+  const [type, setType] = useState('All');
+  const chips = ['All', ...portfolioTypes];
+  const visible = type === 'All' ? portfolioItems : portfolioItems.filter((item) => item.type === type);
 
-const Portfolio = () => (
-  <main className="bg-[#f6f7f9]">
-    <SEO {...seo.portfolio} />
-    <PageHero
-      eyebrow="Portfolio"
-      title={<>Our eLearning Portfolio <span className="text-[#F97316]">by Industry</span></>}
-      lead="Sample types are described below. They are not client case studies, and this page does not play video."
-      crumbs={[{ label: 'Home', to: '/' }, { label: 'Portfolio' }]}
-      primary={{ label: 'Request a sample', href: '/contact#consult', event: 'sample_request', params: { section: 'portfolio' } }}
-      secondary={{ label: 'Talk to our Team', href: '/contact#consult', event: 'talk_to_team_click', params: { section: 'portfolio' } }}
-    />
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <SectionIntro eyebrow="Sample work" title="Six sample types" text="These describe JFKC sample work. They are not testimonials and not client films." />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {samples.map(([title, text, kind]) => (
-          <article key={title} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-            <MockScreen kind={kind} title={title} />
-            <div className="p-4">
-              <h2 className="font-semibold text-[#0A0A12]">{title}</h2>
-              <p className="mt-2 text-sm text-[#475569]">{text}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <CtaRow text="Want a sample discussed against your industry?" label="Request a sample" href="/contact#consult" section="portfolio-work" />
-    </section>
-    <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
-      <SectionIntro eyebrow="13 industries" title="Choose an industry" />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {industries.map((industry, index) => (
-          <Link key={industry.slug} to={`/portfolio/${industry.slug}`} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
-            <MockScreen kind="people" title={industry.name} />
-            <div className="p-4">
-              <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
-              <h3 className="mt-1 font-semibold text-[#0A0A12]">{industry.name}</h3>
-              <p className="mt-2 text-sm text-[#475569]">{industry.short}</p>
-              <p className="mt-3 text-sm font-semibold text-[#F97316]">See the sector</p>
-            </div>
-          </Link>
-        ))}
-        <Link to="/contact#consult" className="flex flex-col justify-between rounded-2xl bg-[#F97316] p-6 text-white">
-          <div>
-            <h3 className="text-2xl font-semibold">Your industry not listed?</h3>
-            <p className="mt-2 text-sm text-white/90">We build custom learning for a sector that is not on this list.</p>
+  return (
+    <main className="bg-[#0B0B0C] text-white">
+      <SEO {...seo.portfolio} breadcrumbLabel="Portfolio" />
+      <DarkHero
+        eyebrow="PORTFOLIO"
+        title="E-learning portfolio"
+        lead="Custom courses we design and build."
+        image="/photos/work-learn-1280.webp"
+        imageAlt="A person working on a laptop"
+      >
+        <Link to="/contact#consult" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Book a free consultation</Link>
+      </DarkHero>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by course type">
+          {chips.map((chip) => (
+            <button
+              key={chip}
+              type="button"
+              aria-pressed={type === chip}
+              className={type === chip ? 'rounded-full bg-[#F97316] px-3 py-1.5 text-sm font-semibold text-white' : 'rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/80'}
+              onClick={() => setType(chip)}
+            >
+              {chip}
+            </button>
+          ))}
+        </div>
+        {visible.length === 0 ? (
+          <div className="mt-10 rounded-2xl border border-white/10 bg-[#111] px-6 py-12 text-center">
+            <p className="text-lg font-semibold">New course work is on its way.</p>
+            <Link to="/contact#consult" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Book a free consultation</Link>
           </div>
-          <span className="mt-6 text-sm font-semibold">Talk to us</span>
-        </Link>
-      </div>
-    </section>
-    <ClosingBand title="Talk about your sector" text="Open an industry page, or tell us the audience and we will recommend a starting point." section="portfolio" />
-  </main>
-);
-
-export default Portfolio;
+        ) : (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((item) => {
+              const media = <img src={item.thumbnail} alt="" className="aspect-[16/10] w-full object-cover" />;
+              const body = (
+                <div className="p-5">
+                  <p className="text-xs font-semibold tracking-wide text-[#F97316] uppercase">{item.type}</p>
+                  <h2 className="mt-2 text-lg font-semibold">{item.title}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{item.description}</p>
+                </div>
+              );
+              const card = (
+                <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
+                  {item.video ? (
+                    <video className="aspect-[16/10] w-full object-cover" src={item.video} poster={item.thumbnail} controls playsInline preload="none" />
+                  ) : media}
+                  {body}
+                </article>
+              );
+              return item.href ? <a key={item.title} href={item.href}>{card}</a> : <div key={item.title}>{card}</div>;
+            })}
+          </div>
+        )}
+      </section>
+      <DarkCta title="Talk through a course" text="Tell us the audience and what they need to be able to do." />
+    </main>
+  );
+}

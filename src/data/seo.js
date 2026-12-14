@@ -8,17 +8,17 @@ export const seo = {
     path: '/',
   },
   about: {
-    title: 'About JF Knowledge Centre | eLearning Company in New Delhi',
+    title: 'About JF Knowledge Centre | AI Adoption',
     description:
-      'Meet JF Knowledge Centre, a New Delhi eLearning company designing custom courses, immersive learning and learning technology for enterprise teams.',
+      'JF Knowledge Centre is an AI adoption and technology company. The work sits in four pillars, and a person reviews it.',
     keywords:
       'about JF Knowledge Centre, JF Knowledge Centre, e-learning company, learning solutions, digital education, corporate learning',
     path: '/about',
   },
   contact: {
-    title: 'Contact JF Knowledge Centre | Custom eLearning Enquiries',
+    title: 'Contact JF Knowledge Centre | Talk with the Team',
     description:
-      'Contact JF Knowledge Centre to discuss custom eLearning, instructional design, LMS or training projects. Share your brief and our team will get back to you.',
+      'Share a short brief with JF Knowledge Centre. We reply within 1 business day. India and United States offices and hours are on this page.',
     keywords:
       'contact JF Knowledge Centre, e-learning consultation, business enquiries, corporate training services, learning solutions contact',
     path: '/contact',
@@ -64,17 +64,17 @@ export const seo = {
     path: '/products',
   },
   portfolio: {
-    title: 'eLearning Portfolio by Industry | JF Knowledge Centre',
+    title: 'E-learning Portfolio | JF Knowledge Centre',
     description:
-      'See JF Knowledge Centre eLearning and training projects across BFSI, healthcare, manufacturing, aviation, government and more industries.',
+      'Custom courses we design and build. Samples of branching scenarios, gamification, micro-learning, and content creation will be added here.',
     keywords:
       'JF Knowledge Centre portfolio, e-learning portfolio, digital learning projects, instructional design samples, corporate training portfolio',
     path: '/portfolio',
   },
   blog: {
-    title: 'eLearning & Learning Design Blog | JF Knowledge Centre',
+    title: 'Journal | Learning, Finance, Staffing and Marketing | JFKC',
     description:
-      'Read JF Knowledge Centre articles on custom eLearning, instructional design, learning technology and training strategy.',
+      'Notes from JF Knowledge Centre on learning design, bookkeeping, staffing, and digital marketing.',
     keywords:
       'JF Knowledge Centre blog, learning design articles, digital learning insights, corporate training blog, e-learning journal',
     path: '/blog',

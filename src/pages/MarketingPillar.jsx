@@ -333,6 +333,53 @@ function StageIcon({ name }) {
   );
 }
 
+function WebsiteFilm() {
+  const videoRef = useRef(null);
+  const [started, setStarted] = useState(false);
+  const start = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (!started) {
+      el.controls = true;
+      el.src = '/videos/marketing/website-creation.mp4';
+      setStarted(true);
+    }
+    el.play();
+  };
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <p className="text-sm font-semibold tracking-[0.16em] text-[#F97316]">WEBSITE CREATION</p>
+      <h2 className="mt-3 max-w-3xl text-3xl font-semibold">Website templates designed and built by JFKC</h2>
+      <p className="mt-3 max-w-2xl text-white/65">Fast, accessible, search-friendly sites with lead capture built in.</p>
+      <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-2xl bg-[#111]">
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          poster="/videos/marketing/website-creation.jpg"
+          preload="none"
+          playsInline
+          controls={started}
+          aria-label="Website templates designed and built by JFKC"
+        />
+        {started ? null : (
+          <button
+            type="button"
+            className="absolute inset-0 flex items-center justify-center"
+            aria-label="Play the website templates film"
+            onClick={start}
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function DemoSection() {
   const videoRef = useRef(null);
   const [started, setStarted] = useState(false);
@@ -440,6 +487,8 @@ export default function MarketingPillar() {
           ))}
         </div>
       </section>
+
+      <WebsiteFilm />
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <h2 className="text-3xl font-semibold">Channels we run</h2>

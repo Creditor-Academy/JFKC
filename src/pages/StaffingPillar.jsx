@@ -1,84 +1,80 @@
 import { Link } from 'react-router-dom';
 import { AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import { StaffMini } from '../components/staffing/StaffAi';
+import { StaffClip } from '../components/staffing/StaffClip';
 import SEO from '../components/SEO';
-import { StockPhoto } from '../components/visuals/StockPhoto';
 
 const SERVICES = [
   {
     title: 'Role intake and job posting',
     body: 'Define the role, skills and must-haves, then publish to the right channels. A clear brief at the start saves effort at every later stage.',
     people: 'Recruiters and hiring managers agree the final role brief.',
-    photo: 'staff-desk',
-    alt: 'A professional at a desk with a laptop and an open notebook',
+    clip: 'role',
+    alt: 'A woman reviewing work on a laptop in a conference room',
     ai: 'post',
   },
   {
     title: 'Sourcing',
     body: 'Finding candidates from talent pools, job channels and referrals, with outreach tailored to the role. Sourcing runs on modern applicant tracking and HRIS systems.',
     people: 'Recruiters choose who to approach and personalize the outreach.',
-    photo: 'staff-talk',
-    alt: 'Two colleagues in conversation at an office table',
-    position: '[&_img]:object-[68%_center]',
+    clip: 'source',
+    alt: 'A woman typing on a laptop at a desk',
     ai: 'source',
   },
   {
     title: 'Screening and shortlisting',
     body: 'The AI tool reads applications, compares them to the role’s criteria and surfaces a ranked shortlist with reasons. Recruiters make every final call.',
     people: 'Recruiters review every shortlist and make every hiring decision.',
-    photo: 'staff-screen',
-    alt: 'Two colleagues reviewing work together on a computer',
+    clip: 'screen',
+    alt: 'Two colleagues reviewing a laptop together',
     ai: 'screen',
   },
   {
     title: 'Interviews',
     body: 'Scheduling, structured interview kits and scorecards that keep assessments fair and comparable.',
     people: 'Interviewers assess candidates. AI only prepares and summarizes.',
-    photo: 'work-staff',
-    alt: 'A recruiter interviewing a candidate across a table',
+    clip: 'interview',
+    alt: 'A recruiter and a candidate in a job interview',
     ai: 'interview',
   },
   {
     title: 'Background verification',
     body: 'Identity, education, employment and reference checks, run with candidate consent and recorded for audit.',
     people: 'Verification specialists review every flag before a decision.',
-    photo: 'photo-interview',
-    alt: 'Two colleagues talking at a bright office table',
+    clip: 'background',
+    alt: 'A professional reading documents',
     ai: 'background',
   },
   {
     title: 'Offer and onboarding',
     body: 'Offer letters, document collection, e-signatures and first-day setup, so new people are productive sooner.',
     people: 'HR staff welcome new hires and handle anything sensitive.',
-    photo: 'staff-portrait',
-    alt: 'A professional seated by an office window with a notebook',
-    position: '[&_img]:object-[center_22%]',
+    clip: 'offer',
+    alt: 'An interviewer and a candidate shaking hands after a meeting',
     ai: 'onboard',
   },
   {
     title: 'Staff augmentation models',
     body: 'Contract, contract-to-hire and dedicated-team arrangements that flex with demand. Timesheet and engagement data stay with the assignment.',
     people: 'Account managers agree team plans with the client.',
-    photo: 'staff-meet',
-    alt: 'Three colleagues smiling around a meeting table',
+    clip: 'team',
+    alt: 'A group working around a conference table',
     ai: 'model',
   },
   {
     title: 'Payroll processing',
     body: 'Collecting inputs, calculating pay, issuing payslips and handling disbursement on a reliable calendar. Weekly, every two weeks, and monthly cycles can be set up to match the client’s calendar.',
     people: 'Payroll specialists approve every run before it is paid.',
-    photo: 'staff-pay',
-    alt: 'A professional in a light shirt and tie, facing the camera',
-    position: '[&_img]:object-[center_18%]',
+    clip: 'payroll',
+    alt: 'An accountant working at a desk with a calculator and a laptop',
     ai: 'payroll',
   },
   {
     title: 'Payroll compliance',
     body: 'Statutory deductions, filings, records and changes in regulation handled to calendar. Compliance follows the rules of each country where the client’s people are paid.',
     people: 'Compliance specialists interpret rule changes and sign off filings.',
-    photo: 'staff-lead',
-    alt: 'A professional in a striped jacket, facing the camera',
-    position: '[&_img]:object-[center_18%]',
+    clip: 'compliance',
+    alt: 'Colleagues reviewing a document across a table',
     ai: 'compliance',
   },
 ];
@@ -147,7 +143,7 @@ export default function StaffingPillar() {
             <Link to="/contact#consult" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Book a free consultation</Link>
             <Link to="/#pillar-hall" className="mt-4 block text-sm font-semibold text-[#F97316]">Back to the four pillars</Link>
           </div>
-          <StockPhoto name="staff-group" priority alt="A diverse group of professionals seated along a conference table" className="aspect-[4/3] w-full rounded-2xl border border-[#F97316] [&_img]:object-[22%_42%]" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <StaffClip name="hero" label="Two colleagues in an office, one speaking and one working on a laptop" className="aspect-[4/3] w-full rounded-2xl border border-[#F97316]" />
         </div>
       </section>
 
@@ -159,12 +155,7 @@ export default function StaffingPillar() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((item) => (
             <article key={item.title} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
-              <StockPhoto
-                name={item.photo}
-                alt={item.alt}
-                className={`aspect-[16/10] w-full shrink-0 rounded-none ${item.position || ''}`}
-                sizes="(min-width: 1024px) 30vw, 100vw"
-              />
+              <StaffClip name={item.clip} label={item.alt} className="aspect-[16/10] w-full shrink-0" />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/70">{item.body}</p>
@@ -193,7 +184,7 @@ export default function StaffingPillar() {
             ))}
           </ol>
         </div>
-        <StockPhoto name="staff-round" alt="Three colleagues talking around a conference table" className="aspect-[4/3] w-full rounded-2xl border border-[#F97316]" sizes="(min-width: 1024px) 50vw, 100vw" />
+        <StaffClip name="steps" label="A team working through laptops and papers in a meeting" className="aspect-[4/3] w-full rounded-2xl border border-[#F97316]" />
       </section>
 
       <section className="bg-[#0B0B0C] px-4 py-14 text-center sm:px-6">

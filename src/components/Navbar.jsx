@@ -32,7 +32,7 @@ const Navbar = () => {
   const active = (to) => pathname === to || (to !== '/' && pathname.startsWith(`${to}/`));
 
   const linkCls = (on) =>
-    `rounded-full px-3 py-2 text-sm font-semibold ${on ? 'bg-white/10 text-[#FDBA74]' : 'text-white/90 hover:bg-white/10 hover:text-white'}`;
+    `inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold ${on ? 'bg-white/10 text-[#FDBA74]' : 'text-white/90 hover:bg-white/10 hover:text-white'}`;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-[#0A0A12]/95 text-white shadow-sm backdrop-blur">
@@ -100,33 +100,42 @@ const Navbar = () => {
           ))}
         </nav>
 
-        <div className="ml-auto hidden items-center gap-3 xl:flex">
-          <a
-            href={`tel:${PHONE_IN.tel}`}
-            className="text-xs leading-4 font-semibold text-white/90 hover:text-[#FDBA74]"
-            onClick={() => track('phone_click', { tel: PHONE_IN.tel, section: 'header' })}
-          >
-            India & WhatsApp
-            <span className="block">{PHONE_IN.display}</span>
-          </a>
-          <a
-            href={`tel:${PHONE_US.tel}`}
-            className="text-xs leading-4 font-semibold text-white/90 hover:text-[#FDBA74]"
-            onClick={() => track('phone_click', { tel: PHONE_US.tel, section: 'header' })}
-          >
-            US
-            <span className="block">{PHONE_US.display}</span>
-          </a>
-        </div>
+        <div className="ml-auto flex items-center gap-3">
+          <div className="hidden items-center gap-3 border-l border-white/15 pl-3 xl:flex">
+            <a
+              href={`tel:${PHONE_IN.tel}`}
+              className="group whitespace-nowrap text-left leading-tight"
+              onClick={() => track('phone_click', { tel: PHONE_IN.tel, section: 'header' })}
+            >
+              <span className="block text-[10px] font-medium tracking-wide text-white/60 uppercase">
+                India &amp; WhatsApp
+              </span>
+              <span className="block text-xs font-semibold text-white/95 transition-colors group-hover:text-[#FDBA74]">
+                {PHONE_IN.display}
+              </span>
+            </a>
+            <span className="h-6 w-px bg-white/15" aria-hidden="true" />
+            <a
+              href={`tel:${PHONE_US.tel}`}
+              className="group whitespace-nowrap text-left leading-tight"
+              onClick={() => track('phone_click', { tel: PHONE_US.tel, section: 'header' })}
+            >
+              <span className="block text-[10px] font-medium tracking-wide text-white/60 uppercase">
+                US
+              </span>
+              <span className="block text-xs font-semibold text-white/95 transition-colors group-hover:text-[#FDBA74]">
+                {PHONE_US.display}
+              </span>
+            </a>
+          </div>
 
-        <div className="ml-auto flex items-center gap-2">
-        <Link
-          to="/contact#consult"
-          onClick={book}
-          className="hidden min-h-11 items-center rounded-full bg-[#F97316] px-4 text-sm font-semibold text-white hover:bg-[#EA580C] sm:inline-flex"
-        >
-          Book free consultation
-        </Link>
+          <Link
+            to="/contact#consult"
+            onClick={book}
+            className="hidden min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-[#F97316] px-4 text-sm font-semibold text-white hover:bg-[#EA580C] sm:inline-flex"
+          >
+            Book free consultation
+          </Link>
         <button
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white lg:hidden"

@@ -1,3 +1,5 @@
+import { socialLinks } from './site';
+
 export const SITE_ORIGIN = 'https://jfknowledge.com';
 
 export const organizationSchema = {
@@ -9,6 +11,7 @@ export const organizationSchema = {
   logo: `${SITE_ORIGIN}/logobg.png`,
   email: 'project.manager@jfknowledge.com',
   telephone: '+91-9818238969',
+  sameAs: socialLinks.map((item) => item.href),
   address: [
     {
       '@type': 'PostalAddress',

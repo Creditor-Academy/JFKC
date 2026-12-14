@@ -77,7 +77,7 @@ export const servicePages = [
     ],
     magnet: {
       title: 'Free download: Sample storyboard pack',
-      text: 'A real-format storyboard page and facilitator-guide excerpt to show how we build. Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 60% (mobile).',
+      text: 'A real-format storyboard page and facilitator-guide excerpt to show how we build.',
     },
     related: ['elearning-digital-innovation', 'recruitment-staffing', 'it-assets-amc'],
   },
@@ -133,7 +133,7 @@ export const servicePages = [
     ],
     magnet: {
       title: 'Free download: eLearning Level 1–5 guide',
-      text: 'A one-page guide to choosing the right interactivity level for your budget. Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 60% (mobile).',
+      text: 'A one-page guide to choosing the right interactivity level for your budget.',
     },
     related: ['content-design', 'recruitment-staffing', 'it-assets-amc'],
   },
@@ -188,7 +188,7 @@ export const servicePages = [
     ],
     magnet: {
       title: 'Free download: Hiring brief template',
-      text: 'The brief we use to start every search, so your role is filled faster. Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 60% (mobile).',
+      text: 'The brief we use to start every search, so your role is filled faster.',
     },
     related: ['content-design', 'elearning-digital-innovation', 'it-assets-amc'],
   },
@@ -248,7 +248,7 @@ export const servicePages = [
     ],
     magnet: {
       title: 'Free download: IT asset health checklist',
-      text: 'A checklist to see which devices, licences and sites need attention. Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 80% (mobile).',
+      text: 'A checklist to see which devices, licences and sites need attention.',
     },
     related: ['content-design', 'elearning-digital-innovation', 'recruitment-staffing'],
   },
@@ -297,7 +297,7 @@ export const servicePages = [
     ],
     magnet: {
       title: 'Free download: Month-end bookkeeping checklist',
-      text: 'The steps that keep books accurate and reports on time. Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 60% (mobile).',
+      text: 'The steps that keep books accurate and reports on time.',
     },
     related: ['content-design', 'elearning-digital-innovation', 'recruitment-staffing'],
   },
@@ -325,8 +325,16 @@ export const servicePages = [
       title: 'Why quality matters',
       items: ['Native-speaker accuracy', 'Domain-aware annotation and translation', 'Consistent results at scale', 'Content that performs in AI systems and in real markets'],
       panelTitle: 'Languages',
-      panel: [],
-      panelNote: '[to confirm: list of supported languages]',
+      panel: [
+        'English',
+        'Hindi & Indian Regional',
+        'Arabic',
+        'Spanish',
+        'French',
+        'German',
+        'Mandarin',
+        'Japanese',
+      ],
     },
     auditTitle: 'Free AI Localization Audit for your organisation',
     auditName: 'Free AI Localization Audit',
@@ -342,12 +350,12 @@ export const servicePages = [
     faqs: [
       { q: 'What types of data can you annotate?', a: 'Text, image, audio and video data for AI and machine learning.' },
       { q: 'Can you localize an existing eLearning course?', a: 'Yes. We localize courses and learning materials as well as websites and marketing content.' },
-      { q: 'Which languages do you support?', a: '', confirm: '[to confirm: language list]' },
+      { q: 'Which languages do you support?', a: 'We support English, Hindi and major Indian regional languages, Arabic, Spanish, French, German, Mandarin, Japanese, and additional languages on request.' },
       ...tail,
     ],
     magnet: {
       title: 'Free download: Localization readiness checklist',
-      text: 'What to prepare before translating a course or website. Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 60% (mobile).',
+      text: 'What to prepare before translating a course or website.',
     },
     related: ['content-design', 'elearning-digital-innovation', 'recruitment-staffing'],
   },
@@ -396,7 +404,7 @@ export const servicePages = [
     ],
     magnet: {
       title: 'Free download: Free digital audit',
-      text: 'A review of your SEO, content, social and conversion journey (the live site already offers this). Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 60% (mobile).',
+      text: 'A review of your SEO, content, social and conversion journey.',
     },
     related: ['content-design', 'elearning-digital-innovation', 'recruitment-staffing'],
   },

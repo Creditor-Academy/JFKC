@@ -1,6 +1,5 @@
 import { prefillConsult, track } from '../../lib/track';
 import Button from './Button';
-import ConfirmNote from './ConfirmNote';
 import Scene from './Scene';
 
 const AiAudit = ({
@@ -35,7 +34,7 @@ const AiAudit = ({
             ))}
           </ul>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-white/75">
-            You receive a short report with AI opportunities and recommendations. Turnaround: <ConfirmNote>[to confirm]</ConfirmNote>. No obligation to proceed.
+            You receive a short report with AI opportunities and recommendations. Turnaround: 2–3 business days. No obligation to proceed.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button href="#consult" onClick={request} trackLabel="Get my free AI audit" trackSection={source}>

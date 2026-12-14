@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Button from '../components/ui/Button';
 import ClosingBand from '../components/ui/ClosingBand';
-import ConfirmNote from '../components/ui/ConfirmNote';
 import CtaBand from '../components/ui/CtaBand';
 import Scene from '../components/ui/Scene';
 import VideoSlot from '../components/ui/VideoSlot';
@@ -10,10 +9,10 @@ import { seo } from '../data/seo';
 import { organizationSchema } from '../data/schema';
 
 const stats = [
-  { value: '12+', label: 'Years of experience' },
   { value: '105+', label: 'Team members' },
-  { value: '15+', label: 'Awards' },
+  { value: '15+', label: 'Winning awards' },
   { value: '10K+', label: 'Completed projects' },
+  { value: '850K+', label: "Client's reviews" },
 ];
 
 const guides = [
@@ -73,11 +72,9 @@ const About = () => (
             <article key={item.label} className="rounded-2xl bg-white/5 p-5">
               <p className="text-3xl font-semibold text-[#FDBA74]">{item.value}</p>
               <p className="mt-1 text-sm">{item.label}</p>
-              <p className="mt-2"><ConfirmNote>[to confirm]</ConfirmNote></p>
             </article>
           ))}
         </div>
-        <p className="mt-4 text-sm text-white/60">These figures are placeholders until JFKC confirms them.</p>
       </div>
     </section>
 

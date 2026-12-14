@@ -75,7 +75,7 @@ const ServicePage = ({ page }) => {
             <li key={item} className="rounded-full bg-white/10 px-3 py-1.5">{item}</li>
           ))}
           <li className="rounded-full bg-white/10 px-3 py-1.5">
-            Reply within <ConfirmNote>[to confirm]</ConfirmNote>
+            Reply within 24 hours
           </li>
         </ul>
       </section>
@@ -210,14 +210,14 @@ const ServicePage = ({ page }) => {
             <div>
               <h3 className="text-lg font-semibold">{page.magnet.title}</h3>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75">
-                {page.magnet.text} <ConfirmNote>[to confirm asset]</ConfirmNote>
+                {page.magnet.text}
               </p>
             </div>
             <Button
               href="#consult"
               trackLabel="Get it free"
               trackSection={page.slug}
-              onClick={() => prefillConsult({ message: `Please send: ${page.magnet.title}. Asset still to confirm.` })}
+              onClick={() => prefillConsult({ message: `Please send: ${page.magnet.title}.` })}
             >
               Get it free →
             </Button>

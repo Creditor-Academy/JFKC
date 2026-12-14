@@ -75,6 +75,7 @@ const products = [
     text: 'Design complete, interaction-rich courses in minutes with AI-assisted authoring.',
     image:
       'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=900&auto=format&fit=crop',
+    cover: true,
     Icon: Sparkles,
     href: 'https://lmsathena.com/signup',
     cta: 'Start creating',
@@ -106,11 +107,11 @@ const ProductCard = ({ item, index }) => {
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_16px_40px_-24px_rgba(15,23,42,0.35)] ring-1 ring-orange-200/70">
-      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+      <div className="relative aspect-[16/10] overflow-hidden bg-slate-50">
         <img
           src={item.image}
           alt={item.name}
-          className="block h-full w-full object-cover"
+          className={`block h-full w-full ${item.cover ? 'object-cover' : 'object-contain'}`}
           width={600}
           height={375}
           loading="lazy"

@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Button from '../components/ui/Button';
 import ClosingBand from '../components/ui/ClosingBand';
-import ConfirmNote from '../components/ui/ConfirmNote';
 import Scene from '../components/ui/Scene';
 import { EMAIL, PHONE_IN, PHONE_US } from '../data/site';
 import { seo } from '../data/seo';
@@ -57,11 +56,11 @@ const Career = () => (
     <section id="roles" className="bg-[#FFF7ED] py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <h2 className="text-[1.7rem] font-semibold sm:text-[2.125rem]">Open roles</h2>
-        <p className="mt-4 rounded-2xl border border-dashed border-[#FDBA74] bg-white p-5 text-sm leading-6">
-          Open roles are not listed yet. Each role will appear here as a card with title, team, location and type once JFKC confirms them. <ConfirmNote>[to confirm: current openings + careers email]</ConfirmNote>
+        <p className="mt-4 rounded-2xl border border-[#FDBA74]/60 bg-white p-5 text-sm leading-6 text-[#0A0A12]">
+          No openings at the moment. Check back soon for future opportunities, or send us your CV if you’d like to be considered for upcoming roles.
         </p>
         <p className="mt-4 text-sm text-[#475569]">
-          Until then, write to <a className="font-semibold text-[#EA580C]" href={`mailto:${EMAIL}`}>{EMAIL}</a>, call {PHONE_IN.display} or {PHONE_US.display}.
+          You can write to <a className="font-semibold text-[#EA580C]" href={`mailto:${EMAIL}`}>{EMAIL}</a>, call {PHONE_IN.display} or {PHONE_US.display}.
         </p>
       </div>
     </section>

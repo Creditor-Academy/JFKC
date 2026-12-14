@@ -96,7 +96,7 @@ const Contact = () => (
         <div>
           <h2 className="text-[1.7rem] font-semibold text-[#0A0A12] sm:text-[2.125rem]">Tell us about your project</h2>
           <p className="mt-3 text-sm leading-6 text-[#475569]">
-            We reply within <ConfirmNote>[to confirm]</ConfirmNote>. See our <Link to="/privacy" className="font-semibold text-[#EA580C]">Privacy Policy</Link>.
+            We reply within 24 hours. See our <Link to="/privacy" className="font-semibold text-[#EA580C]">Privacy Policy</Link>.
           </p>
           <div className="mt-4 flex flex-col gap-2">
             <a href={`https://wa.me/${PHONE_IN.whatsapp}`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#16A34A] px-4 text-sm font-semibold text-white" onClick={() => track('whatsapp_click', { section: 'contact' })}>

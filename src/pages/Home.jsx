@@ -15,6 +15,7 @@ import { seo } from '../data/seo';
 import { faqSchema, organizationSchema, professionalServiceSchema, websiteSchema } from '../data/schema';
 import { ADDRESS_US, learningSteps, proofPoints, serviceLinks, solutionLinks } from '../data/site';
 import athena from '../assets/athen_lms.webp';
+import heroImg from '../assets/bg3.webp';
 import { prefillConsult } from '../lib/track';
 
 const pillars = [
@@ -62,15 +63,32 @@ const Home = () => (
       jsonLd={[organizationSchema, websiteSchema, professionalServiceSchema, faqSchema(homeFaqs)].filter(Boolean)}
     />
 
-    <section className="relative overflow-hidden bg-[#0A0A12] pt-24 pb-14 text-white sm:pt-28">
-      <div className="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-[#F97316]/20 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div>
+    <section className="relative flex min-h-[85svh] flex-col justify-end overflow-hidden bg-[#0A0A12] pt-28 pb-14 text-white sm:pt-32 sm:pb-16">
+      <img
+        src={heroImg}
+        alt="Developer writing code on a laptop with cloud, analytics, and collaboration icons"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[35%_center] md:object-right md:object-top"
+        width={1920}
+        height={1080}
+        fetchPriority="high"
+        decoding="async"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0A12]/90 via-[#0A0A12]/65 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A12]/70 via-transparent to-transparent"
+        aria-hidden="true"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-black/35 md:hidden" aria-hidden="true" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
           <p className="text-xs font-bold tracking-[0.18em] text-[#FDBA74] uppercase">Custom eLearning · Training · Athena LMS</p>
           <h1 className="mt-4 max-w-xl text-[2rem] leading-[1.12] font-medium tracking-[-0.03em] sm:text-[2.7rem] lg:text-[3.125rem] lg:leading-[3.5625rem]">
             Custom eLearning Development Company in India
           </h1>
-          <p className="mt-5 max-w-xl text-[1.03125rem] leading-7 text-white/80">
+          <p className="mt-5 max-w-xl text-[1.03125rem] leading-7 text-white/85">
             Training your people finish and use. We design, build and deliver eLearning, instructor-led and immersive training, power it with Athena, our own AI-powered LMS, and support your business with talent, IT, finance and marketing services.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -78,11 +96,10 @@ const Home = () => (
             <Button href="#showreel" variant="ghost" trackLabel="Watch our showreel" trackSection="home-hero">Watch our showreel</Button>
           </div>
         </div>
-        <Scene variant="course" className="h-72 rounded-3xl" label="JF Knowledge Centre eLearning preview" />
       </div>
-      <ul className="relative mx-auto mt-8 flex max-w-7xl flex-wrap gap-2 px-4 text-xs sm:px-6 lg:px-8">
+      <ul className="relative z-10 mx-auto mt-10 flex w-full max-w-7xl flex-wrap gap-2 px-4 text-xs sm:px-6 lg:px-8">
         {['ILT & VILT', 'eLearning Level 1–5', 'SCORM / xAPI-ready', 'Mobile-first', '13 industries', 'Athena LMS', 'New Delhi & Seattle, serving India & worldwide'].map((item) => (
-          <li key={item} className="rounded-full border border-white/15 px-3 py-1.5 text-white/85">{item}</li>
+          <li key={item} className="rounded-full border border-white/20 bg-black/25 px-3 py-1.5 text-white/90 backdrop-blur-sm">{item}</li>
         ))}
       </ul>
     </section>
@@ -101,9 +118,9 @@ const Home = () => (
             </article>
           ))}
         </div>
-        <p className="mt-4 rounded-2xl border border-dashed border-[#FDBA74] bg-[#FFF7ED] px-4 py-3 text-sm text-[#9A3412]">
+        {/* <p className="mt-4 rounded-2xl border border-dashed border-[#FDBA74] bg-[#FFF7ED] px-4 py-3 text-sm text-[#9A3412]">
           Client logos, testimonials and case-study results stay empty until approved. <ConfirmNote>[to confirm: real, approved client logos and quotes only]</ConfirmNote>
-        </p>
+        </p> */}
       </div>
     </section>
 
@@ -297,14 +314,14 @@ const Home = () => (
           <div>
             <h3 className="text-lg font-semibold">Free download: Custom vs off-the-shelf eLearning guide</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75">
-              A short checklist, based on our most-read article, to decide which approach fits your budget and goals. Also shown as an exit-intent pop-up (desktop) or a scroll pop-up at 60% (mobile). <ConfirmNote>[to confirm asset]</ConfirmNote>
+              A short checklist, based on our most-read article, to help you decide which approach fits your budget and goals.
             </p>
           </div>
           <Button
             href="#consult"
             trackLabel="Get it free"
             trackSection="home-magnet"
-            onClick={() => prefillConsult({ message: 'Please send the Custom vs off-the-shelf eLearning guide. Asset still to confirm.' })}
+            onClick={() => prefillConsult({ message: 'Please send the Custom vs off-the-shelf eLearning guide.' })}
           >
             Get it free →
           </Button>

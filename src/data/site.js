@@ -90,7 +90,7 @@ export const salesSteps = [
   { title: 'Tell us what you need', text: 'Use the short form, call or email.' },
   { title: 'Free consultation', text: 'We understand your goals and constraints.' },
   { title: 'Clear proposal', text: 'Scope, timeline and engagement model.' },
-  { title: 'Delivery & support', text: 'One accountable JFKC team.', confirm: '[to confirm: SLA]' },
+  { title: 'Delivery & support', text: 'One accountable JFKC team with 24-hour support response.' },
 ];
 
 export const learningSteps = [
@@ -118,4 +118,15 @@ export const consultChecks = [
   'Proposal with scope and timeline',
   'A JFKC specialist, not a call centre',
   'Or request the Free AI audit for this service',
+];
+
+export const socialLinks = [
+  { id: 'linkedin', name: 'LinkedIn', href: 'https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/' },
+  { id: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=1551333204721505' },
+  { id: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/jfknowledgecentre_official/' },
+  { id: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/channel/UCzX4tCB1dqp_5vJPkQNUvwQ' },
+  { id: 'pinterest', name: 'Pinterest', href: 'https://www.pinterest.com/jfknowledgecentre_official/' },
+  { id: 'threads', name: 'Threads', href: 'https://www.threads.net/@jfknowledgecentre_official' },
+  { id: 'reddit', name: 'Reddit', href: 'https://www.reddit.com/user/JFKnowledgeCentre/' },
+  { id: 'medium', name: 'Medium', href: 'https://medium.com/@jfknowledgecentre' },
 ];

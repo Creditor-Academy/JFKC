@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { EMAIL, PHONE_IN, PHONE_US, serviceLinks } from '../../data/site';
 import { track } from '../../lib/track';
 import Button from './Button';
-import ConfirmNote from './ConfirmNote';
 import Scene from './Scene';
 
 const CONTACT_SCRIPT_URL = import.meta.env.VITE_CONTACT_SCRIPT_URL;
@@ -180,7 +179,7 @@ const LeadForm = ({
         {pending ? 'Sending…' : `${submitLabel} →`}
       </Button>
       <p className="mt-3 text-xs leading-5 text-[#475569]">
-        4 fields only · we reply within <ConfirmNote>[to confirm]</ConfirmNote>
+        We reply within 24 hours
         {' · '}
         <Link to="/privacy" className="font-semibold text-[#EA580C] hover:underline">
           Privacy Policy

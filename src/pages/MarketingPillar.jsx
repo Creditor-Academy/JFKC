@@ -333,7 +333,7 @@ function StageIcon({ name }) {
   );
 }
 
-function WebsiteFilm() {
+function FilmBlock({ eyebrow, title, line, file, label }) {
   const videoRef = useRef(null);
   const [started, setStarted] = useState(false);
   const start = () => {
@@ -341,31 +341,31 @@ function WebsiteFilm() {
     if (!el) return;
     if (!started) {
       el.controls = true;
-      el.src = '/videos/marketing/website-creation.mp4';
+      el.src = `/videos/marketing/${file}.mp4`;
       setStarted(true);
     }
     el.play();
   };
   return (
     <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <p className="text-sm font-semibold tracking-[0.16em] text-[#F97316]">WEBSITE CREATION</p>
-      <h2 className="mt-3 max-w-3xl text-3xl font-semibold">Website templates designed and built by JFKC</h2>
-      <p className="mt-3 max-w-2xl text-white/65">Fast, accessible, search-friendly sites with lead capture built in.</p>
+      <p className="text-sm font-semibold tracking-[0.16em] text-[#F97316]">{eyebrow}</p>
+      <h2 className="mt-3 max-w-3xl text-3xl font-semibold">{title}</h2>
+      <p className="mt-3 max-w-2xl text-white/65">{line}</p>
       <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-2xl bg-[#111]">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
-          poster="/videos/marketing/website-creation.jpg"
+          poster={`/videos/marketing/${file}.jpg`}
           preload="none"
           playsInline
           controls={started}
-          aria-label="Website templates designed and built by JFKC"
+          aria-label={label}
         />
         {started ? null : (
           <button
             type="button"
             className="absolute inset-0 flex items-center justify-center"
-            aria-label="Play the website templates film"
+            aria-label={`Play ${label}`}
             onClick={start}
           >
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
@@ -488,7 +488,20 @@ export default function MarketingPillar() {
         </div>
       </section>
 
-      <WebsiteFilm />
+      <FilmBlock
+        eyebrow="WEBSITE CREATION"
+        title="Website templates designed and built by JFKC"
+        line="Fast, accessible, search-friendly sites with lead capture built in."
+        file="website-creation"
+        label="Website templates designed and built by JFKC"
+      />
+      <FilmBlock
+        eyebrow="PAID CAMPAIGNS"
+        title="Paid campaigns that turn spend into leads"
+        line="Search, social and display ads planned, launched and optimized by JFKC."
+        file="paid-campaigns"
+        label="Paid campaigns that turn spend into leads"
+      />
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <h2 className="text-3xl font-semibold">Channels we run</h2>

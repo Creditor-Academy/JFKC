@@ -41,3 +41,4 @@ Clips on `/digital-marketing-web-brand` are from Pexels, except `studio-demo`, w
 | `crm` | Two people reviewing charts on paper and a laptop | https://www.pexels.com/video/7691631/ | See source page | [Pexels License](https://www.pexels.com/license/) |
 | `studio-demo` | Original JFKC Studio walkthrough, fictional Acme Co. workspace | Recorded in this repo | JFKC | Original |
 | `website-creation` | Website templates film supplied by JFKC | Supplied for this page | JFKC | Original |
+| `paid-campaigns` | Paid campaigns film supplied by JFKC | Supplied for this page | JFKC | Original |

@@ -24,7 +24,13 @@ body,
 
 body {
   overflow-x: hidden;
-  background: #0a0604;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: var(--font-display);
+}
+
+#consult {
+  scroll-margin-top: 5.5rem;
 }
 
 @keyframes hero-rise {

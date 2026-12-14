@@ -35,20 +35,27 @@ const CtaSection = () => {
             immersive experiences, and technology.
           </p>
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
               href="tel:+919818238969"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-white/90 transition-colors hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap text-sm font-medium text-white/90 transition-colors hover:text-white"
             >
-              <Phone className="h-4 w-4" />
-              +91 9818238969
+              <Phone className="h-4 w-4 shrink-0" />
+              +91 98182 38969
             </a>
             <a
-              href="mailto:info@jfknowledge.com"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-white/90 transition-colors hover:text-white"
+              href="tel:+14254009246"
+              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap text-sm font-medium text-white/90 transition-colors hover:text-white"
             >
-              <Mail className="h-4 w-4" />
-              info@jfknowledge.com
+              <Phone className="h-4 w-4 shrink-0" />
+              +1 (425) 400-9246
+            </a>
+            <a
+              href="mailto:project.manager@jfknowledge.com"
+              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap text-sm font-medium text-white/90 transition-colors hover:text-white"
+            >
+              <Mail className="h-4 w-4 shrink-0" />
+              project.manager@jfknowledge.com
             </a>
           </div>
         </div>

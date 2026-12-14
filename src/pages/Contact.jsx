@@ -1,310 +1,156 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import Button from '../components/ui/Button';
+import ConfirmNote from '../components/ui/ConfirmNote';
+import LeadForm from '../components/ui/LeadForm';
+import { ADDRESS_IN, ADDRESS_US, EMAIL, PHONE_IN, PHONE_US } from '../data/site';
 import { seo } from '../data/seo';
+import { contactPageSchema } from '../data/schema';
+import { track } from '../lib/track';
 
-const contactDetails = [
+const offices = [
   {
-    label: 'Office',
-    value: 'GF-41, Omaxe Square, Jasola District Centre, New Delhi-25',
-    href: 'https://maps.google.com/?q=Omaxe+Square+Jasola+District+Centre+New+Delhi',
-    Icon: MapPin,
+    key: 'india',
+    kicker: 'India office',
+    title: ADDRESS_IN.label,
+    lines: ADDRESS_IN.lines,
+    phone: PHONE_IN,
+    phoneLabel: 'Phone & WhatsApp',
+    hours: null,
+    mapTitle: 'Map of the JFKC office in Jasola, New Delhi',
   },
   {
-    label: 'Telephone Number',
-    value: '+91 9818238969',
-    href: 'tel:+919818238969',
-    Icon: Phone,
-  },
-  {
-    label: 'Mail Address',
-    value: 'info@jfknowledge.com',
-    href: 'mailto:info@jfknowledge.com',
-    Icon: Mail,
+    key: 'usa',
+    kicker: 'USA office',
+    title: ADDRESS_US.label,
+    lines: ADDRESS_US.lines,
+    phone: PHONE_US,
+    phoneLabel: 'Phone (US / international)',
+    hours: ADDRESS_US.hours,
+    mapTitle: 'Map of the JFKC office at 600 1st Ave, Seattle',
   },
 ];
 
-const MAP_EMBED =
-  'https://maps.google.com/maps?q=Omaxe+Square,+Jasola+District+Centre,+New+Delhi-25&z=16&output=embed';
+const mapSrc = (query) => `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+const mapHref = (query) => `https://maps.google.com/?q=${encodeURIComponent(query)}`;
 
-const CONTACT_SCRIPT_URL = import.meta.env.VITE_CONTACT_SCRIPT_URL;
-
-const Contact = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null);
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-
-    if (!CONTACT_SCRIPT_URL) {
-      console.error('VITE_CONTACT_SCRIPT_URL is not configured.');
-      setSubmitStatus({
-        type: 'error',
-        message: 'The contact form is temporarily unavailable. Please contact us by phone or email.',
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      await fetch(CONTACT_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: new URLSearchParams({
-          name: String(formData.get('name') || ''),
-          phone: String(formData.get('phone') || ''),
-          email: String(formData.get('email') || ''),
-          message: String(formData.get('message') || ''),
-        }),
-      });
-
-      setSubmitStatus({
-        type: 'sent',
-        message:
-          'Submitted.',
-      });
-    } catch (error) {
-      console.error('Contact form submission failed:', error);
-      setSubmitStatus({
-        type: 'error',
-        message:
-          'Not submitted. Please try again or contact us by phone or email.',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-100 via-orange-50 to-slate-50 font-[family-name:var(--font-display)]">
-      <SEO {...seo.contact} />
-      <section className="relative overflow-hidden bg-[#0c1220] pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pb-24">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,0.2),transparent_55%)]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="mb-4 text-xs font-bold tracking-[0.22em] text-orange-400 uppercase">
-            Contact Us for Partnering
-          </p>
-          <h1 className="max-w-3xl text-4xl tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12]">
-            Contact <span className="text-orange-400">JF Knowledge Centre</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Whether you represent a corporate entity or an educational institution,
-            we&apos;re eager to collaborate with you.
-          </p>
+const Contact = () => (
+  <main className="bg-white">
+    <SEO {...seo.contact} jsonLd={contactPageSchema} />
+    <section className="bg-[#0A0A12] pt-24 pb-16 text-white sm:pt-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="text-xs text-white/70">
+          <Link to="/" className="hover:text-white">Home</Link> · Contact
+        </nav>
+        <p className="mt-5 text-xs font-bold tracking-[0.18em] text-[#FDBA74] uppercase">Contact us for partnering</p>
+        <h1 className="mt-3 max-w-3xl text-[2rem] leading-[1.15] font-medium sm:text-[2.7rem] lg:text-[3.125rem] lg:leading-[3.5625rem]">
+          Contact JF Knowledge Centre
+        </h1>
+        <p className="mt-4 max-w-2xl text-[1.03125rem] leading-7 text-white/80">
+          Whether you represent a company or an educational institution, we’re eager to work with you.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href="#consult" trackLabel="Send a message" trackSection="contact">Send a message →</Button>
+          <a href={`tel:${PHONE_IN.tel}`} className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-4 text-sm font-semibold" onClick={() => track('phone_click', { tel: PHONE_IN.tel, section: 'contact' })}>
+            Call India {PHONE_IN.display}
+          </a>
+          <a href={`tel:${PHONE_US.tel}`} className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-4 text-sm font-semibold" onClick={() => track('phone_click', { tel: PHONE_US.tel, section: 'contact' })}>
+            Call US {PHONE_US.display}
+          </a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="relative py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <div className="lg:col-span-5">
-            <h2 className="text-2xl tracking-tight text-slate-900 sm:text-3xl">
-              Let&apos;s build something together
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-[1.05rem]">
-              Explore how partnering with JF Knowledge Centre can enhance your training
-              programs or educational offerings. For custom e-learning solutions for your
-              organisation, let&apos;s work together to create tailored solutions that meet
-              your unique needs. Contact us to discuss potential collaborations and take
-              learning to new heights.
-            </p>
-
-            <ul className="mt-10 space-y-6">
-              {contactDetails.map(({ label, value, href, Icon }) => (
-                <li key={label} className="flex gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-500 text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold tracking-[0.16em] text-orange-500 uppercase">
-                      {label}
-                    </p>
-                    <a
-                      href={href}
-                      target={href.startsWith('http') ? '_blank' : undefined}
-                      rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                      className="mt-1 inline-flex min-h-[44px] items-center text-base font-medium text-slate-800 transition-colors hover:text-orange-600"
-                    >
-                      {value}
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-7">
-            <div className="rounded-[2rem] bg-gradient-to-br from-white via-orange-50/70 to-slate-100 p-5 shadow-lg ring-1 ring-orange-100/80 sm:p-7 lg:p-8">
-              <p className="text-xs font-bold tracking-[0.2em] text-orange-500 uppercase">
-                Send a message
+    <section className="py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 className="text-[1.7rem] font-semibold text-[#0A0A12] sm:text-[2.125rem]">Let’s build something together</h2>
+        <p className="mt-3 max-w-3xl text-[1.03125rem] leading-7">
+          Tell us how partnering with JFKC can improve your training or educational offering, and we’ll work with you on a tailored solution.
+        </p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {offices.map((office) => (
+            <article key={office.key} className="rounded-3xl border border-[#E2E8F0] p-5">
+              <p className="text-xs font-bold tracking-[0.16em] text-[#F97316] uppercase">{office.kicker}</p>
+              <h3 className="mt-2 text-lg font-semibold">{office.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#475569]">{office.lines}</p>
+              <p className="mt-3 text-sm">
+                {office.phoneLabel}:{' '}
+                <a href={`tel:${office.phone.tel}`} className="font-semibold" onClick={() => track('phone_click', { tel: office.phone.tel, section: 'contact' })}>
+                  {office.phone.display}
+                </a>
               </p>
-              <h3 className="mt-2 text-2xl tracking-tight text-slate-900">
-                Tell us about your project
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                Share a few details and we&apos;ll get back to you.
+              <p className="mt-1 text-sm">
+                <a href={`mailto:${EMAIL}`} className="font-semibold text-[#EA580C]" onClick={() => track('email_click', { section: 'contact' })}>{EMAIL}</a>
               </p>
-
-              <form
-                onSubmit={handleSubmit}
-                className="mt-5 space-y-5 rounded-2xl bg-white/80 p-5 ring-1 ring-orange-100 sm:p-6"
-              >
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="mb-2 block text-sm font-semibold text-slate-700"
-                  >
-                    Name <span className="text-orange-600">*</span>
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    placeholder="Enter your first name"
-                    required
-                    maxLength={200}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-phone"
-                    className="mb-2 block text-sm font-semibold text-slate-700"
-                  >
-                    Phone <span className="text-orange-600">*</span>
-                  </label>
-                  <input
-                    id="contact-phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder="+1 (555) 000-0000"
-                    required
-                    maxLength={50}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="mb-2 block text-sm font-semibold text-slate-700"
-                  >
-                    Email <span className="text-orange-600">*</span>
-                  </label>
-                  <div className="relative">
-                    <Mail
-                      className="pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
-                      aria-hidden="true"
-                    />
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder="your@email.com"
-                      required
-                      maxLength={254}
-                      className="w-full rounded-lg border border-slate-300 bg-white py-3 pr-3 pl-11 text-base text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="mb-2 block text-sm font-semibold text-slate-700"
-                  >
-                    Enter Your Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    placeholder="Enter your text"
-                    rows={4}
-                    maxLength={5000}
-                    className="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-3 text-base text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full rounded-lg bg-orange-500 px-4 py-3.5 text-base font-semibold text-white transition-colors hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {isSubmitting ? 'Sending…' : 'Submit'}
-                </button>
-
-                {submitStatus && (
-                  <p
-                    role={submitStatus.type === 'error' ? 'alert' : 'status'}
-                    aria-live="polite"
-                    className={`text-sm leading-relaxed ${
-                      submitStatus.type === 'error'
-                        ? 'text-red-700'
-                        : 'text-green-700'
-                    }`}
-                  >
-                    {submitStatus.message}
-                  </p>
-                )}
-              </form>
-            </div>
-          </div>
+              <p className="mt-2 text-sm text-[#475569]">
+                Hours: {office.hours || <ConfirmNote>[to confirm]</ConfirmNote>}
+              </p>
+            </article>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="relative pb-16 sm:pb-20 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-orange-500 uppercase">
-                Find us
-              </p>
-              <h2 className="mt-2 text-2xl tracking-tight text-slate-900 sm:text-3xl">
-                Our office on the map
-              </h2>
-            </div>
-            <a
-              href="https://maps.google.com/?q=Omaxe+Square+Jasola+District+Centre+New+Delhi"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700"
-            >
-              Open in Google Maps
-              <ArrowRight className="h-4 w-4" />
+    <section id="consult" className="scroll-mt-24 bg-[#FFF7ED] py-16">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
+        <div>
+          <h2 className="text-[1.7rem] font-semibold text-[#0A0A12] sm:text-[2.125rem]">Tell us about your project</h2>
+          <p className="mt-3 text-sm leading-6 text-[#475569]">
+            We reply within 24 hours. See our <Link to="/privacy" className="font-semibold text-[#EA580C]">Privacy Policy</Link>.
+          </p>
+          <div className="mt-4 flex flex-col gap-2">
+            <a href={`https://wa.me/${PHONE_IN.whatsapp}`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#16A34A] px-4 text-sm font-semibold text-white" onClick={() => track('whatsapp_click', { section: 'contact' })}>
+              WhatsApp {PHONE_IN.display}
+            </a>
+            <a href={`tel:${PHONE_US.tel}`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0A0A12] px-4 text-sm font-semibold text-white" onClick={() => track('phone_click', { tel: PHONE_US.tel, section: 'contact' })}>
+              Call {PHONE_US.display}
             </a>
           </div>
-
-          <div className="overflow-hidden rounded-[2rem] shadow-lg ring-1 ring-slate-200/80">
-            <iframe
-              title="JF Knowledge Centre — Omaxe Square, Jasola, New Delhi"
-              src={MAP_EMBED}
-              className="h-[320px] w-full border-0 sm:h-[420px] lg:h-[480px]"
-              width="100%"
-              height="480"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
         </div>
-      </section>
-    </main>
-  );
-};
+        <LeadForm
+          source="contact"
+          serviceName="eLearning / any service"
+          auditName="Free AI Audit for your organisation"
+          heading="Tell us about your project"
+          submitLabel="Book a free consultation"
+          showServiceList
+        />
+      </div>
+    </section>
+
+    <section className="py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 className="text-[1.7rem] font-semibold sm:text-[2.125rem]">Find us</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-[#475569]">Each office has its own map. The pin is a search for the street address.</p>
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {offices.map((office) => (
+            <article key={office.key} className="overflow-hidden rounded-3xl border border-[#E2E8F0]">
+              <iframe
+                title={office.mapTitle}
+                src={mapSrc(office.lines)}
+                className="h-56 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <div className="p-4">
+                <h3 className="font-semibold">{office.key === 'india' ? 'Visit our New Delhi office' : 'Visit our Seattle office'}</h3>
+                <p className="mt-1 text-sm text-[#475569]">{office.lines}</p>
+                <a
+                  href={mapHref(office.lines)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-sm font-semibold text-[#EA580C]"
+                  onClick={() => track('map_click', { office: office.key })}
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+);
 
 export default Contact;

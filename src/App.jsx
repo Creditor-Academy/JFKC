@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingContact from './components/ui/FloatingContact';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -22,17 +23,36 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, hash]);
+
+  return null;
+};
+
 export function AppShell() {
   return (
     <>
+      <ScrollToTop />
       <Navbar />
       <Suspense
         fallback={
-          <div className="min-h-[50vh]" role="status" aria-live="polite">
+          <div id="main" className="min-h-[50vh]" role="status" aria-live="polite">
             <span className="sr-only">Loading page</span>
           </div>
         }
       >
+        <div id="main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -53,8 +73,10 @@ export function AppShell() {
           <Route path="/learning-technology" element={<LearningTechnology />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </div>
       </Suspense>
       <Footer />
+      <FloatingContact />
     </>
   );
 }

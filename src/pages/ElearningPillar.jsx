@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { StockPhoto } from '../components/visuals/StockPhoto';
@@ -16,6 +17,11 @@ const SERVICES = [
     people: 'Live facilitators lead discussion and coaching. Designers decide where an avatar helps and where a person must present.',
     photo: 'tile-learn',
     alt: 'A young woman with headphones learning at a laptop',
+    video: {
+      id: '1XhOF9kFEsd_oqrpvFs4vGjfcyDg4uUGl',
+      title: 'Customer service onboarding',
+      line: 'A realistic AI presenter with lip-synced voice-over, motion graphics and knowledge checks.',
+    },
   },
   {
     title: 'Gamification modules',
@@ -23,6 +29,11 @@ const SERVICES = [
     people: 'Designers tune the mechanics to the behaviour the client wants to change and check every question.',
     photo: 'books-meeting',
     alt: 'Professionals reviewing papers and laptops around a meeting table',
+    video: {
+      id: '1Byn7Rj6sKny6PWPuFcyfcs1dHl1fmVg7',
+      title: 'Phishing',
+      line: 'A timed, scored game where learners spot phishing red flags in realistic emails.',
+    },
   },
   {
     title: 'Microlearning nuggets',
@@ -37,6 +48,11 @@ const SERVICES = [
     people: 'Subject experts make sure every choice and consequence reflects real workplace practice.',
     photo: 'work-staff',
     alt: 'A recruiter interviewing a candidate across a table',
+    video: {
+      id: '1X0KPYiHmvSOBUkRad3Yt4_-D0L9Ikr97',
+      title: 'Site safety',
+      line: 'Learners make on-the-floor safety decisions and see the consequences of each choice.',
+    },
   },
   {
     title: 'AR/VR segments',
@@ -51,6 +67,11 @@ const SERVICES = [
     people: 'Designers and illustrators polish visuals and pacing. The client signs off the script.',
     photo: 'hero-team',
     alt: 'A diverse team working together around laptops',
+    video: {
+      id: '1OZ9iv5dPc1uy8k222BdLu4xHzV_BQouS',
+      title: 'Data privacy',
+      line: 'A hand-drawn style explainer that turns policy into simple visual stories.',
+    },
   },
   {
     title: 'Full custom e-learning creation',
@@ -58,6 +79,11 @@ const SERVICES = [
     people: 'A human instructional designer owns the storyboard, quality and sign-off at every layer.',
     photo: 'band-team',
     alt: 'A diverse team collaborating around a wooden table',
+    video: {
+      id: '10oOpm_HXkef_d2FsZJMya8pJfLgDdJBc',
+      title: 'Leading with Data',
+      line: 'Hotspots, drag-and-drop, a live slider-driven chart, a branching conversation with a trust score, a timeline builder and a personalised results screen.',
+    },
   },
   {
     title: 'AI content studio and localisation',
@@ -68,6 +94,71 @@ const SERVICES = [
     position: '[&_img]:object-[30%_center]',
   },
 ];
+
+const videoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: SERVICES.filter((item) => item.video).map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'VideoObject',
+      name: item.video.title,
+      description: item.video.line,
+      embedUrl: `https://drive.google.com/file/d/${item.video.id}/preview`,
+      thumbnailUrl: `https://drive.google.com/thumbnail?id=${item.video.id}&sz=w1280`,
+    },
+  })),
+};
+
+function CardMedia({ item }) {
+  const [playing, setPlaying] = useState(false);
+  const [poster, setPoster] = useState(true);
+  if (!item.video) {
+    return (
+      <StockPhoto
+        name={item.photo}
+        alt={item.alt}
+        className={`aspect-[16/10] w-full shrink-0 rounded-none ${item.position || ''}`}
+        sizes="(min-width: 1024px) 30vw, 100vw"
+      />
+    );
+  }
+  return (
+    <div className="relative aspect-[16/10] w-full shrink-0 bg-[#0B0B0C]">
+      {playing ? (
+        <iframe
+          src={`https://drive.google.com/file/d/${item.video.id}/preview`}
+          title={item.video.title}
+          allow="autoplay; fullscreen"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      ) : (
+        <button
+          type="button"
+          className="absolute inset-0 flex items-center justify-center"
+          aria-label={`Play ${item.video.title}`}
+          onClick={() => setPlaying(true)}
+        >
+          {poster ? (
+            <img
+              src={`https://drive.google.com/thumbnail?id=${item.video.id}&sz=w1280`}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              onError={() => setPoster(false)}
+            />
+          ) : null}
+          <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
 
 const STEPS = [
   { title: 'Discovery', text: 'We start from the brief and the learning need, not a blank page.' },
@@ -113,6 +204,7 @@ export default function ElearningPillar() {
         description="Learning built by people and accelerated by AI. JFKC’s 15–20 instructional designers set the goals and sign off every course."
         path="/elearning-digital-innovation"
         breadcrumbLabel="E-learning"
+        jsonLd={videoLd}
       />
 
       <section className="bg-[#0B0B0C]">
@@ -133,10 +225,11 @@ export default function ElearningPillar() {
         <p className="mt-3 max-w-2xl text-white/60">AI handles drafting, variants and production volume. Specialists set the goals and sign off the work.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((item) => (
-            <article key={item.title} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
-              <StockPhoto name={item.photo} alt={item.alt} className={`aspect-[16/10] w-full shrink-0 rounded-none ${item.position || ''}`} sizes="(min-width: 1024px) 30vw, 100vw" />
+            <article key={item.title} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
+              <CardMedia item={item} />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
+                {item.video ? <p className="mt-2 text-sm font-semibold text-[#F97316]">Watch a 1-minute sample</p> : null}
                 <p className="mt-2 text-sm leading-relaxed text-white/70">{item.body}</p>
                 <p className="mt-3 text-sm leading-relaxed text-white/50">{item.people}</p>
               </div>

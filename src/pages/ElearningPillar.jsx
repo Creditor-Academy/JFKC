@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { SITE_ORIGIN } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 
 const SERVICES = [
@@ -18,9 +19,10 @@ const SERVICES = [
     photo: 'tile-learn',
     alt: 'A young woman with headphones learning at a laptop',
     video: {
-      id: '1XhOF9kFEsd_oqrpvFs4vGjfcyDg4uUGl',
       title: 'Customer service onboarding',
       line: 'A realistic AI presenter with lip-synced voice-over, motion graphics and knowledge checks.',
+      src: '/videos/elearning/ai-avatar-onboarding.mp4',
+      poster: '/videos/elearning/ai-avatar-onboarding.jpg',
     },
   },
   {
@@ -30,9 +32,10 @@ const SERVICES = [
     photo: 'books-meeting',
     alt: 'Professionals reviewing papers and laptops around a meeting table',
     video: {
-      id: '1Byn7Rj6sKny6PWPuFcyfcs1dHl1fmVg7',
       title: 'Phishing',
       line: 'A timed, scored game where learners spot phishing red flags in realistic emails.',
+      src: '/videos/elearning/phishing-game.mp4',
+      poster: '/videos/elearning/phishing-game.jpg',
     },
   },
   {
@@ -49,9 +52,10 @@ const SERVICES = [
     photo: 'work-staff',
     alt: 'A recruiter interviewing a candidate across a table',
     video: {
-      id: '1X0KPYiHmvSOBUkRad3Yt4_-D0L9Ikr97',
       title: 'Site safety',
       line: 'Learners make on-the-floor safety decisions and see the consequences of each choice.',
+      src: '/videos/elearning/site-safety.mp4',
+      poster: '/videos/elearning/site-safety.jpg',
     },
   },
   {
@@ -68,9 +72,10 @@ const SERVICES = [
     photo: 'hero-team',
     alt: 'A diverse team working together around laptops',
     video: {
-      id: '1OZ9iv5dPc1uy8k222BdLu4xHzV_BQouS',
       title: 'Data privacy',
       line: 'A hand-drawn style explainer that turns policy into simple visual stories.',
+      src: '/videos/elearning/whiteboard-data-privacy.mp4',
+      poster: '/videos/elearning/whiteboard-data-privacy.jpg',
     },
   },
   {
@@ -80,9 +85,10 @@ const SERVICES = [
     photo: 'band-team',
     alt: 'A diverse team collaborating around a wooden table',
     video: {
-      id: '10oOpm_HXkef_d2FsZJMya8pJfLgDdJBc',
       title: 'Leading with Data',
       line: 'Hotspots, drag-and-drop, a live slider-driven chart, a branching conversation with a trust score, a timeline builder and a personalised results screen.',
+      src: '/videos/elearning/leading-with-data.mp4',
+      poster: '/videos/elearning/leading-with-data.jpg',
     },
   },
   {
@@ -105,15 +111,15 @@ const videoLd = {
       '@type': 'VideoObject',
       name: item.video.title,
       description: item.video.line,
-      embedUrl: `https://drive.google.com/file/d/${item.video.id}/preview`,
-      thumbnailUrl: `https://drive.google.com/thumbnail?id=${item.video.id}&sz=w1280`,
+      contentUrl: `${SITE_ORIGIN}${item.video.src}`,
+      thumbnailUrl: `${SITE_ORIGIN}${item.video.poster}`,
     },
   })),
 };
 
 function CardMedia({ item }) {
-  const [playing, setPlaying] = useState(false);
-  const [poster, setPoster] = useState(true);
+  const videoRef = useRef(null);
+  const [started, setStarted] = useState(false);
   if (!item.video) {
     return (
       <StockPhoto
@@ -124,32 +130,34 @@ function CardMedia({ item }) {
       />
     );
   }
+  const start = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.controls = true;
+    setStarted(true);
+    el.play();
+  };
   return (
     <div className="relative aspect-[16/10] w-full shrink-0 bg-[#0B0B0C]">
-      {playing ? (
-        <iframe
-          src={`https://drive.google.com/file/d/${item.video.id}/preview`}
-          title={item.video.title}
-          allow="autoplay; fullscreen"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full border-0"
-        />
-      ) : (
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        poster={item.video.poster}
+        preload="none"
+        playsInline
+        controls={started}
+        aria-label={item.video.title}
+      >
+        <source src={item.video.src} type="video/mp4" />
+      </video>
+      {started ? null : (
         <button
           type="button"
           className="absolute inset-0 flex items-center justify-center"
           aria-label={`Play ${item.video.title}`}
-          onClick={() => setPlaying(true)}
+          onClick={start}
         >
-          {poster ? (
-            <img
-              src={`https://drive.google.com/thumbnail?id=${item.video.id}&sz=w1280`}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-              onError={() => setPoster(false)}
-            />
-          ) : null}
-          <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
             <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">
               <path d="M8 5v14l11-7z" />
             </svg>

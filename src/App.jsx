@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { ActionDock } from './components/site/ActionDock';
@@ -11,14 +11,8 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
 const IndustryDetail = lazy(() => import('./pages/IndustryDetail'));
 const Services = lazy(() => import('./pages/Services'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
-const Products = lazy(() => import('./pages/Products'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogDetail = lazy(() => import('./pages/BlogDetail'));
-const TrainingModules = lazy(() => import('./pages/TrainingModules'));
-const TrainingDelivery = lazy(() => import('./pages/TrainingDelivery'));
-const ImmersiveLearning = lazy(() => import('./pages/ImmersiveLearning'));
-const LearningTechnology = lazy(() => import('./pages/LearningTechnology'));
 const Career = lazy(() => import('./pages/Career'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -29,6 +23,41 @@ const ElearningPillar = lazy(() => import('./pages/ElearningPillar'));
 const BookkeepingPillar = lazy(() => import('./pages/BookkeepingPillar'));
 const StaffingPillar = lazy(() => import('./pages/StaffingPillar'));
 const MarketingPillar = lazy(() => import('./pages/MarketingPillar'));
+
+const E = '/elearning-digital-innovation';
+const BOOKS = '/bookkeeping-accounting-cpa';
+const STAFF = '/staff-augmentation-payroll';
+const BRAND = '/digital-marketing-web-brand';
+
+const PAGE_REDIRECTS = {
+  '/products': E,
+  '/training-modules': E,
+  '/training-delivery': E,
+  '/immersive-learning': E,
+  '/learning-technology': E,
+};
+
+const SERVICE_REDIRECTS = {
+  'content-design': E,
+  'data-translation-localization': E,
+  'elearning-digital-innovation': E,
+  'it-assets-amc': '/',
+  'cpa-bookkeeping': BOOKS,
+  'recruitment-staffing': STAFF,
+  'digital-marketing': BRAND,
+};
+
+function RedirectTo({ to }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${to}${search}${hash}`} replace />;
+}
+
+function ServiceRedirect() {
+  const { slug } = useParams();
+  const to = SERVICE_REDIRECTS[slug];
+  if (!to) return <NotFound />;
+  return <RedirectTo to={to} />;
+}
 
 export function AppShell() {
   return (
@@ -56,14 +85,13 @@ export function AppShell() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/portfolio/:slug" element={<IndustryDetail />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServiceDetail />} />
-          <Route path="/products" element={<Products />} />
+          <Route path="/services/:slug" element={<ServiceRedirect />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogDetail />} />
-          <Route path="/training-modules" element={<TrainingModules />} />
-          <Route path="/training-delivery" element={<TrainingDelivery />} />
-          <Route path="/immersive-learning" element={<ImmersiveLearning />} />
-          <Route path="/learning-technology" element={<LearningTechnology />} />
+          {Object.entries(PAGE_REDIRECTS).map(([from, to]) => (
+            <Route key={from} path={from} element={<RedirectTo to={to} />} />
+          ))}
+          <Route path="/product_detail/*" element={<RedirectTo to={E} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

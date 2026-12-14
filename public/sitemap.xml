@@ -1,29 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
- <url>
-    <loc>https://jfknowledge.com/immersive-learning</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jfknowledge.com/learning-technology</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jfknowledge.com/training-delivery</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jfknowledge.com/training-modules</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
 
   <url>
     <loc>https://jfknowledge.com/</loc>
@@ -74,31 +50,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jfknowledge.com/services/content-design</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jfknowledge.com/staff-augmentation-payroll</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jfknowledge.com/services/it-assets-amc</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://jfknowledge.com/bookkeeping-accounting-cpa</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jfknowledge.com/services/data-translation-localization</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -114,12 +72,6 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://jfknowledge.com/products</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jfknowledge.com/portfolio</loc>

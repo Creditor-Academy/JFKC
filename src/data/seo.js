@@ -55,14 +55,6 @@ export const seo = {
       'JF Knowledge Centre services, business services, e-learning services, CPA bookkeeping, recruitment, IT asset management, digital marketing',
     path: '/services',
   },
-  products: {
-    title: 'Athena LMS & AI Learning Products | JF Knowledge Centre',
-    description:
-      'Explore Athena LMS products from JF Knowledge Centre: an LMS with AI course creation, virtual studio, eBooks and a website builder in one platform.',
-    keywords:
-      'Athena Learning Products, digital learning products, microlearning, e-learning content libraries, gamification, VR training',
-    path: '/products',
-  },
   portfolio: {
     title: 'E-learning Portfolio | JF Knowledge Centre',
     description:
@@ -79,38 +71,6 @@ export const seo = {
       'JF Knowledge Centre blog, learning design articles, digital learning insights, corporate training blog, e-learning journal',
     path: '/blog',
   },
-  'training-modules': {
-    title: 'Compliance, Leadership & Onboarding Modules | JFKC',
-    description:
-      'Ready and custom training modules for compliance, leadership, onboarding, soft skills and storytelling, built for corporate learners.',
-    keywords:
-      'training modules, onboarding training, leadership programs, compliance training, soft skills modules, DEI learning',
-    path: '/training-modules',
-  },
-  'training-delivery': {
-    title: 'Training Delivery Services | VILT, ILT & Blended | JFKC',
-    description:
-      'Training delivery services for virtual instructor-led, classroom and blended programmes, run by JF Knowledge Centre for corporate teams.',
-    keywords:
-      'training delivery, interactive videos, micro-learning, online courses, blended learning, VILT training',
-    path: '/training-delivery',
-  },
-  'immersive-learning': {
-    title: 'Immersive Learning Solutions | Gamification & VR | JFKC',
-    description:
-      'Immersive learning solutions using gamification, branching scenarios, video-based and VR training to build real skills, not just knowledge.',
-    keywords:
-      'immersive learning, gamification, scenario-based learning, VR simulations, AR learning, custom learning games',
-    path: '/immersive-learning',
-  },
-  'learning-technology': {
-    title: 'LMS & Learning Tech Solutions | JF Knowledge Centre',
-    description:
-      'Learning technology solutions: LMS for corporate training, LXP, learning portals and integrations, including custom LMS development.',
-    keywords:
-      'learning technology, LMS platform, LXP expertise, learning portal, authoring tools, interactive video framework',
-    path: '/learning-technology',
-  },
   ai: {
     title: 'AI at JFKC | Powered by Grok Bot',
     description:
@@ -118,69 +78,6 @@ export const seo = {
     keywords: 'JFKC AI, Grok Bot, AI adoption, AI teammates',
     path: '/ai',
   },
-};
-
-export const getServiceSeo = (slug) => {
-  const map = {
-    'content-design': {
-      title: 'Instructional Design | ILT, VILT & eLearning | JFKC',
-      description:
-        'Instructional design services for ILT, VILT and eLearning. JF Knowledge Centre turns your subject matter into courses people finish and apply.',
-      keywords:
-        'e-learning content design, instructional design services, custom e-learning development, interactive learning content, multimedia learning',
-      path: '/services/content-design',
-    },
-    'recruitment-staffing': {
-      title: 'Staff Augmentation & Payroll | JFKC',
-      description:
-        'Recruitment, staffing and staff augmentation support from JF Knowledge Centre to help you hire the right talent at the right time.',
-      keywords:
-        'recruitment services, staffing solutions, staff augmentation, talent acquisition, workforce solutions, recruitment support',
-      path: '/staff-augmentation-payroll',
-    },
-    'it-assets-amc': {
-      title: 'IT AMC & IT Asset Management | JF Knowledge Centre',
-      description:
-        'IT annual maintenance and asset management services from JF Knowledge Centre covering laptops, hardware and web support.',
-      keywords:
-        'IT asset management, IT AMC services, annual maintenance contract, IT infrastructure support, technology asset management',
-      path: '/services/it-assets-amc',
-    },
-    'cpa-bookkeeping': {
-      title: 'Bookkeeping, Accounting & CPA Services | JFKC',
-      description:
-        'For businesses and accounting firms. JFKC’s 20–25 accounting and CPA professionals review every entry. AI reads documents and drafts reports.',
-      keywords:
-        'CPA bookkeeping services, AI bookkeeping, outsourced bookkeeping, accounting services, financial reporting, bookkeeping automation',
-      path: '/bookkeeping-accounting-cpa',
-    },
-    'data-translation-localization': {
-      title: 'eLearning Translation & Localization | JFKC',
-      description:
-        'eLearning translation and localization services that adapt courses, voice-overs and on-screen text for global learners, plus data annotation support.',
-      keywords:
-        'data translation services, content localization, translation services, multilingual content, global localization, international content',
-      path: '/services/data-translation-localization',
-    },
-    'digital-marketing': {
-      title: 'Digital Marketing, Website & Brand Building | JFKC',
-      description:
-        'A brand, a site, and a growth engine built by strategists, designers, and writers, with AI speeding up content, testing, and lead handling.',
-      keywords:
-        'digital marketing services, SEO services, content marketing, online marketing, digital strategy, business visibility',
-      path: '/digital-marketing-web-brand',
-    },
-    'elearning-digital-innovation': {
-      title: 'E-learning, Digital Innovation & Content Creation | JFKC',
-      description:
-        'Learning built by people and accelerated by AI. JFKC’s 15–20 instructional designers set the goals and sign off every course.',
-      keywords:
-        'e-learning solutions, digital learning innovation, LMS solutions, corporate e-learning, learning technology, digital training',
-      path: '/elearning-digital-innovation',
-    },
-  };
-
-  return map[slug] || seo.services;
 };
 
 export const getIndustrySeo = (slug) => {

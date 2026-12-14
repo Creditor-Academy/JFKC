@@ -27,28 +27,28 @@
       "title": "Content and Design",
       "questions": ["instructional design", "content design services", "what is content and design", "do you storyboard courses", "curriculum design", "learning content design"],
       "answer": "Content & Design is instructional design for ILT, VILT, eLearning, and blended programmes, from needs analysis through storyboarding and delivery.",
-      "links": [{ "label": "Content & Design", "to": "/services/content-design" }]
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "content-ilt-vilt",
       "title": "ILT and VILT design",
       "questions": ["do you design ilt and vilt content", "instructor led training materials", "facilitator guides", "classroom and virtual training design", "immersive ilt"],
       "answer": "Yes. Content & Design includes instructor-led training, immersive ILT, and virtual instructor-led programmes, with facilitator guides and participant materials.",
-      "links": [{ "label": "Content & Design", "to": "/services/content-design" }, { "label": "Training Delivery", "to": "/training-delivery" }]
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }, { "label": "Training Delivery", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "content-existing",
       "title": "Existing content",
       "questions": ["we already have content can you work with it", "redesign our old courses", "migrate legacy courses", "update existing training material"],
       "answer": "Yes. JFKC can redesign existing material and migrate legacy courses to current formats.",
-      "links": [{ "label": "Content & Design", "to": "/services/content-design" }]
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "lms-ready",
       "title": "LMS compatibility",
       "questions": ["will courses run in our lms", "are you scorm ready", "xapi packages", "lms ready content", "mobile friendly courses"],
       "answer": "Yes. Courses are mobile-friendly and LMS-ready, and can be packaged as SCORM or xAPI for the LMS you already use.",
-      "links": [{ "label": "Learning Technology", "to": "/learning-technology" }]
+      "links": [{ "label": "Learning Technology", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "elearning",
@@ -76,14 +76,14 @@
       "title": "IT assets and AMC",
       "questions": ["it amc", "hardware maintenance contract", "it asset management", "laptop support", "device provisioning", "annual maintenance"],
       "answer": "IT Assets & AMC covers hardware maintenance for laptops, desktops, servers, printers, and networking, plus device provisioning, software support, website maintenance, preventive maintenance, and a helpdesk.",
-      "links": [{ "label": "IT Assets & AMC", "to": "/services/it-assets-amc" }]
+      "links": [{ "label": "IT Assets & AMC", "to": "/" }]
     },
     {
       "id": "it-websites",
       "title": "Website maintenance",
       "questions": ["do you maintain websites", "website technical support", "site upkeep"],
       "answer": "Yes. Website maintenance and technical support are part of the IT asset services.",
-      "links": [{ "label": "IT Assets & AMC", "to": "/services/it-assets-amc" }]
+      "links": [{ "label": "IT Assets & AMC", "to": "/" }]
     },
     {
       "id": "bookkeeping",
@@ -111,14 +111,14 @@
       "title": "Translation and localization",
       "questions": ["translation and localization", "do you localize courses", "voice over in another language", "data annotation", "adapt content for another market"],
       "answer": "Translation & Localization covers course localization, voice-over and on-screen text, data annotation for AI projects, and a quality review. Localization adapts examples and tone, not only the words.",
-      "links": [{ "label": "Translation & Localization", "to": "/services/data-translation-localization" }]
+      "links": [{ "label": "Translation & Localization", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "translation-languages",
       "title": "Languages",
       "questions": ["which languages do you cover", "how many languages", "can you translate into my language", "language pairs", "do you speak other languages"],
       "answer": "Translation into multiple languages, ask us about yours.",
-      "links": [{ "label": "Translation & Localization", "to": "/services/data-translation-localization" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
+      "links": [{ "label": "Translation & Localization", "to": "/elearning-digital-innovation" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
     },
     {
       "id": "marketing",
@@ -139,42 +139,42 @@
       "title": "Immersive learning",
       "questions": ["immersive learning", "gamification", "branching scenarios", "vr simulations", "scenario based learning", "ar training"],
       "answer": "Immersive Learning includes gamification, scenarios, branching stories, video, and VR or AR practice, built so people can apply a skill.",
-      "links": [{ "label": "Immersive Learning", "to": "/immersive-learning" }]
+      "links": [{ "label": "Immersive Learning", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "learning-tech",
       "title": "Learning technology",
       "questions": ["learning technology", "lxp expertise", "learning portals", "interactive video framework", "migrate old elearning", "authoring tools"],
       "answer": "Learning Technology covers LMS and LXP work, learning portals, interactive video, authoring tools, and moving legacy courses onto current tools. Athena is JFKC's own learning platform.",
-      "links": [{ "label": "Learning Technology", "to": "/learning-technology" }]
+      "links": [{ "label": "Learning Technology", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "athena-lms",
       "title": "Athena LMS",
       "questions": ["what is athena lms", "do you have your own lms", "athena platform", "visit athena", "ai powered lms"],
       "answer": "Yes. Athena is JFKC's AI-powered LMS for delivering courses, tracking progress, and managing training at scale. It does not replace a client's LMS unless you choose it.",
-      "links": [{ "label": "Products", "to": "/products" }, { "label": "Visit Athena LMS", "href": "https://lmsathena.com/" }]
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }, { "label": "Visit Athena LMS", "href": "https://lmsathena.com/" }]
     },
     {
       "id": "training-delivery",
       "title": "Training delivery",
       "questions": ["training delivery", "what is vilt", "virtual classroom delivery", "blended learning delivery", "ilt delivery", "how do you deliver training"],
       "answer": "Training Delivery covers virtual classrooms, in-person sessions, online courses, mobile learning, micro-learning, and blended programmes.",
-      "links": [{ "label": "Training Delivery", "to": "/training-delivery" }]
+      "links": [{ "label": "Training Delivery", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "training-modules",
       "title": "Training modules",
       "questions": ["training modules", "compliance module", "onboarding module", "leadership training module", "soft skills modules", "dei training"],
       "answer": "Training Modules include induction and onboarding, leadership, compliance, storytelling, product training, soft skills, diversity equity and inclusion, and authoring tools such as Storyline, Captivate, Camtasia, and Lectora.",
-      "links": [{ "label": "Training Modules", "to": "/training-modules" }]
+      "links": [{ "label": "Training Modules", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "products",
       "title": "Products",
       "questions": ["what products do you have", "athena products", "your software", "product suite", "list the products"],
       "answer": "The product suite is Athena LMS, AI ebook Athena, WebStudio, Virtual Studio, AI Course Creator, and an AI Chatbot product that is marked coming soon. The clips on the Products page are JFKC samples, not a recording of your account.",
-      "links": [{ "label": "Products", "to": "/products" }]
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "product-ebook",
@@ -209,7 +209,7 @@
       "title": "AI Chatbot product",
       "questions": ["is the ai chatbot product available", "video agents chatbot", "athena chatbot coming soon"],
       "answer": "The AI Chatbot product on the Products page is marked coming soon. It is a product for human-like AI video agents. This website helper is separate and only answers from published pages.",
-      "links": [{ "label": "Products", "to": "/products" }]
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "portfolio-samples",
@@ -321,7 +321,7 @@
       "title": "On-site support",
       "questions": ["do you support on site", "on site or remote", "can you come to our office", "which cities do you cover", "remote it support"],
       "answer": "On-site and remote support available, ask us about your location.",
-      "links": [{ "label": "IT Assets & AMC", "to": "/services/it-assets-amc" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
+      "links": [{ "label": "IT Assets & AMC", "to": "/" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
     },
     {
       "id": "consultation",
@@ -384,7 +384,7 @@
       "title": "Subject experts",
       "questions": ["do subject matter experts review content", "sme validation", "who checks accuracy"],
       "answer": "Learning projects include SME validation so accuracy is checked by experts before design and delivery.",
-      "links": [{ "label": "Content & Design", "to": "/services/content-design" }]
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "microlearning",
@@ -398,14 +398,14 @@
       "title": "Blended learning",
       "questions": ["blended learning", "classroom plus digital", "mix of ilt and elearning"],
       "answer": "Blended programmes combine classroom and digital learning. Training Delivery also covers blended programmes.",
-      "links": [{ "label": "Training Delivery", "to": "/training-delivery" }]
+      "links": [{ "label": "Training Delivery", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "authoring",
       "title": "Authoring tools",
       "questions": ["storyline training", "articulate storyline", "adobe captivate", "camtasia", "lectora"],
       "answer": "Training Modules include a hands-on introduction to Articulate Storyline, Adobe Captivate, Camtasia, and Lectora. Learning Technology also covers authoring-tool guidance.",
-      "links": [{ "label": "Training Modules", "to": "/training-modules" }]
+      "links": [{ "label": "Training Modules", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "not-a-case-study",
@@ -461,7 +461,7 @@
       "title": "WebStudio versus courses",
       "questions": ["can you build our website and our courses", "website and elearning", "webstudio and lms together"],
       "answer": "WebStudio is the website builder in the Athena suite. Courses are built as eLearning and can run in your LMS or in Athena. They are separate products on the Products page.",
-      "links": [{ "label": "Products", "to": "/products" }]
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }]
     }
   ]
 }

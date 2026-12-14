@@ -1,11 +1,9 @@
-import { services } from '../data/services';
-import { offices, serviceNavLabel, serviceOrder } from '../data/site';
+import { contactServiceLabels, offices } from '../data/site';
 import SEO from '../components/SEO';
 import { LeadForm } from '../components/site/Blocks';
 import { DarkHero } from '../components/site/DarkPage';
 
-const ordered = serviceOrder.map((slug) => services.find((item) => item.slug === slug)).filter(Boolean);
-const formOptions = [...ordered.map((item) => serviceNavLabel(item)), 'Free AI audit for your organization', 'Careers'];
+const formOptions = [...contactServiceLabels, 'Free AI audit for your organization', 'Careers'];
 
 export default function Contact() {
   return (

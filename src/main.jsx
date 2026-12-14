@@ -14,16 +14,24 @@ const preloadRoute = () => {
   if (path === '/privacy') return import('./pages/Privacy.jsx')
   if (path === '/terms') return import('./pages/Terms.jsx')
   if (path === '/services') return import('./pages/Services.jsx')
-  if (path.startsWith('/services/')) return import('./pages/ServiceDetail.jsx')
-  if (path === '/products') return import('./pages/Products.jsx')
+  if (path.startsWith('/services/')) {
+    const slug = path.slice('/services/'.length)
+    if (slug === 'it-assets-amc') return import('./pages/Home.jsx')
+    if (slug === 'cpa-bookkeeping') return import('./pages/BookkeepingPillar.jsx')
+    if (slug === 'recruitment-staffing') return import('./pages/StaffingPillar.jsx')
+    if (slug === 'digital-marketing') return import('./pages/MarketingPillar.jsx')
+    if (slug === 'content-design' || slug === 'data-translation-localization' || slug === 'elearning-digital-innovation') {
+      return import('./pages/ElearningPillar.jsx')
+    }
+    return import('./pages/NotFound.jsx')
+  }
+  if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/')) {
+    return import('./pages/ElearningPillar.jsx')
+  }
   if (path === '/portfolio') return import('./pages/Portfolio.jsx')
   if (path.startsWith('/portfolio/')) return import('./pages/IndustryDetail.jsx')
   if (path === '/blog') return import('./pages/Blog.jsx')
   if (path.startsWith('/blog/')) return import('./pages/BlogDetail.jsx')
-  if (path === '/training-modules') return import('./pages/TrainingModules.jsx')
-  if (path === '/training-delivery') return import('./pages/TrainingDelivery.jsx')
-  if (path === '/immersive-learning') return import('./pages/ImmersiveLearning.jsx')
-  if (path === '/learning-technology') return import('./pages/LearningTechnology.jsx')
   return import('./pages/NotFound.jsx')
 }
 

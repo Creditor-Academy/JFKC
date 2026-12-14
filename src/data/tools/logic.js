@@ -242,11 +242,11 @@ const PLAN_RULES = [
   { test: /book|account|cpa|invoice|reconcil|finance|ledger/, name: 'Bookkeeping, Accounting & CPA Services', to: '/bookkeeping-accounting-cpa', why: 'Accounting-firm bookkeeping and CPA services, with AI-assisted capture and a Chartered Accountant review.' },
   { test: /hire|recruit|staff|talent|role|candidate|payroll|augment/, name: 'Staff Augmentation & Payroll', to: '/staff-augmentation-payroll', why: 'AI-assisted staff augmentation and payroll to scale a team and control costs.' },
   { test: /seo|marketing|campaign|search|social|website|web site|brand|copywrit/, name: 'Digital Marketing, Website Creation & Brand Building', to: '/digital-marketing-web-brand', why: 'Websites, digital marketing, and brand building. Rankings are not guaranteed.' },
-  { test: /translat|locali|language|voice-?over|subtitle/, name: 'Translation & Localization', to: '/services/data-translation-localization', why: 'Multiple languages. Ask us about yours. Scope covers courses, on-screen text, and voice-over when needed.' },
-  { test: /laptop|amc|hardware|asset|helpdesk|server/, name: 'IT Assets & AMC', to: '/services/it-assets-amc', why: 'Hardware, software, websites, and a helpdesk. On-site and remote, depending on location.' },
-  { test: /lms|scorm|xapi|portal|athena/, name: 'Learning Technology', to: '/learning-technology', why: 'LMS or LXP fit, including SCORM or xAPI, or Athena if you need a platform.' },
-  { test: /game|vr|scenario|immersive|branch/, name: 'Immersive Learning', to: '/immersive-learning', why: 'Scenarios, games, or branching practice when the skill has to be applied.' },
-  { test: /compliance|onboard|leadership|module|soft skill/, name: 'Training Modules', to: '/training-modules', why: 'A module theme such as onboarding, compliance, or leadership.' },
+  { test: /translat|locali|language|voice-?over|subtitle/, name: 'E-learning, Digital Innovation & Content Creation', to: '/elearning-digital-innovation', why: 'Course localization sits with e-learning. Ask which languages you need. Scope covers courses, on-screen text, and voice-over when needed.' },
+  { test: /laptop|amc|hardware|asset|helpdesk|server/, name: 'JF Knowledge Centre', to: '/', why: 'Hardware and annual maintenance are not one of the four pillars. Start from the homepage and tell us what you need.' },
+  { test: /lms|scorm|xapi|portal|athena/, name: 'E-learning, Digital Innovation & Content Creation', to: '/elearning-digital-innovation', why: 'LMS fit, including SCORM or xAPI, is part of e-learning. Athena is a choice, not a requirement.' },
+  { test: /game|vr|scenario|immersive|branch/, name: 'E-learning, Digital Innovation & Content Creation', to: '/elearning-digital-innovation', why: 'Scenarios, games, or branching practice when the skill has to be applied.' },
+  { test: /compliance|onboard|leadership|module|soft skill/, name: 'E-learning, Digital Innovation & Content Creation', to: '/elearning-digital-innovation', why: 'A module theme such as onboarding, compliance, or leadership.' },
   { test: /course|lesson|training/, name: 'E-learning, Digital Innovation & Content Creation', to: '/elearning-digital-innovation', why: 'Instructional design for ILT, VILT, eLearning, or a blend.' },
 ];
 

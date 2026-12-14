@@ -25,13 +25,6 @@ export const offices = {
 
 export const linkedIn = 'https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/';
 
-export const solutionsNav = [
-  { label: 'Immersive Learning', to: '/immersive-learning' },
-  { label: 'Learning Technology', to: '/learning-technology' },
-  { label: 'Training Delivery', to: '/training-delivery' },
-  { label: 'Training Modules', to: '/training-modules' },
-];
-
 export const serviceOrder = [
   'elearning-digital-innovation',
   'cpa-bookkeeping',
@@ -46,4 +39,4 @@ const pillarLabels = {
   'digital-marketing': 'Digital Marketing, Website Creation & Brand Building',
 };
 
-export const serviceNavLabel = (service) => pillarLabels[service.slug] || service.name;
+export const contactServiceLabels = serviceOrder.map((slug) => pillarLabels[slug]);

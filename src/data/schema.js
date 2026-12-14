@@ -92,13 +92,8 @@ const CRUMB_LABELS = {
   '/privacy': 'Privacy Policy',
   '/terms': 'Terms and Conditions',
   '/services': 'Services',
-  '/products': 'Products',
   '/portfolio': 'Portfolio',
   '/blog': 'Blog',
-  '/training-modules': 'Training Modules',
-  '/training-delivery': 'Training Delivery',
-  '/immersive-learning': 'Immersive Learning',
-  '/learning-technology': 'Learning Technology',
 };
 
 const humanize = (segment) =>

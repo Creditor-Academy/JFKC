@@ -95,30 +95,12 @@ const LEAD_TILES = [
 ];
 
 const STAGES = [
-  {
-    title: 'Landing page & forms',
-    caption: 'Visitors land on a page and send a form.',
-  },
-  {
-    title: 'CRM',
-    caption: 'Leads land in a pipeline such as WonderEngine or HubSpot.',
-  },
-  {
-    title: 'AI lead scoring',
-    caption: 'AI scores every lead on fit and intent; a strategist reviews hot leads the same day.',
-  },
-  {
-    title: 'Nurture',
-    caption: 'Email, SMS, and retargeting keep warm leads moving.',
-  },
-  {
-    title: 'Sales call booked',
-    caption: 'A person books the sales call.',
-  },
-  {
-    title: 'Customer',
-    caption: 'Won work becomes a customer.',
-  },
+  { n: '01', icon: 'form', title: 'Landing page & forms', pills: ['Form', 'Page'], caption: 'Visitors land on a page and send a form.' },
+  { n: '02', icon: 'crm', title: 'CRM', pills: ['New', 'Qualified', 'Won'], caption: 'Leads land in a pipeline such as WonderEngine or HubSpot.' },
+  { n: '03', icon: 'score', title: 'AI lead scoring', pills: ['Hot', 'Warm', 'Cold'], caption: 'AI scores every lead on fit and intent; a strategist reviews hot leads the same day.' },
+  { n: '04', icon: 'mail', title: 'Nurture', pills: ['Email', 'SMS', 'Retargeting'], caption: 'Email, SMS, and retargeting keep warm leads moving.' },
+  { n: '05', icon: 'cal', title: 'Sales call booked', pills: ['Booked'], caption: 'A person books the sales call.' },
+  { n: '06', icon: 'trophy', title: 'Customer', pills: ['Won'], caption: 'Won work becomes a customer.' },
 ];
 
 const STEPS = [
@@ -147,49 +129,52 @@ const FLOW_CSS = `
 .logo-chip { width: 28px; height: 28px; border-radius: 8px; background: #fff; display: grid; place-items: center; flex: none; }
 .logo-chip svg { width: 16px; height: 16px; }
 .logo-chip.is-mail { background: #241C15; }
-.lead-tiles { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
-.lead-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
-.lead-tile .box { width: 68px; height: 68px; border-radius: 16px; background: #fff; display: grid; place-items: center; }
-.lead-tile .box.is-mail { background: #241C15; }
-.lead-tile .box svg { width: 40px; height: 40px; }
+.lead-panel { border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: #111; padding: 22px 20px 18px; }
+.lead-panel h3 { margin: 0 0 18px; text-align: center; font-size: 13px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: #FDBA74; }
+.lead-tiles { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 16px 10px; list-style: none; margin: 0; padding: 0; }
+.lead-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
+.lead-tile .box { width: 64px; height: 64px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
+.lead-tile .box svg { width: 36px; height: 36px; }
 .lead-tile .name { font-size: 11px; font-weight: 650; line-height: 1.25; color: rgba(255,255,255,.82); }
-.lead-fan { display: block; width: 100%; height: 36px; margin-top: 4px; }
-.lead-fan path { fill: none; stroke: #F97316; stroke-width: 1.6; }
-.lead-fan .dot { offset-distance: 0%; animation: lead-offset 2.2s linear infinite; }
-.lead-drop { display: none; }
-.lead-stages { display: flex; align-items: stretch; min-width: 0; }
-.lead-stage { flex: 1; min-width: 0; border: 1px solid rgba(255,255,255,.1); background: #111; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.lead-stage h3 { margin: 0; font-size: 14px; font-weight: 650; line-height: 1.25; }
-.lead-stage p { margin: 0; color: rgba(255,255,255,.62); font-size: 12px; line-height: 1.45; }
-.lead-join { position: relative; width: 22px; flex: none; }
-.lead-join::before { content: ""; position: absolute; left: 0; right: 0; top: 36px; height: 2px; background: #F97316; box-shadow: 0 0 10px rgba(249,115,22,.65); }
-.lead-join i { position: absolute; top: 33px; left: 0; width: 8px; height: 8px; border-radius: 99px; background: #fff; box-shadow: 0 0 8px #F97316; animation: lead-x 1.4s linear infinite; }
-.lead-join i:nth-child(2) { animation-delay: .5s; }
-.lead-chips, .lead-mini { display: flex; flex-wrap: wrap; gap: 4px; }
-.lead-chips b, .lead-mini b { font-size: 10px; font-weight: 700; letter-spacing: .02em; border-radius: 99px; padding: 2px 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.8); }
-.lead-chips b.hot { background: rgba(249,115,22,.2); color: #FDBA74; }
-.lead-loop { margin-top: 14px; }
-.lead-loop p { margin: 0; text-align: center; font-size: 13px; font-weight: 650; color: #FDBA74; }
-.lead-return { width: 100%; height: 28px; overflow: visible; }
-.lead-return .mover { offset-path: path("M 980 8 H 24"); offset-distance: 0%; animation: lead-offset 4.2s linear infinite; }
-@keyframes lead-x { from { left: 0; } to { left: calc(100% - 8px); } }
-@keyframes lead-offset { to { offset-distance: 100%; } }
-@media (max-width: 900px) {
-  .lead-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
-  .lead-tile .box { width: 52px; height: 52px; border-radius: 14px; }
-  .lead-tile .box svg { width: 30px; height: 30px; }
-  .lead-fan { display: none; }
-  .lead-drop { display: block; width: 2px; height: 28px; margin: 8px auto 0; background: #F97316; box-shadow: 0 0 10px rgba(249,115,22,.65); position: relative; }
-  .lead-drop i { position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 99px; background: #fff; box-shadow: 0 0 8px #F97316; animation: lead-y 1.6s linear infinite; }
-  .lead-stages { flex-direction: column; gap: 0; }
-  .lead-join { width: 100%; height: 28px; }
-  .lead-join::before { left: 18px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
-  .lead-join i { left: 15px; top: 0; animation-name: lead-y; }
-  .lead-loop p { text-align: left; }
+.lead-drop { position: relative; height: 52px; margin: 8px auto 4px; width: 2px; background: #F97316; }
+.lead-drop i { position: absolute; left: -3px; width: 8px; height: 8px; border-radius: 99px; background: #fff; box-shadow: 0 0 8px #F97316; animation: lead-y 1.6s linear infinite; }
+.lead-drop svg { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); background: #0B0B0C; }
+.journey { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr; align-items: stretch; list-style: none; margin: 8px 0 0; padding: 0; }
+.lead-card { border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: #111; padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; height: 100%; }
+.lead-card .top { display: flex; align-items: center; justify-content: space-between; }
+.lead-card .badge { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #F97316; }
+.lead-card .ico { width: 22px; height: 22px; color: #F97316; }
+.lead-card h3 { margin: 0; min-height: 2.5em; font-size: 14px; font-weight: 650; line-height: 1.25; }
+.lead-pills { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; }
+.lead-pills b { font-size: 10px; font-weight: 700; letter-spacing: .02em; border-radius: 99px; padding: 2px 6px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.8); }
+.lead-pills b.hot { background: rgba(249,115,22,.2); color: #FDBA74; }
+.lead-card p { margin: 0; margin-top: auto; color: rgba(255,255,255,.62); font-size: 12px; line-height: 1.45; }
+.lead-chev { position: relative; display: flex; align-items: center; justify-content: center; }
+.lead-chev::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(249,115,22,.9); }
+.lead-chev svg { position: relative; background: #0B0B0C; }
+.lead-return { margin-top: 18px; }
+.lead-return svg.arc { display: block; width: 100%; height: 48px; }
+.lead-return p { margin: 2px 0 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 650; color: #FDBA74; }
+.lead-return p svg { width: 16px; height: 16px; flex: none; }
+@keyframes lead-y { from { top: 0; } to { top: calc(100% - 10px); } }
+@media (max-width: 1100px) {
+  .lead-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .journey { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lead-chev { display: none; }
+  .lead-card h3 { min-height: 0; }
 }
-@keyframes lead-y { from { top: 0; } to { top: calc(100% - 8px); } }
+@media (max-width: 700px) {
+  .lead-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+  .lead-tile .box { width: 52px; height: 52px; }
+  .lead-tile .box svg { width: 28px; height: 28px; }
+  .journey { display: flex; flex-direction: column; gap: 14px; padding-left: 40px; position: relative; }
+  .journey::before { content: ""; position: absolute; left: 19px; top: 22px; bottom: 22px; width: 1px; background: rgba(249,115,22,.9); }
+  .lead-card { position: relative; }
+  .lead-card .top { justify-content: flex-start; }
+  .lead-card .badge { position: absolute; left: -33px; top: 14px; width: 26px; height: 26px; border-radius: 99px; background: #0B0B0C; border: 1px solid #F97316; display: grid; place-items: center; font-size: 9px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .lead-join i, .lead-drop i, .lead-fan .dot, .lead-return .mover { animation: none; }
+  .lead-drop i { animation: none; top: 8px; }
 }
 `;
 
@@ -267,29 +252,33 @@ function Logo({ name, label }) {
   );
 }
 
-function StageVisual({ index }) {
-  if (index === 1) {
-    return (
-      <div className="lead-mini" aria-hidden="true">
-        <b>New</b><b>Qualified</b><b>Won</b>
-      </div>
-    );
+function StageIcon({ name }) {
+  const common = { viewBox: '0 0 24 24', className: 'ico', fill: 'none', stroke: 'currentColor', strokeWidth: '1.6', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
+  if (name === 'form') {
+    return <svg {...common}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>;
   }
-  if (index === 2) {
-    return (
-      <div className="lead-chips" aria-hidden="true">
-        <b className="hot">Hot</b><b>Warm</b><b>Cold</b>
-      </div>
-    );
+  if (name === 'crm') {
+    return <svg {...common}><ellipse cx="12" cy="6" rx="7" ry="2.5" /><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" /><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" /></svg>;
   }
-  if (index === 3) {
-    return (
-      <div className="lead-mini" aria-hidden="true">
-        <b>Email</b><b>SMS</b><b>Retargeting</b>
-      </div>
-    );
+  if (name === 'score') {
+    return <svg {...common}><path d="M12 3.5 13.6 8h4.7l-3.8 2.8 1.5 4.6L12 12.7 8 15.4l1.5-4.6L5.7 8h4.7z" /></svg>;
   }
-  return null;
+  if (name === 'mail') {
+    return <svg {...common}><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7.5 7.5 5.5 7.5-5.5" /></svg>;
+  }
+  if (name === 'cal') {
+    return <svg {...common}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3.5v3M16 3.5v3M4 10h16" /></svg>;
+  }
+  return (
+    <svg {...common}>
+      <path d="M8 4h8v4.5a4 4 0 0 1-8 0V4z" />
+      <path d="M8 6H5.2A2.2 2.2 0 0 0 7.2 9.2" />
+      <path d="M16 6h2.8A2.2 2.2 0 0 1 16.8 9.2" />
+      <path d="M12 12.5V16" />
+      <path d="M9 20h6" />
+      <path d="M10 16h4l.6 4h-5.2z" />
+    </svg>
+  );
 }
 
 function DemoSection() {
@@ -434,7 +423,8 @@ export default function MarketingPillar() {
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h2 className="text-3xl font-semibold">How leads come in and where they go</h2>
         <p className="mt-3 max-w-2xl text-white/60">From the channel to a landing page, into the CRM, through scoring and nurture, and on to a sales call.</p>
-        <div className="mt-8">
+        <div className="lead-panel mt-8">
+          <h3>Where leads come from</h3>
           <ul className="lead-tiles">
             {LEAD_TILES.map(([name, label]) => (
               <li key={name} className="lead-tile">
@@ -445,41 +435,49 @@ export default function MarketingPillar() {
               </li>
             ))}
           </ul>
-          <svg className="lead-fan" viewBox="0 0 1000 36" aria-hidden="true">
-            {LEAD_TILES.map((_, index) => {
-              const x = ((index + 0.5) / LEAD_TILES.length) * 1000;
-              const d = `M ${x} 0 L 78 34`;
-              return (
-                <g key={d}>
-                  <path d={d} />
-                  <circle className="dot" r="3.2" fill="#fff" style={{ offsetPath: `path('${d}')`, animationDelay: `${index * 0.15}s` }} />
-                </g>
-              );
-            })}
-          </svg>
-          <div className="lead-drop" aria-hidden="true"><i /></div>
-          <ol className="lead-stages">
-            {STAGES.map((stage, index) => (
-              <li key={stage.title} className="contents">
-                {index > 0 ? <span className="lead-join" aria-hidden="true"><i /><i /></span> : null}
-                <div className="lead-stage">
-                  <h3>{stage.title}</h3>
-                  <StageVisual index={index} />
-                  <p>{stage.caption}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
-        <div className="lead-loop">
-          <div>
-            <svg className="lead-return" viewBox="0 0 1000 28" aria-hidden="true">
-              <path d="M980 8 H 36" fill="none" stroke="#F97316" strokeWidth="2" />
-              <path d="M36 8 L 52 1 L 52 15 Z" fill="#F97316" />
-              <circle className="mover" r="4" cy="0" fill="#fff" />
+        <div className="lead-drop" aria-hidden="true">
+          <i />
+          <svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 1.5 L7 8 L13 1.5" fill="none" stroke="#F97316" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </div>
+        <ol className="journey">
+          {STAGES.map((stage, index) => (
+            <li key={stage.title} className="contents">
+              {index > 0 ? (
+                <span className="lead-chev" aria-hidden="true">
+                  <svg width="10" height="12" viewBox="0 0 10 12"><path d="M1.5 1 L7.5 6 L1.5 11" fill="none" stroke="#F97316" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </span>
+              ) : null}
+              <article className="lead-card">
+                <div className="top">
+                  <span className="badge">{stage.n}</span>
+                  <StageIcon name={stage.icon} />
+                </div>
+                <h3>{stage.title}</h3>
+                <div className="lead-pills">
+                  {stage.pills.map((pill) => (
+                    <b key={pill} className={pill === 'Hot' ? 'hot' : undefined}>{pill}</b>
+                  ))}
+                </div>
+                <p>{stage.caption}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
+        <div className="lead-return">
+          <svg className="arc" viewBox="0 0 800 52" aria-hidden="true">
+            <path d="M760 6 C 760 42, 48 42, 48 8" fill="none" stroke="#F97316" strokeWidth="1.5" />
+            <path d="M48 8 L58 2 L60 14 Z" fill="#F97316" />
+          </svg>
+          <p>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 12a8 8 0 0 1 13.5-5.8L20 8" />
+              <path d="M20 4v4h-4" />
+              <path d="M20 12a8 8 0 0 1-13.5 5.8L4 16" />
+              <path d="M4 20v-4h4" />
             </svg>
-            <p>Reporting & optimization</p>
-          </div>
+            Reporting & optimization
+          </p>
         </div>
       </section>
 

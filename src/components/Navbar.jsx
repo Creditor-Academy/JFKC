@@ -7,7 +7,6 @@ import { track } from '../lib/track';
 
 const IMMERSIVE = new Set([
   '/',
-  '/ai',
   '/services',
   '/elearning-digital-innovation',
   '/bookkeeping-accounting-cpa',
@@ -47,7 +46,6 @@ const Navbar = () => {
           {PILLARS.map((pillar) => (
             <Link key={pillar.slug} to={pillar.to} className={linkClass(path === pillar.to)}>{pillar.short}</Link>
           ))}
-          <Link to="/ai" className={linkClass(path === '/ai')}>AI at JFKC</Link>
           <Link to="/elearning-portfolio" className={linkClass(path === '/elearning-portfolio' || path.startsWith('/portfolio'))}>Portfolio</Link>
           <Link to="/contact" className={linkClass(path === '/contact')}>Contact</Link>
         </nav>
@@ -76,7 +74,7 @@ const Navbar = () => {
             {PILLARS.map((pillar) => (
               <Link key={pillar.slug} to={pillar.to} className="rounded-xl px-3 py-3 font-semibold">{pillar.name}</Link>
             ))}
-            <Link to="/ai" className="rounded-xl px-3 py-3 font-semibold">AI at JFKC</Link>
+            <Link to="/elearning-portfolio" className="rounded-xl px-3 py-3 font-semibold">Portfolio</Link>
             <Link to="/about" className="rounded-xl px-3 py-3 font-semibold">About</Link>
             <Link to="/contact" className="rounded-xl px-3 py-3 font-semibold">Contact</Link>
           </div>

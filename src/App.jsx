@@ -17,7 +17,6 @@ const Career = lazy(() => import('./pages/Career'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const Ai = lazy(() => import('./pages/Ai'));
 const PillarPage = lazy(() => import('./pages/PillarPage'));
 const ElearningPillar = lazy(() => import('./pages/ElearningPillar'));
 const BookkeepingPillar = lazy(() => import('./pages/BookkeepingPillar'));
@@ -122,7 +121,6 @@ export function AppShell() {
           <Route path="/staff-augmentation-payroll" element={<StaffingPillar />} />
           <Route path="/digital-marketing-web-brand" element={<MarketingPillar />} />
           <Route path="/about" element={<About />} />
-          <Route path="/ai" element={<Ai />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/career" element={<Career />} />
           <Route path="/privacy" element={<Privacy />} />

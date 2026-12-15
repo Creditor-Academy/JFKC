@@ -72,7 +72,8 @@ function LeadForm() {
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const payload = {
       name: String(data.get('name') || ''),
       email: String(data.get('email') || ''),
@@ -97,7 +98,7 @@ function LeadForm() {
       });
       track('chatbot_lead_submit');
       setStatus('Submitted. We reply within 1 business day.');
-      event.currentTarget.reset();
+      form.reset();
     } catch (error) {
       console.error('Chatbot lead submission failed:', error);
       setStatus('Not submitted. Please call or email us.');

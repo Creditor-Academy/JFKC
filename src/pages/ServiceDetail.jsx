@@ -137,6 +137,10 @@ const ServiceDetail = () => {
           src={service.image}
           alt={service.imageAlt || service.name}
           className="absolute inset-0 h-full w-full object-cover opacity-30"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0c1220] via-[#0c1220]/92 to-[#0c1220]/70" />
         <div
@@ -211,6 +215,10 @@ const ServiceDetail = () => {
                 src={service.image}
                 alt={service.name}
                 className="absolute inset-0 h-full w-full object-cover"
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -348,6 +356,10 @@ const ServiceDetail = () => {
                     src={item.image}
                     alt={item.imageAlt || item.name}
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    width={320}
+                    height={250}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/10" />
                   <div className="relative flex h-full flex-col justify-end p-5">

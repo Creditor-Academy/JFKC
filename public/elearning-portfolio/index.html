@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/elearning-portfolio/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JFKC: E-learning Portfolio | JFKnowledge</title>
+<meta name="description" content="Interactive e-learning samples by JFKnowledge (JFKC): avatar-guided, custom-designed HTML5 courses you can try live.">
+<style>
+@font-face{font-family:Pop;src:url(banking/level-1/assets/fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Pop;src:url(banking/level-1/assets/fonts/Poppins-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Pop;src:url(banking/level-1/assets/fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Pop;src:url(banking/level-1/assets/fonts/Poppins-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Fr;src:url(retail/level-2/assets/fonts/Fraunces.ttf);font-weight:100 900;font-display:swap}
+:root{--ink:#0E1A2B;--mute:#5A6576;--gold:#E0B04B;--paper:#F7F5F0;--line:#E6E1D6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pop,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:radial-gradient(circle at 85% 20%,#1D3D6B 0,#0B1F3A 55%);color:#fff;padding:28px 0 84px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:2px solid rgba(224,176,75,.35)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.brand{font-weight:700;font-size:22px;letter-spacing:.2px}
+.brand span{color:var(--gold)}
+.hero{margin-top:56px;max-width:720px;position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(224,176,75,.5);padding:5px 12px;border-radius:30px}
+h1{font-family:Fr,Georgia,serif;font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.5px}
+h1 em{font-style:italic;color:var(--gold);font-weight:600}
+.hero p{font-size:17.5px;color:#C9D7E8;margin:0}
+main{margin-top:-48px;position:relative;z-index:2;padding-bottom:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(14,26,43,.10);display:flex;flex-direction:column}
+.thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#ddd}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.thumb:hover img{transform:scale(1.04)}
+.thumb .play{position:absolute;left:18px;bottom:18px;background:rgba(14,26,43,.85);color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border-radius:30px}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:30px}
+.b-bank{background:#E3EEF9;color:#173A66}.b-retail{background:#FBE3EC;color:#7A1E4B}.b-lvl{background:#FBF1DA;color:#8A6315}
+.card h2{font-family:Fr,Georgia,serif;font-size:22px;line-height:1.2;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.feat li{font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:#3A4657}
+.cta{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:40px;transition:.2s}
+.cta:hover{background:#1D3D6B;transform:translateY(-2px)}
+.cta.retail{background:#7A1E4B}.cta.retail:hover{background:#D6336C}
+.vid{margin-top:6px}
+.feat{margin-bottom:auto !important}
+.vid h3{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+video{width:100%;border-radius:14px;display:block;background:#000;aspect-ratio:16/9}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
+footer b{color:var(--ink)}
+.b-equip{background:#DDF4F6;color:#0B4F5C}.b-xr{background:#0B2A33;color:#5EE6F0}
+.cta.equip{background:#0B4F5C}.cta.equip:hover{background:#0FA3B1}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand" aria-label="JFKnowledge"><span>JF</span>Knowledge</div>
+    <div class="hero">
+      <span class="eyebrow">JFKC: E-learning Portfolio</span>
+      <h1>Interactive e-learning, <em>built to engage</em></h1>
+      <p>Avatar-guided HTML5 courses with custom illustrations, 3D and AR/VR scenes, narration, captions and hands-on interactions. Try each sample live in your browser or watch the walkthrough.</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <article class="card">
+      <a class="thumb" href="banking/level-1/index.html" aria-label="Try the Banking Level 1 live demo"><img src="banking/level-1/thumbnail.png" alt="Title slide of Customer Service Excellence in Retail Banking with the avatar guide Aisha" loading="lazy"><span class="play">▶ Try live demo</span></a>
+      <div class="body">
+        <div class="badges"><span class="badge b-bank">Banking</span><span class="badge b-lvl">Level 1</span></div>
+        <h2>Customer Service Excellence in Retail Banking</h2>
+        <p>A 10-slide, avatar-guided course on trusted service at every touchpoint, with click-to-reveal hotspots, flip cards and a scenario knowledge check.</p>
+        <ul class="feat"><li>Avatar guide</li><li>Hotspots</li><li>Flip cards</li><li>Chat builder</li><li>Knowledge check</li></ul>
+        <a class="cta" href="banking/level-1/index.html">Try live demo →</a>
+        <div class="vid"><h3>Walkthrough video</h3><video controls preload="metadata" poster="banking/level-1/thumbnail.png" aria-label="Banking Level 1 walkthrough video"><source src="banking/level-1/walkthrough.mp4" type="video/mp4"></video></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="thumb" href="retail/level-2/index.html" aria-label="Try the Retail Level 2 live demo"><img src="retail/level-2/thumbnail.png" alt="Title slide of Visual Merchandising and Loss Prevention Essentials with the trainer Rafa" loading="lazy"><span class="play">▶ Try live demo</span></a>
+      <div class="body">
+        <div class="badges"><span class="badge b-retail">Retail</span><span class="badge b-lvl">Level 2</span></div>
+        <h2>Visual Merchandising &amp; Loss Prevention Essentials</h2>
+        <p>A 10-slide interactive course on displays that sell and stock that stays safe, with a store-floor explore, drag-and-drop and a scored quiz.</p>
+        <ul class="feat"><li>Store-floor hotspots</li><li>Tabs</li><li>Labelled graphic</li><li>Drag and drop</li><li>Scored quiz</li></ul>
+        <a class="cta retail" href="retail/level-2/index.html">Try live demo →</a>
+        <div class="vid"><h3>Walkthrough video</h3><video controls preload="metadata" poster="retail/level-2/thumbnail.png" aria-label="Retail Level 2 walkthrough video"><source src="retail/level-2/walkthrough.mp4" type="video/mp4"></video></div>
+      </div>
+    </article>
+    <article class="card">
+      <a class="thumb" href="equipment/level-3/index.html" aria-label="Try the Equipment Training Level 3 live demo"><img src="equipment/level-3/thumbnail.png" alt="Title slide of Forklift Operation and Safety: Immersive Equipment Training with the safety trainer Tessa" loading="lazy"><span class="play">▶ Try live demo</span></a>
+      <div class="body">
+        <div class="badges"><span class="badge b-equip">Equipment Training</span><span class="badge b-lvl">Level 3</span><span class="badge b-xr">AR/VR</span></div>
+        <h2>Forklift Operation &amp; Safety: Immersive Equipment Training</h2>
+        <p>A 10-slide immersive course with a 3D forklift to explore, an AR pre-use inspection, a VR warehouse hazard hunt, a drive-and-lift simulation and a branching scenario.</p>
+        <ul class="feat"><li>3D model</li><li>AR inspection</li><li>VR hazard hunt</li><li>Simulation</li><li>Branching scenario</li></ul>
+        <a class="cta equip" href="equipment/level-3/index.html">Try live demo →</a>
+        <div class="vid"><h3>Walkthrough video</h3><video controls preload="metadata" poster="equipment/level-3/thumbnail.png" aria-label="Equipment Training Level 3 walkthrough video"><source src="equipment/level-3/walkthrough.mp4" type="video/mp4"></video></div>
+      </div>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap"><b>JFKnowledge (JFKC)</b> · Custom e-learning design and development. All names and organisations in these samples are fictional.</div></footer>
+</body>
+</html>

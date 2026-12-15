@@ -22,9 +22,14 @@ function Walkthrough({ item }) {
     );
   }
   return (
-    <button type="button" className="relative block w-full" aria-label={`Play ${item.videoLabel || 'walkthrough'} for ${item.title}`} onClick={() => setPlaying(true)}>
-      <img src={item.thumbnail} alt="" className="aspect-video w-full rounded-xl object-cover" />
-      <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#F97316] text-white" aria-hidden="true">
+    <button
+      type="button"
+      className="group relative block w-full overflow-hidden rounded-xl"
+      aria-label={`Play ${item.videoLabel || 'walkthrough'} for ${item.title}`}
+      onClick={() => setPlaying(true)}
+    >
+      <img src={item.thumbnail} alt="" className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" decoding="async" />
+      <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#F97316] text-white shadow-lg transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
         <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-current"><path d="M8 5v14l11-7z" /></svg>
       </span>
     </button>
@@ -47,28 +52,35 @@ export default function Portfolio() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="text-3xl font-semibold">Sample courses</h2>
         <p className="mt-3 max-w-2xl text-white/60">All names and organisations in these samples are fictional.</p>
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {portfolioItems.map((item) => (
-            <article key={item.title} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
-              <img src={item.thumbnail} alt="" className="aspect-video w-full object-cover" />
+            <article key={item.title} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141418] transition-colors hover:border-[#F97316]/40">
+              <img src={item.thumbnail} alt="" className="aspect-video w-full object-cover" loading="lazy" decoding="async" />
               <div className="flex flex-1 flex-col p-5">
                 <ul className="flex flex-wrap gap-2">
                   {item.badges.map((badge) => (
-                    <li key={badge} className="rounded-full border border-[#F97316]/40 px-3 py-1 text-xs font-semibold text-[#FDBA74]">{badge}</li>
+                    <li key={badge} className="rounded-full border border-[#F97316]/40 bg-[#F97316]/10 px-3 py-1 text-xs font-semibold text-[#FDBA74]">{badge}</li>
                   ))}
                 </ul>
-                <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{item.description}</p>
+                <h3 className="mt-3 text-lg font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">{item.description}</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {item.features.map((feature) => (
-                    <li key={feature} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/80">{feature}</li>
+                    <li key={feature} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/80">{feature}</li>
                   ))}
                 </ul>
-                <a className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316]" href={item.href}>Try live demo</a>
-                <div className="mt-4">
-                  <h4 className="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">{item.videoLabel || 'Walkthrough video'}</h4>
-                  <div className="mt-2">
-                    <Walkthrough item={item} />
+                <div className="mt-auto pt-4">
+                  <a
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316] transition-colors hover:text-[#FDBA74]"
+                    href={item.href}
+                  >
+                    Try live demo →
+                  </a>
+                  <div className="mt-4">
+                    <h4 className="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">{item.videoLabel || 'Walkthrough video'}</h4>
+                    <div className="mt-2">
+                      <Walkthrough item={item} />
+                    </div>
                   </div>
                 </div>
               </div>

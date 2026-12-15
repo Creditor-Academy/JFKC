@@ -13,6 +13,9 @@ const IMMERSIVE = new Set([
   '/bookkeeping-accounting-cpa',
   '/staff-augmentation-payroll',
   '/digital-marketing-web-brand',
+  '/contact',
+  '/elearning-portfolio',
+  '/portfolio',
 ]);
 
 const Navbar = () => {
@@ -45,6 +48,7 @@ const Navbar = () => {
             <Link key={pillar.slug} to={pillar.to} className={linkClass(path === pillar.to)}>{pillar.short}</Link>
           ))}
           <Link to="/ai" className={linkClass(path === '/ai')}>AI at JFKC</Link>
+          <Link to="/elearning-portfolio" className={linkClass(path === '/elearning-portfolio' || path.startsWith('/portfolio'))}>Portfolio</Link>
           <Link to="/contact" className={linkClass(path === '/contact')}>Contact</Link>
         </nav>
 

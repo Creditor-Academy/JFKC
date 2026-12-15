@@ -96,6 +96,13 @@ const rewriteAssets = (html, map) => {
   let out = html;
   for (const [from, to] of entries) {
     if (!from || from === to) continue;
+    if (from === 'index.html' || from === '/index.html') {
+      const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Keep course URLs such as /elearning-portfolio/banking/level-1/index.html.
+      const boundary = from.startsWith('/') ? '[\\w-]' : '[\\w./-]';
+      out = out.replace(new RegExp(`(?<!${boundary})${escaped}`, 'g'), to);
+      continue;
+    }
     out = out.replaceAll(from, to);
   }
   return out;

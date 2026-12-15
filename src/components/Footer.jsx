@@ -37,7 +37,7 @@ const Footer = () => {
         <div>
           <h2 className="text-sm font-semibold tracking-wide text-white">Company</h2>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li><Link className="hover:text-[#FDBA74]" to="/ai">AI at JFKC</Link></li>
+            <li><Link className="hover:text-[#FDBA74]" to="/elearning-portfolio">Portfolio</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/about">About</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/contact">Contact</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/career">Careers</Link></li>

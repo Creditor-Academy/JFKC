@@ -51,4 +51,14 @@ export const portfolioItems = [
     videoLabel: '3D animation video',
     href: '/elearning-portfolio/airport/module-1/index.html',
   },
+  {
+    title: 'Pipelyra Sales Platform Essentials: Simulation & Walkthrough',
+    badges: ['Software / Platform Simulation', 'Watch · Try · Test simulation'],
+    description:
+      'A 10-slide software simulation of a fictional customer relationship management (CRM) platform: a guided dashboard tour, Watch It and Try It lessons, a drag-and-drop pipeline board, a live report and a scored Test It with a certificate.',
+    features: ['Software simulation', 'Watch It', 'Try It interactive', 'Drag and drop pipeline', 'Scored Test It'],
+    thumbnail: '/elearning-portfolio/platform-sim/module-1/thumbnail.png',
+    video: '/elearning-portfolio/platform-sim/module-1/walkthrough.mp4',
+    href: '/elearning-portfolio/platform-sim/module-1/index.html',
+  },
 ];

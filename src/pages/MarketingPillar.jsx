@@ -22,6 +22,11 @@ const SERVICES = [
     body: 'Strategy, design, build and launch of fast, accessible, search-friendly websites with analytics and lead capture in place.',
     image: 'web',
     alt: 'A website layout on a laptop and the same layout on a phone',
+    video: {
+      title: 'Website templates designed and built by JFKC',
+      src: '/videos/marketing/website-creation.mp4',
+      poster: '/videos/marketing/website-creation.jpg',
+    },
   },
   {
     title: 'SEO and organic campaigns',
@@ -34,6 +39,11 @@ const SERVICES = [
     body: 'Search, social and display campaigns with clear targeting, budgets and conversion tracking. Campaigns run on the major ad and analytics platforms.',
     image: 'paid',
     alt: 'A laptop screen showing an analytics overview with charts',
+    video: {
+      title: 'Paid campaigns that turn spend into leads',
+      src: '/videos/marketing/paid-campaigns.mp4',
+      poster: '/videos/marketing/paid-campaigns.jpg',
+    },
   },
   {
     title: 'Social media channel handling',
@@ -333,50 +343,52 @@ function StageIcon({ name }) {
   );
 }
 
-function FilmBlock({ eyebrow, title, line, file, label }) {
+function CardMedia({ item }) {
   const videoRef = useRef(null);
   const [started, setStarted] = useState(false);
+  if (!item.video) {
+    return (
+      <img
+        src={`/videos/marketing/${item.image}.webp`}
+        alt={item.alt}
+        className="aspect-[16/10] w-full shrink-0 object-cover"
+      />
+    );
+  }
   const start = () => {
     const el = videoRef.current;
-    if (!el) return;
-    if (!started) {
-      el.controls = true;
-      el.src = `/videos/marketing/${file}.mp4`;
-      setStarted(true);
-    }
+    if (!el || started) return;
+    el.controls = true;
+    el.src = item.video.src;
+    setStarted(true);
     el.play();
   };
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <p className="text-sm font-semibold tracking-[0.16em] text-[#F97316]">{eyebrow}</p>
-      <h2 className="mt-3 max-w-3xl text-3xl font-semibold">{title}</h2>
-      <p className="mt-3 max-w-2xl text-white/65">{line}</p>
-      <div className="relative mt-6 aspect-video w-full overflow-hidden rounded-2xl bg-[#111]">
-        <video
-          ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
-          poster={`/videos/marketing/${file}.jpg`}
-          preload="none"
-          playsInline
-          controls={started}
-          aria-label={label}
-        />
-        {started ? null : (
-          <button
-            type="button"
-            className="absolute inset-0 flex items-center justify-center"
-            aria-label={`Play ${label}`}
-            onClick={start}
-          >
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
-              <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </span>
-          </button>
-        )}
-      </div>
-    </section>
+    <div className="relative aspect-[16/10] w-full shrink-0 bg-[#0B0B0C]">
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        poster={item.video.poster}
+        preload="none"
+        playsInline
+        controls={started}
+        aria-label={item.video.title}
+      />
+      {started ? null : (
+        <button
+          type="button"
+          className="absolute inset-0 flex items-center justify-center"
+          aria-label={`Play ${item.video.title}`}
+          onClick={start}
+        >
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-white">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -478,7 +490,7 @@ export default function MarketingPillar() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((item) => (
             <article key={item.title} className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
-              <img src={`/videos/marketing/${item.image}.webp`} alt={item.alt} className="aspect-[16/10] w-full object-cover" />
+              <CardMedia item={item} />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-lg font-semibold">{item.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-white/70">{item.body}</p>
@@ -487,21 +499,6 @@ export default function MarketingPillar() {
           ))}
         </div>
       </section>
-
-      <FilmBlock
-        eyebrow="WEBSITE CREATION"
-        title="Website templates designed and built by JFKC"
-        line="Fast, accessible, search-friendly sites with lead capture built in."
-        file="website-creation"
-        label="Website templates designed and built by JFKC"
-      />
-      <FilmBlock
-        eyebrow="PAID CAMPAIGNS"
-        title="Paid campaigns that turn spend into leads"
-        line="Search, social and display ads planned, launched and optimized by JFKC."
-        file="paid-campaigns"
-        label="Paid campaigns that turn spend into leads"
-      />
 
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <h2 className="text-3xl font-semibold">Channels we run</h2>

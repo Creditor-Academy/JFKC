@@ -12,7 +12,6 @@ const preloadRoute = () => {
   if (path === '/bookkeeping-accounting-cpa') return import('./pages/BookkeepingPillar.jsx')
   if (path === '/staff-augmentation-payroll') return import('./pages/StaffingPillar.jsx')
   if (path === '/digital-marketing-web-brand') return import('./pages/MarketingPillar.jsx')
-  if (path === '/ai') return import('./pages/Ai.jsx')
   if (path === '/about') return import('./pages/About.jsx')
   if (path === '/contact') return import('./pages/Contact.jsx')
   if (path === '/career') return import('./pages/Career.jsx')

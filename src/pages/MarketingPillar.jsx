@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import { StaffClip } from '../components/staffing/StaffClip';
 import SEO from '../components/SEO';
+import { pillarServiceSchema } from '../data/schema';
 import { MARKS } from '../data/brandMarks';
 
 const DEMO_CHAPTERS = [
@@ -466,6 +467,11 @@ export default function MarketingPillar() {
         description="A brand, a site, and a growth engine built by strategists, designers, and writers, with AI speeding up content, testing, and lead handling."
         path="/digital-marketing-web-brand"
         breadcrumbLabel="Digital Marketing"
+        jsonLd={pillarServiceSchema({
+          name: 'Digital Marketing, Website Creation & Brand Building',
+          description: 'A brand, a site, and a growth engine built by strategists, designers, and writers, with AI speeding up content, testing, and lead handling.',
+          path: '/digital-marketing-web-brand',
+        })}
       />
       <style>{FLOW_CSS}</style>
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import { StaffClip } from '../components/staffing/StaffClip';
 import SEO from '../components/SEO';
+import { faqSchemaFromItems, pillarServiceSchema } from '../data/schema';
 
 const DEMO_CHAPTERS = [
   { label: 'Job posting', at: 5 },
@@ -189,6 +190,14 @@ export default function StaffingPillar() {
         description="From the job post to the payslip. JFKC’s 15–20 talent specialists and payroll specialists review every hire and every pay run."
         path="/staff-augmentation-payroll"
         breadcrumbLabel="Staffing"
+        jsonLd={[
+          pillarServiceSchema({
+            name: 'Staffing, Recruitment & Payroll',
+            description: 'One process from the job post to the payslip. For businesses that are hiring, and for payroll and dedicated-team support.',
+            path: '/staff-augmentation-payroll',
+          }),
+          faqSchemaFromItems(FAQ),
+        ]}
       />
 
       <section className="bg-[#0B0B0C]">

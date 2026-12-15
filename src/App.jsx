@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -59,9 +59,48 @@ function ServiceRedirect() {
   return <RedirectTo to={to} />;
 }
 
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      const scrollToTarget = () => {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return true;
+        }
+        return false;
+      };
+      if (!scrollToTarget()) {
+        const timer = setTimeout(scrollToTarget, 120);
+        return () => clearTimeout(timer);
+      }
+      return undefined;
+    }
+
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    const raf = requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, hash]);
+
+  return null;
+};
+
 export function AppShell() {
   return (
     <AssistantProvider>
+      <ScrollToTop />
       <Navbar />
       <Suspense
         fallback={

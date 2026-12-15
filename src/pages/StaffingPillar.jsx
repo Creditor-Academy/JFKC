@@ -185,8 +185,8 @@ export default function StaffingPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="Staffing, Recruitment and Payroll | JFKC"
-        description="From the job post to the payslip. JFKC’s 15–20 talent specialists and payroll specialists review every hire and every pay run."
+        title="Staff Augmentation, Recruitment & Payroll | JFKC"
+        description="Staff augmentation, recruitment and payroll, from the job post to the payslip. JFKC’s 15–20 talent specialists and payroll specialists review every hire and every pay run."
         path="/staff-augmentation-payroll"
         breadcrumbLabel="Staffing"
       />

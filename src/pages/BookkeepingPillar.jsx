@@ -122,8 +122,8 @@ export default function BookkeepingPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="Bookkeeping, Accounting & CPA Services | JFKC"
-        description="For businesses and accounting firms. JFKC’s 20–25 accounting and CPA professionals review every entry. AI reads documents and drafts reports."
+        title="Outsourced Bookkeeping, Accounting & CPA Services | JFKC"
+        description="Outsourced bookkeeping for businesses and accounting firms in the US, UK and GCC. JFKC’s 20–25 accounting and CPA professionals review every entry. AI reads documents and drafts reports."
         path="/bookkeeping-accounting-cpa"
         breadcrumbLabel="Bookkeeping"
       />

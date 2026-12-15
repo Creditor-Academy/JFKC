@@ -1,5 +1,5 @@
 import Button from './Button';
-import Scene from './Scene';
+import videoThumbImg from '../../assets/solutions/training delivery/td.webp';
 
 const VideoSlot = ({ title, note, section, heading = 'See it in action', eyebrow = 'Watch · Sample' }) => (
   <section className="bg-white py-14 sm:py-16">
@@ -10,7 +10,15 @@ const VideoSlot = ({ title, note, section, heading = 'See it in action', eyebrow
       </h2>
       <figure className="mt-6 overflow-hidden rounded-3xl bg-[#0F172A]">
         <div className="relative">
-          <Scene variant="course" className="aspect-video" />
+          <img
+            src={videoThumbImg}
+            alt={title}
+            className="aspect-video w-full object-cover opacity-85"
+            width={1280}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
           <div className="absolute top-4 left-4 rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold tracking-wide text-white uppercase">
             Video placeholder · 16:9
           </div>

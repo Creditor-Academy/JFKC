@@ -4,8 +4,8 @@ import AiAudit from '../components/ui/AiAudit';
 import Button from '../components/ui/Button';
 import ClosingBand from '../components/ui/ClosingBand';
 import CtaBand from '../components/ui/CtaBand';
-import Scene from '../components/ui/Scene';
 import VideoSlot from '../components/ui/VideoSlot';
+import servicesHeroImg from '../assets/pillar/built_for_learning.webp';
 import { ConsultSection } from '../components/ui/LeadForm';
 import { seo } from '../data/seo';
 import { collectionSchema } from '../data/schema';
@@ -35,7 +35,17 @@ const Services = () => (
             <Button href="#consult" variant="ghost" trackLabel="Talk to our Team" trackSection="services" trackEvent="talk_to_team_click">Talk to our Team</Button>
           </div>
         </div>
-        <Scene className="h-64 rounded-3xl" label="JFKC services overview" />
+        <div className="overflow-hidden rounded-3xl ring-1 ring-white/10">
+          <img
+            src={servicesHeroImg}
+            alt="JFKC services overview"
+            className="h-64 w-full object-cover"
+            width={640}
+            height={360}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
 
@@ -47,8 +57,18 @@ const Services = () => (
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {serviceLinks.map((item, index) => (
-            <Link key={item.slug} to={`/services/${item.slug}`} className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
-              <Scene className="h-28" variant={index % 2 ? 'chart' : 'course'} />
+            <Link key={item.slug} to={`/services/${item.slug}`} className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-shadow hover:shadow-md">
+              <div className="h-36 overflow-hidden bg-slate-100">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  width={400}
+                  height={240}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <div className="p-4">
                 <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
                 <h3 className="mt-1 text-[17px] font-semibold text-[#0A0A12]">{item.name}</h3>

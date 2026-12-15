@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { EMAIL, PHONE_IN, PHONE_US, serviceLinks } from '../../data/site';
 import { track } from '../../lib/track';
 import Button from './Button';
-import Scene from './Scene';
 
 const CONTACT_SCRIPT_URL = import.meta.env.VITE_CONTACT_SCRIPT_URL;
 
@@ -243,12 +242,6 @@ export const ConsultSection = ({
           </a>
           .
         </p>
-        <figure className="mt-6 max-w-sm overflow-hidden rounded-2xl">
-          <Scene variant="people" className="h-40" label="A JFKC specialist replies, not a call centre" />
-          <figcaption className="bg-white px-4 py-3 text-sm font-medium text-[#1F2937]">
-            A JFKC specialist replies, not a call centre
-          </figcaption>
-        </figure>
       </div>
       <LeadForm
         source={source}

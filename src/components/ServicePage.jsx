@@ -13,8 +13,9 @@ import ConfirmNote from './ui/ConfirmNote';
 import CtaBand from './ui/CtaBand';
 import FaqList from './ui/FaqList';
 import { ConsultSection } from './ui/LeadForm';
-import Scene from './ui/Scene';
 import VideoSlot from './ui/VideoSlot';
+import overviewCourseImg from '../assets/pillar/goal_aligned_learning.webp';
+import overviewChartImg from '../assets/pillar/impact_that_lasts.webp';
 
 const Crumbs = ({ name }) => (
   <nav aria-label="Breadcrumb" className="text-xs text-white/70">
@@ -29,13 +30,10 @@ const Crumbs = ({ name }) => (
 const Cards = ({ items }) => (
   <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {items.map((item, index) => (
-      <article key={item.title} className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
-        <Scene variant={index % 2 ? 'chart' : 'course'} className="h-28" />
-        <div className="p-4">
-          <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
-          <h3 className="mt-1 text-[17px] leading-6 font-semibold text-[#0A0A12]">{item.title}</h3>
-          <p className="mt-2 text-sm leading-6 text-[#475569]">{item.text}</p>
-        </div>
+      <article key={item.title} className="rounded-2xl border border-[#E2E8F0] border-t-2 border-t-[#F97316] bg-white p-5">
+        <p className="text-xs font-bold text-[#F97316]">{String(index + 1).padStart(2, '0')}</p>
+        <h3 className="mt-1.5 text-[17px] leading-6 font-semibold text-[#0A0A12]">{item.title}</h3>
+        <p className="mt-2 text-sm leading-6 text-[#475569]">{item.text}</p>
       </article>
     ))}
   </div>
@@ -43,6 +41,9 @@ const Cards = ({ items }) => (
 
 const ServicePage = ({ page }) => {
   const steps = page.steps || salesSteps;
+  const currentService = serviceLinks.find((item) => item.slug === page.slug);
+  const heroImage = currentService?.image || overviewCourseImg;
+  const overviewImage = page.scene === 'chart' ? overviewChartImg : overviewCourseImg;
   const related = (page.related || [])
     .map((slug) => serviceLinks.find((item) => item.slug === slug))
     .filter(Boolean);
@@ -68,7 +69,17 @@ const ServicePage = ({ page }) => {
               </Button>
             </div>
           </div>
-          <Scene variant={page.scene || 'course'} className="h-64 rounded-3xl sm:h-72" label={page.imageAlt} />
+          <div className="overflow-hidden rounded-3xl ring-1 ring-white/10">
+            <img
+              src={heroImage}
+              alt={page.imageAlt || page.name}
+              className="h-64 w-full object-cover sm:h-72"
+              width={640}
+              height={360}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
         </div>
         <ul className="relative mx-auto mt-8 flex max-w-7xl flex-wrap gap-2 px-4 text-xs sm:px-6 lg:px-8">
           {['Free consultation', 'One accountable partner', '+91 98182 38969', '+1 (425) 400-9246'].map((item) => (
@@ -91,7 +102,17 @@ const ServicePage = ({ page }) => {
               <p key={paragraph} className="mt-4 max-w-[46rem] text-[1.03125rem] leading-7">{paragraph}</p>
             ))}
           </div>
-          <Scene variant="course" className="h-64 rounded-3xl" label={page.overviewAlt || page.imageAlt} />
+          <div className="overflow-hidden rounded-3xl border border-[#E2E8F0]">
+            <img
+              src={overviewImage}
+              alt={page.overviewAlt || page.imageAlt || page.overviewTitle}
+              className="h-64 w-full object-cover"
+              width={640}
+              height={360}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
         <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
           <CtaBand text="Want to know if this fits your team?" action="Talk to our Specialist" section={page.slug} />

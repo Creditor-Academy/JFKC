@@ -1,3 +1,11 @@
+import contentDesignImg from '../assets/service/service-content-design.avif';
+import elearningImg from '../assets/service/service-elearning.avif';
+import recruitmentImg from '../assets/service/service-recruitment.avif';
+import itAmcImg from '../assets/service/service-it-amc.avif';
+import cpaBookkeepingImg from '../assets/service/service-cpa-bookkeeping.avif';
+import localizationImg from '../assets/service/service-localization.avif';
+import digitalMarketingImg from '../assets/service/service-digital-marketing.avif';
+
 export const PHONE_IN = {
   display: '+91 98182 38969',
   tel: '+919818238969',
@@ -14,15 +22,14 @@ export const EMAIL = 'project.manager@jfknowledge.com';
 export const ADDRESS_IN = {
   label: 'New Delhi, India',
   lines: 'GF-41, Omaxe Square, Jasola District Centre, New Delhi-110025',
-  hours: null,
-  hoursNote: '[to confirm]',
+  hours: '9:00 AM to 6:00 PM IST, Monday to Saturday',
   mapQuery: 'Omaxe Square, Jasola District Centre, New Delhi',
 };
 
 export const ADDRESS_US = {
   label: 'Seattle, USA',
   lines: '600 1st Ave, Seattle, WA 98104',
-  hours: '9:00 AM to 5:00 PM EST, Monday to Friday',
+  hours: '9:00 AM to 5:00 PM EST, Monday to Saturday',
   mapQuery: '600 1st Ave, Seattle, WA 98104',
 };
 
@@ -32,6 +39,7 @@ export const serviceLinks = [
     name: 'Content & Design Services',
     menu: 'Content & Design',
     footer: 'Content',
+    image: contentDesignImg,
     blurb: 'Instructional design for ILT, VILT, eLearning and blended programmes.',
   },
   {
@@ -39,6 +47,7 @@ export const serviceLinks = [
     name: 'E-Learning & Digital Innovation',
     menu: 'E-Learning & Digital Innovation',
     footer: 'E-Learning',
+    image: elearningImg,
     blurb: 'Level 1–5 eLearning, micro-learning, simulations, gamification and video.',
   },
   {
@@ -46,6 +55,7 @@ export const serviceLinks = [
     name: 'Recruitment, Staffing & Staff Augmentation',
     menu: 'Recruitment & Staffing',
     footer: 'Recruitment',
+    image: recruitmentImg,
     blurb: 'Permanent, contract and augmented teams with pre-screened talent.',
   },
   {
@@ -53,6 +63,7 @@ export const serviceLinks = [
     name: 'IT Assets & AMC Management',
     menu: 'IT Assets & AMC',
     footer: 'IT Assets',
+    image: itAmcImg,
     blurb: 'Hardware AMC, software, devices and website maintenance.',
   },
   {
@@ -60,6 +71,7 @@ export const serviceLinks = [
     name: 'CPA – Bookkeeping & Accounting',
     menu: 'Bookkeeping & Accounting',
     footer: 'CPA – Bookkeeping',
+    image: cpaBookkeepingImg,
     blurb: 'Monthly books, reconciliations, payables, receivables and reports.',
   },
   {
@@ -67,6 +79,7 @@ export const serviceLinks = [
     name: 'Data Annotation, Translation & Localization',
     menu: 'Translation & Localization',
     footer: 'Data Annotation',
+    image: localizationImg,
     blurb: 'AI-ready data and culturally adapted content for every market.',
   },
   {
@@ -74,6 +87,7 @@ export const serviceLinks = [
     name: 'Digital Marketing Services',
     menu: 'Digital Marketing',
     footer: 'Digital Marketing Services',
+    image: digitalMarketingImg,
     blurb: 'SEO, social, content and performance campaigns that convert.',
   },
 ];

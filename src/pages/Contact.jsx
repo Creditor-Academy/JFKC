@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Button from '../components/ui/Button';
-import ConfirmNote from '../components/ui/ConfirmNote';
 import LeadForm from '../components/ui/LeadForm';
 import { ADDRESS_IN, ADDRESS_US, EMAIL, PHONE_IN, PHONE_US } from '../data/site';
 import { seo } from '../data/seo';
@@ -16,7 +15,7 @@ const offices = [
     lines: ADDRESS_IN.lines,
     phone: PHONE_IN,
     phoneLabel: 'Phone & WhatsApp',
-    hours: null,
+    hours: ADDRESS_IN.hours,
     mapTitle: 'Map of the JFKC office in Jasola, New Delhi',
   },
   {
@@ -27,6 +26,9 @@ const offices = [
     phone: PHONE_US,
     phoneLabel: 'Phone (US / international)',
     hours: ADDRESS_US.hours,
+    mapQuery: 'Pioneer Building, 600 1st Ave, Seattle, WA 98104',
+    mapUrl:
+      'https://www.google.com/maps/place/Pioneer+Building,+Seattle,+WA+98104,+USA/@47.6022094,-122.3333874,3a,75y,90t/data=!3m7!1e2!3m5!1sCIHM0ogKEICAgIC0xcaLCw!2e10!3e12!7i4032!8i2268!4m11!1m2!2m1!1spioneering+building!3m7!1s0x54906abaa4095833:0xc2ed0bb3a3cf4b34!8m2!3d47.6022094!4d-122.3333874!10e5!15sChNwaW9uZWVyaW5nIGJ1aWxkaW5nkgERY29tcG91bmRfYnVpbGRpbmfgAQA!16s%2Fg%2F11q2ngl2k7?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
     mapTitle: 'Map of the JFKC office at 600 1st Ave, Seattle',
   },
 ];
@@ -83,7 +85,7 @@ const Contact = () => (
                 <a href={`mailto:${EMAIL}`} className="font-semibold text-[#EA580C]" onClick={() => track('email_click', { section: 'contact' })}>{EMAIL}</a>
               </p>
               <p className="mt-2 text-sm text-[#475569]">
-                Hours: {office.hours || <ConfirmNote>[to confirm]</ConfirmNote>}
+                Hours: {office.hours}
               </p>
             </article>
           ))}
@@ -127,7 +129,7 @@ const Contact = () => (
             <article key={office.key} className="overflow-hidden rounded-3xl border border-[#E2E8F0]">
               <iframe
                 title={office.mapTitle}
-                src={mapSrc(office.lines)}
+                src={mapSrc(office.mapQuery || office.lines)}
                 className="h-56 w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -136,7 +138,7 @@ const Contact = () => (
                 <h3 className="font-semibold">{office.key === 'india' ? 'Visit our New Delhi office' : 'Visit our Seattle office'}</h3>
                 <p className="mt-1 text-sm text-[#475569]">{office.lines}</p>
                 <a
-                  href={mapHref(office.lines)}
+                  href={office.mapUrl || mapHref(office.lines)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-3 inline-block text-sm font-semibold text-[#EA580C]"

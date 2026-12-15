@@ -3,8 +3,9 @@ import SEO from '../components/SEO';
 import Button from '../components/ui/Button';
 import ClosingBand from '../components/ui/ClosingBand';
 import CtaBand from '../components/ui/CtaBand';
-import Scene from '../components/ui/Scene';
 import VideoSlot from '../components/ui/VideoSlot';
+import aboutHeroImg from '../assets/who_we_are.webp';
+import aboutTeamImg from '../assets/pillar/the_people_behind_it.webp';
 import { seo } from '../data/seo';
 import { organizationSchema } from '../data/schema';
 
@@ -40,7 +41,17 @@ const About = () => (
             <Button href="/portfolio" variant="ghost" trackLabel="See our portfolio" trackSection="about">See our portfolio</Button>
           </div>
         </div>
-        <Scene className="h-64 rounded-3xl" label="JFKC team collaborating on an eLearning project" />
+        <div className="overflow-hidden rounded-3xl ring-1 ring-white/10">
+          <img
+            src={aboutHeroImg}
+            alt="JFKC team collaborating on an eLearning project"
+            className="h-64 w-full object-cover"
+            width={640}
+            height={360}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
 
@@ -56,7 +67,17 @@ const About = () => (
             We use the latest technology and proven teaching methods to design interactive modules, captivating videos, gamified quizzes and more, so learners stay engaged and motivated to succeed.
           </p>
         </div>
-        <Scene className="h-64 rounded-3xl" variant="people" />
+        <div className="overflow-hidden rounded-3xl border border-[#E2E8F0]">
+          <img
+            src={aboutTeamImg}
+            alt="Instructional designers, multimedia experts and developers at JFKC"
+            className="h-64 w-full object-cover"
+            width={640}
+            height={360}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
       <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
         <CtaBand text="Meet the team behind your next course." action="Book a free consultation" section="about" />

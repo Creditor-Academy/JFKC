@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import Button from '../components/ui/Button';
 import ClosingBand from '../components/ui/ClosingBand';
-import Scene from '../components/ui/Scene';
+import careerHeroImg from '../assets/service/service-recruitment.avif';
 import { EMAIL, PHONE_IN, PHONE_US } from '../data/site';
 import { seo } from '../data/seo';
 
@@ -34,7 +34,17 @@ const Career = () => (
             <Button href={`mailto:${EMAIL}`} variant="ghost" trackLabel="Send your CV" trackSection="career">Send your CV</Button>
           </div>
         </div>
-        <Scene className="h-64 rounded-3xl" label="JFKC team at work in the Seattle office" />
+        <div className="overflow-hidden rounded-3xl ring-1 ring-white/10">
+          <img
+            src={careerHeroImg}
+            alt="JFKC team collaborating"
+            className="h-64 w-full object-cover"
+            width={640}
+            height={360}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
 

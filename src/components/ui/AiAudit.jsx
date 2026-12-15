@@ -1,6 +1,6 @@
 import { prefillConsult, track } from '../../lib/track';
 import Button from './Button';
-import Scene from './Scene';
+import auditPreviewImg from '../../assets/pillar/impact_that_lasts.webp';
 
 const AiAudit = ({
   title,
@@ -45,7 +45,17 @@ const AiAudit = ({
             </Button>
           </div>
         </div>
-        <Scene variant="audit" className="h-56 rounded-3xl sm:h-64" label="Free AI audit preview" />
+        <div className="overflow-hidden rounded-3xl ring-1 ring-white/10">
+          <img
+            src={auditPreviewImg}
+            alt="Free AI audit preview"
+            className="h-56 w-full object-cover sm:h-64"
+            width={640}
+            height={360}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
   );

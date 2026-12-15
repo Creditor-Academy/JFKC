@@ -26,7 +26,20 @@ const LEGACY_REDIRECTS = [
   [/^\/term_conditions\/.+/, '/terms'],
   [/^\/careers$/, '/career'],
   [/^\/careers\/.+/, '/career'],
-  [/^\/product_detail\/.+/, '/products'],
+  [/^\/portfolio\/?$/, '/elearning-portfolio'],
+  [/^\/product_detail\/.+/, '/elearning-digital-innovation'],
+  [/^\/products\/?$/, '/elearning-digital-innovation'],
+  [/^\/training-modules\/?$/, '/elearning-digital-innovation'],
+  [/^\/training-delivery\/?$/, '/elearning-digital-innovation'],
+  [/^\/immersive-learning\/?$/, '/elearning-digital-innovation'],
+  [/^\/learning-technology\/?$/, '/elearning-digital-innovation'],
+  [/^\/services\/content-design\/?$/, '/elearning-digital-innovation'],
+  [/^\/services\/data-translation-localization\/?$/, '/elearning-digital-innovation'],
+  [/^\/services\/it-assets-amc\/?$/, '/'],
+  [/^\/services\/elearning-digital-innovation\/?$/, '/elearning-digital-innovation'],
+  [/^\/services\/cpa-bookkeeping\/?$/, '/bookkeeping-accounting-cpa'],
+  [/^\/services\/recruitment-staffing\/?$/, '/staff-augmentation-payroll'],
+  [/^\/services\/digital-marketing\/?$/, '/digital-marketing-web-brand'],
 ]
 
 const legacyTarget = (pathname) => {

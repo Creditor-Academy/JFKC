@@ -956,7 +956,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'Some off-the-shelf training courses can be lightly edited, for example by adding a company logo, an introduction or a short policy section. Deeper changes, such as showing your own systems or approval steps, usually need custom development. Teams that want to adapt existing material can explore [content and design services](/services/content-design).',
+        text: 'Some off-the-shelf training courses can be lightly edited, for example by adding a company logo, an introduction or a short policy section. Deeper changes, such as showing your own systems or approval steps, usually need custom development. Teams that want to adapt existing material can explore [e-learning](/elearning-digital-innovation).',
       },
       { type: 'h2', text: 'Custom E-Learning vs. Off-the-Shelf Training: Key Differences' },
       {
@@ -1147,14 +1147,12 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'Learn more about JFKC’s [e-learning and digital innovation services](/services/elearning-digital-innovation), [content and design services](/services/content-design) and [translation and localization services](/services/data-translation-localization), or see [all JFKC services](/services). To discuss your training requirements, [contact JFKC](/contact).',
+        text: 'Learn more about JFKC’s [e-learning](/elearning-digital-innovation), or see [all JFKC services](/services). To discuss your training requirements, [contact JFKC](/contact).',
       },
       {
         type: 'links',
         items: [
-          { label: 'E-Learning & Digital Innovation', href: '/services/elearning-digital-innovation' },
-          { label: 'Content & Design Services', href: '/services/content-design' },
-          { label: 'Translation & Localization', href: '/services/data-translation-localization' },
+          { label: 'E-learning', href: '/elearning-digital-innovation' },
           { label: 'All services', href: '/services' },
           { label: 'Contact JFKC', href: '/contact' },
         ],
@@ -2308,10 +2306,9 @@ export const blogs = [
       {
         type: 'links',
         items: [
-          { label: 'CPA, Bookkeeping & Accounting', href: '/services/cpa-bookkeeping' },
+          { label: 'Bookkeeping & CPA', href: '/bookkeeping-accounting-cpa' },
           { label: 'All services', href: '/services' },
           { label: 'Contact', href: '/contact' },
-          { label: 'Products', href: '/products' },
         ],
       },
       { type: 'h2', text: 'Frequently Asked Questions' },

@@ -1,24 +1,24 @@
 export const seo = {
   home: {
-    title: 'Custom eLearning Company in India | JF Knowledge Centre',
+    title: 'AI Adoption and Technology | JF Knowledge Centre',
     description:
-      'JF Knowledge Centre builds custom eLearning, instructional design, immersive learning and LMS solutions for corporate teams in India and worldwide.',
+      'JF Knowledge Centre builds custom AI-enabled products and solutions that help organisations improve their workforce and their costs, with expert review.',
     keywords:
       'JF Knowledge Centre, e-learning solutions, LMS development, digital learning, instructional design, corporate training',
     path: '/',
   },
   about: {
-    title: 'About JF Knowledge Centre | eLearning Company in New Delhi',
+    title: 'About JF Knowledge Centre | AI Adoption',
     description:
-      'Meet JF Knowledge Centre, a New Delhi eLearning company designing custom courses, immersive learning and learning technology for enterprise teams.',
+      'JF Knowledge Centre is an AI adoption and technology company. The work sits in four pillars, and a person reviews it.',
     keywords:
       'about JF Knowledge Centre, JF Knowledge Centre, e-learning company, learning solutions, digital education, corporate learning',
     path: '/about',
   },
   contact: {
-    title: 'Contact JF Knowledge Centre | Custom eLearning Enquiries',
+    title: 'Contact JF Knowledge Centre | Talk with the Team',
     description:
-      'Contact JF Knowledge Centre to discuss custom eLearning, instructional design, LMS or training projects. Share your brief and our team will get back to you.',
+      'Share a short brief with JF Knowledge Centre. We reply within 1 business day. India and United States offices and hours are on this page.',
     keywords:
       'contact JF Knowledge Centre, e-learning consultation, business enquiries, corporate training services, learning solutions contact',
     path: '/contact',
@@ -26,7 +26,7 @@ export const seo = {
   career: {
     title: 'Careers at JF Knowledge Centre | eLearning & Design Jobs',
     description:
-      'Explore careers at JF Knowledge Centre in instructional design, eLearning development, multimedia and learning technology. See open roles and apply.',
+      'Careers at JF Knowledge Centre in instructional design, eLearning and multimedia. No open roles right now. Send a CV and we will be in touch.',
     keywords:
       'JF Knowledge Centre careers, jobs at JF Knowledge Centre, e-learning jobs, instructional design careers, digital learning jobs',
     path: '/career',
@@ -48,132 +48,36 @@ export const seo = {
     path: '/terms',
   },
   services: {
-    title: 'eLearning & Corporate Training | JF Knowledge Centre',
+    title: 'Four AI adoption pillars | JFKC',
     description:
-      'Explore JF Knowledge Centre services: custom eLearning, instructional design, immersive learning, learning technology, training delivery and localization.',
+      'Four pillars at JF Knowledge Centre: e-learning and content, accounting, staff augmentation and payroll, and digital marketing with websites and brand.',
     keywords:
       'JF Knowledge Centre services, business services, e-learning services, CPA bookkeeping, recruitment, IT asset management, digital marketing',
     path: '/services',
   },
-  products: {
-    title: 'Athena LMS & AI Learning Products | JF Knowledge Centre',
-    description:
-      'Explore Athena LMS products from JF Knowledge Centre: an LMS with AI course creation, virtual studio, eBooks and a website builder in one platform.',
-    keywords:
-      'Athena Learning Products, digital learning products, microlearning, e-learning content libraries, gamification, VR training',
-    path: '/products',
-  },
   portfolio: {
-    title: 'eLearning Portfolio by Industry | JF Knowledge Centre',
+    title: 'E-learning Portfolio | JF Knowledge Centre',
     description:
-      'See JF Knowledge Centre eLearning and training projects across BFSI, healthcare, manufacturing, aviation, government and more industries.',
+      'Custom courses we design and build. Samples of branching scenarios, gamification, micro-learning, and content creation will be added here.',
     keywords:
       'JF Knowledge Centre portfolio, e-learning portfolio, digital learning projects, instructional design samples, corporate training portfolio',
-    path: '/portfolio',
+    path: '/elearning-portfolio',
   },
   blog: {
-    title: 'eLearning & Learning Design Blog | JF Knowledge Centre',
+    title: 'Journal | Learning, Finance, Staffing and Marketing | JFKC',
     description:
-      'Read JF Knowledge Centre articles on custom eLearning, instructional design, learning technology and training strategy.',
+      'Notes from JF Knowledge Centre on learning design, bookkeeping, staffing, and digital marketing.',
     keywords:
       'JF Knowledge Centre blog, learning design articles, digital learning insights, corporate training blog, e-learning journal',
     path: '/blog',
   },
-  'training-modules': {
-    title: 'Compliance, Leadership & Onboarding Modules | JFKC',
+  ai: {
+    title: 'AI at JFKC | Powered by Grok Bot',
     description:
-      'Ready and custom training modules for compliance, leadership, onboarding, soft skills and storytelling, built for corporate learners.',
-    keywords:
-      'training modules, onboarding training, leadership programs, compliance training, soft skills modules, DEI learning',
-    path: '/training-modules',
+      'How JF Knowledge Centre works with Grok Bot: AI teammates draft and report, and a person reviews every deliverable.',
+    keywords: 'JFKC AI, Grok Bot, AI adoption, AI teammates',
+    path: '/ai',
   },
-  'training-delivery': {
-    title: 'Training Delivery Services | VILT, ILT & Blended | JFKC',
-    description:
-      'Training delivery services for virtual instructor-led, classroom and blended programmes, run by JF Knowledge Centre for corporate teams.',
-    keywords:
-      'training delivery, interactive videos, micro-learning, online courses, blended learning, VILT training',
-    path: '/training-delivery',
-  },
-  'immersive-learning': {
-    title: 'Immersive Learning Solutions | Gamification & VR | JFKC',
-    description:
-      'Immersive learning solutions using gamification, branching scenarios, video-based and VR training to build real skills, not just knowledge.',
-    keywords:
-      'immersive learning, gamification, scenario-based learning, VR simulations, AR learning, custom learning games',
-    path: '/immersive-learning',
-  },
-  'learning-technology': {
-    title: 'LMS & Learning Tech Solutions | JF Knowledge Centre',
-    description:
-      'Learning technology solutions: LMS for corporate training, LXP, learning portals and integrations, including custom LMS development.',
-    keywords:
-      'learning technology, LMS platform, LXP expertise, learning portal, authoring tools, interactive video framework',
-    path: '/learning-technology',
-  },
-};
-
-export const getServiceSeo = (slug) => {
-  const map = {
-    'content-design': {
-      title: 'Instructional Design | ILT, VILT & eLearning | JFKC',
-      description:
-        'Instructional design services for ILT, VILT and eLearning. JF Knowledge Centre turns your subject matter into courses people finish and apply.',
-      keywords:
-        'e-learning content design, instructional design services, custom e-learning development, interactive learning content, multimedia learning',
-      path: '/services/content-design',
-    },
-    'recruitment-staffing': {
-      title: 'Recruitment & Staff Augmentation | JF Knowledge Centre',
-      description:
-        'Recruitment, staffing and staff augmentation support from JF Knowledge Centre to help you hire the right talent at the right time.',
-      keywords:
-        'recruitment services, staffing solutions, staff augmentation, talent acquisition, workforce solutions, recruitment support',
-      path: '/services/recruitment-staffing',
-    },
-    'it-assets-amc': {
-      title: 'IT AMC & IT Asset Management | JF Knowledge Centre',
-      description:
-        'IT annual maintenance and asset management services from JF Knowledge Centre covering laptops, hardware and web support.',
-      keywords:
-        'IT asset management, IT AMC services, annual maintenance contract, IT infrastructure support, technology asset management',
-      path: '/services/it-assets-amc',
-    },
-    'cpa-bookkeeping': {
-      title: 'CPA Bookkeeping & Accounting | JF Knowledge Centre',
-      description:
-        'Bookkeeping and accounting services combining CPA expertise with AI-assisted workflows for clearer, faster financial reporting.',
-      keywords:
-        'CPA bookkeeping services, AI bookkeeping, outsourced bookkeeping, accounting services, financial reporting, bookkeeping automation',
-      path: '/services/cpa-bookkeeping',
-    },
-    'data-translation-localization': {
-      title: 'eLearning Translation & Localization | JFKC',
-      description:
-        'eLearning translation and localization services that adapt courses, voice-overs and on-screen text for global learners, plus data annotation support.',
-      keywords:
-        'data translation services, content localization, translation services, multilingual content, global localization, international content',
-      path: '/services/data-translation-localization',
-    },
-    'digital-marketing': {
-      title: 'Digital Marketing | SEO & SMO | JF Knowledge Centre',
-      description:
-        'Digital marketing services from JF Knowledge Centre covering SEO, social media optimization and performance campaigns.',
-      keywords:
-        'digital marketing services, SEO services, content marketing, online marketing, digital strategy, business visibility',
-      path: '/services/digital-marketing',
-    },
-    'elearning-digital-innovation': {
-      title: 'Custom eLearning | Microlearning & Gamification',
-      description:
-        'Custom eLearning development services: microlearning, gamification, video-based and mobile learning built around your business goals.',
-      keywords:
-        'e-learning solutions, digital learning innovation, LMS solutions, corporate e-learning, learning technology, digital training',
-      path: '/services/elearning-digital-innovation',
-    },
-  };
-
-  return map[slug] || seo.services;
 };
 
 export const getIndustrySeo = (slug) => {

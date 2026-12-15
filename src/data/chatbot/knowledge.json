@@ -1,0 +1,477 @@
+{
+  "fallback": {
+    "answer": "I am not confident that is answered on the site. I only use published JFKC pages, and I will not guess a price, client, or timeline. Send a note, use WhatsApp, call, or book a free consultation.",
+    "links": [
+      { "label": "Book a free consultation", "to": "/contact#consult" }
+    ]
+  },
+  "chips": [
+    { "label": "Services", "intent": "services-overview" },
+    { "label": "Bookkeeping & Accounting", "intent": "bookkeeping" },
+    { "label": "Free AI Audit", "intent": "free-ai-audit" },
+    { "label": "Pricing", "intent": "pricing" },
+    { "label": "Contact/Hours", "intent": "hours" },
+    { "label": "Careers", "intent": "careers" },
+    { "label": "Portfolio/Samples", "intent": "portfolio-samples" }
+  ],
+  "intents": [
+    {
+      "id": "services-overview",
+      "title": "Services",
+      "questions": ["what services do you offer", "what do you do", "list your services", "what can jfkc help with", "services hub", "four pillars"],
+      "answer": "JF Knowledge Centre publishes four services: E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing.",
+      "links": [
+        { "label": "E-learning", "to": "/elearning-digital-innovation" },
+        { "label": "Bookkeeping & CPA", "to": "/bookkeeping-accounting-cpa" },
+        { "label": "Staffing & Payroll", "to": "/staff-augmentation-payroll" },
+        { "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }
+      ]
+    },
+    {
+      "id": "content-design",
+      "title": "Content and Design",
+      "questions": ["instructional design", "content design services", "what is content and design", "do you storyboard courses", "curriculum design", "learning content design"],
+      "answer": "Content & Design is instructional design for ILT, VILT, eLearning, and blended programmes, from needs analysis through storyboarding and delivery.",
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "content-ilt-vilt",
+      "title": "ILT and VILT design",
+      "questions": ["do you design ilt and vilt content", "instructor led training materials", "facilitator guides", "classroom and virtual training design", "immersive ilt"],
+      "answer": "Yes. Content & Design includes instructor-led training, immersive ILT, and virtual instructor-led programmes, with facilitator guides and participant materials.",
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }, { "label": "Training Delivery", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "content-existing",
+      "title": "Existing content",
+      "questions": ["we already have content can you work with it", "redesign our old courses", "migrate legacy courses", "update existing training material"],
+      "answer": "Yes. JFKC can redesign existing material and migrate legacy courses to current formats.",
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "lms-ready",
+      "title": "LMS compatibility",
+      "questions": ["will courses run in our lms", "are you scorm ready", "xapi packages", "lms ready content", "mobile friendly courses"],
+      "answer": "Yes. Courses are mobile-friendly and LMS-ready, and can be packaged as SCORM or xAPI for the LMS you already use.",
+      "links": [{ "label": "Learning Technology", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "elearning",
+      "title": "Custom eLearning",
+      "questions": ["custom elearning development", "do you build elearning", "level 1 to 5 courses", "digital learning courses", "custom online courses"],
+      "answer": "E-Learning & Digital Innovation is custom eLearning from Level 1 to Level 5, including micro-learning, simulations, gamification, video, and mobile learning.",
+      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "elearning-formats",
+      "title": "eLearning formats",
+      "questions": ["what elearning formats do you build", "microlearning nuggets", "simulations and scenarios", "mobile learning modules", "video based courses"],
+      "answer": "Formats include Level 1 to 5 courses, micro-learning, simulations and scenarios, gamification, video-based learning, and mobile learning.",
+      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "recruitment",
+      "title": "Recruitment",
+      "questions": ["recruitment and staffing", "do you hire for us", "staff augmentation", "contract staffing", "permanent recruitment", "find candidates"],
+      "answer": "Recruitment & Staffing covers permanent hiring, contract staffing, and staff augmentation. Candidates are screened against the role before they reach you. Hiring spans IT, digital, sales, leadership, and operations, scoped to the brief.",
+      "links": [{ "label": "Recruitment & Staffing", "to": "/staff-augmentation-payroll" }]
+    },
+    {
+      "id": "it-amc",
+      "title": "IT assets and AMC",
+      "questions": ["it amc", "hardware maintenance contract", "it asset management", "laptop support", "device provisioning", "annual maintenance"],
+      "answer": "IT Assets & AMC is not a published service. The four services are E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing.",
+      "links": [
+        { "label": "E-learning", "to": "/elearning-digital-innovation" },
+        { "label": "Bookkeeping & CPA", "to": "/bookkeeping-accounting-cpa" },
+        { "label": "Staffing & Payroll", "to": "/staff-augmentation-payroll" },
+        { "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }
+      ]
+    },
+    {
+      "id": "it-websites",
+      "title": "Website maintenance",
+      "questions": ["do you maintain websites", "website technical support", "site upkeep"],
+      "answer": "Website creation is part of Digital Marketing. Hardware maintenance is not a published service.",
+      "links": [{ "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }]
+    },
+    {
+      "id": "bookkeeping",
+      "title": "Bookkeeping and Accounting",
+      "questions": ["bookkeeping and accounting", "cpa bookkeeping", "do you do the books", "outsourced accounting", "monthly bookkeeping", "bookkeeping service", "do you do bank reconciliation", "do you reconcile the bank accounts", "payables and receivables"],
+      "answer": "Bookkeeping & Accounting includes monthly bookkeeping, payables and receivables, bank reconciliations, financial reporting, and year-end support. The page is Bookkeeping, Accounting and CPA Services.",
+      "links": [{ "label": "Bookkeeping & Accounting", "to": "/bookkeeping-accounting-cpa" }]
+    },
+    {
+      "id": "bookkeeping-hybrid",
+      "title": "CA and AI bookkeeping",
+      "questions": ["chartered accountant review", "hybrid bookkeeping model", "ai and a ca", "who reviews the books", "ca plus ai"],
+      "answer": "AI is used to speed up capture and categorisation. A Chartered Accountant reviews the work before you rely on the reports.",
+      "links": [{ "label": "Bookkeeping & Accounting", "to": "/bookkeeping-accounting-cpa" }]
+    },
+    {
+      "id": "bookkeeping-who",
+      "title": "Who bookkeeping is for",
+      "questions": ["who is bookkeeping for", "small business accounting", "startup bookkeeping", "outsourced books without a full time hire"],
+      "answer": "It is for small and medium businesses, startups preparing to grow, and companies that want outsourced accounting without hiring a full-time team.",
+      "links": [{ "label": "Bookkeeping & Accounting", "to": "/bookkeeping-accounting-cpa" }]
+    },
+    {
+      "id": "translation",
+      "title": "Translation and localization",
+      "questions": ["translation and localization", "do you localize courses", "voice over in another language", "data annotation", "adapt content for another market"],
+      "answer": "Translation and localization is not a separate service. Course work is part of E-learning.",
+      "links": [{ "label": "E-learning", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "translation-languages",
+      "title": "Languages",
+      "questions": ["which languages do you cover", "how many languages", "can you translate into my language", "language pairs", "do you speak other languages"],
+      "answer": "The published pages do not list languages. Course work is part of E-learning. Ask us about yours.",
+      "links": [{ "label": "E-learning", "to": "/elearning-digital-innovation" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
+    },
+    {
+      "id": "marketing",
+      "title": "Digital marketing",
+      "questions": ["digital marketing services", "seo services", "social media marketing", "do you run campaigns", "content marketing"],
+      "answer": "Digital marketing covers SEO, social, content, and performance campaigns, scoped to the goal rather than every channel at once. It can sit alongside the learning work.",
+      "links": [{ "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }]
+    },
+    {
+      "id": "marketing-guarantee",
+      "title": "Rankings and revenue",
+      "questions": ["do you guarantee rankings", "can you guarantee revenue", "seo guarantee"],
+      "answer": "No. Rankings and revenue are not guaranteed. The work is agreed, measured, and adjusted. Results depend on the offer, the site, and the market.",
+      "links": [{ "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }]
+    },
+    {
+      "id": "immersive",
+      "title": "Immersive learning",
+      "questions": ["immersive learning", "gamification", "branching scenarios", "vr simulations", "scenario based learning", "ar training"],
+      "answer": "Immersive Learning includes gamification, scenarios, branching stories, video, and VR or AR practice, built so people can apply a skill.",
+      "links": [{ "label": "Immersive Learning", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "learning-tech",
+      "title": "Learning technology",
+      "questions": ["learning technology", "lxp expertise", "learning portals", "interactive video framework", "migrate old elearning", "authoring tools"],
+      "answer": "Learning Technology covers LMS and LXP work, learning portals, interactive video, authoring tools, and moving legacy courses onto current tools. Athena is JFKC's own learning platform.",
+      "links": [{ "label": "Learning Technology", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "athena-lms",
+      "title": "Athena LMS",
+      "questions": ["what is athena lms", "do you have your own lms", "athena platform", "visit athena", "ai powered lms"],
+      "answer": "Yes. Athena is JFKC's AI-powered LMS for delivering courses, tracking progress, and managing training at scale. It does not replace a client's LMS unless you choose it.",
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }, { "label": "Visit Athena LMS", "href": "https://lmsathena.com/" }]
+    },
+    {
+      "id": "training-delivery",
+      "title": "Training delivery",
+      "questions": ["training delivery", "what is vilt", "virtual classroom delivery", "blended learning delivery", "ilt delivery", "how do you deliver training"],
+      "answer": "Training Delivery covers virtual classrooms, in-person sessions, online courses, mobile learning, micro-learning, and blended programmes.",
+      "links": [{ "label": "Training Delivery", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "training-modules",
+      "title": "Training modules",
+      "questions": ["training modules", "compliance module", "onboarding module", "leadership training module", "soft skills modules", "dei training"],
+      "answer": "Training Modules include induction and onboarding, leadership, compliance, storytelling, product training, soft skills, diversity equity and inclusion, and authoring tools such as Storyline, Captivate, Camtasia, and Lectora.",
+      "links": [{ "label": "Training Modules", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "products",
+      "title": "Products",
+      "questions": ["what products do you have", "athena products", "your software", "product suite", "list the products"],
+      "answer": "The product suite is Athena LMS, AI ebook Athena, WebStudio, Virtual Studio, AI Course Creator, and an AI Chatbot product that is marked coming soon. The clips on the Products page are JFKC samples, not a recording of your account.",
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "product-ebook",
+      "title": "AI ebook",
+      "questions": ["ai ebook athena", "turn pdf into a booklet", "ebook product"],
+      "answer": "AI ebook Athena turns PDFs into interactive digital booklets learners can open on any device.",
+      "links": [{ "label": "Open E-book Athena", "href": "https://ebook.lmsathena.com/" }]
+    },
+    {
+      "id": "product-webstudio",
+      "title": "WebStudio",
+      "questions": ["what is webstudio", "website builder", "build a site with athena"],
+      "answer": "WebStudio is a website builder for polished, on-brand sites without a long development cycle.",
+      "links": [{ "label": "Open WebStudio", "href": "https://webstudio.lmsathena.com/" }]
+    },
+    {
+      "id": "product-studio",
+      "title": "Virtual Studio",
+      "questions": ["virtual studio", "ai avatar videos", "text to video avatars"],
+      "answer": "Virtual Studio creates videos with lifelike AI avatars from text, in the language you need.",
+      "links": [{ "label": "Open Virtual Studio", "href": "https://virtualstudio.lmsathena.com/" }]
+    },
+    {
+      "id": "product-creator",
+      "title": "AI Course Creator",
+      "questions": ["ai course creator", "author a course with ai", "start creating courses"],
+      "answer": "AI Course Creator is for designing interaction-rich courses with AI-assisted authoring.",
+      "links": [{ "label": "Start creating", "href": "https://lmsathena.com/signup" }]
+    },
+    {
+      "id": "product-chatbot",
+      "title": "AI Chatbot product",
+      "questions": ["is the ai chatbot product available", "video agents chatbot", "athena chatbot coming soon"],
+      "answer": "The AI Chatbot product on the Products page is marked coming soon. It is a product for human-like AI video agents. This website helper is separate and only answers from published pages.",
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "portfolio-samples",
+      "title": "Portfolio samples",
+      "questions": ["show me samples", "showreel", "portfolio videos", "sample work", "watch a demo", "clear conversations"],
+      "answer": "The portfolio describes six sample types: a Clear Conversations e-learning demo, a Storyline branching scenario, a gamified module, an avatar presenter lesson, a whiteboard explainer, and custom interactions. The site does not play those files. They are samples, not client case studies.",
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
+    },
+    {
+      "id": "industries",
+      "title": "Industries",
+      "questions": ["which industries do you work with", "how many industries", "13 industries", "do you work in healthcare", "banking training", "industry samples"],
+      "answer": "There are 13 industry pages: BFSI and fintech, retail FMCG and e-commerce, logistics and supply chain, corporate, healthcare and pharma, aviation, automobiles and manufacturing, oil and gas, IT and business intelligence, universities and edtech, hospitality and tourism, telecommunications, and government and public sector. Each page plays a JFKC sample, not a client case study.",
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
+    },
+    {
+      "id": "about",
+      "title": "About",
+      "questions": ["who are you", "about jf knowledge centre", "about the company", "what is jfkc", "your mission"],
+      "answer": "JF Knowledge Centre publishes four services: E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing. Offices are in New Delhi and Seattle.",
+      "links": [{ "label": "About", "to": "/about" }]
+    },
+    {
+      "id": "careers",
+      "title": "Careers",
+      "questions": ["are you hiring", "any open roles", "can i send a cv", "jobs at jfkc", "careers", "work with you"],
+      "answer": "No open roles right now. Send us your CV and we'll be in touch at project.manager@jfknowledge.com.",
+      "links": [{ "label": "Careers", "to": "/career" }, { "label": "Email your CV", "href": "mailto:project.manager@jfknowledge.com" }]
+    },
+    {
+      "id": "free-ai-audit",
+      "title": "Free AI Audit",
+      "questions": ["free ai audit", "what is the ai audit", "no obligation review", "audit my training", "get my free ai audit"],
+      "answer": "The Free AI Audit is a no-obligation review of how your organisation trains, hires, markets, or operates, and where JFKC could help. You receive a short report with opportunities and recommendations. There is no obligation to proceed. It is the only download-style offer. There is no separate file to download.",
+      "links": [{ "label": "Contact", "to": "/contact#consult" }]
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing",
+      "questions": ["how much does it cost", "what are your prices", "pricing", "do you publish fees", "custom quote", "how much is bookkeeping", "what does elearning cost", "send me a rate card"],
+      "answer": "Custom quote. Book a free consultation and we will scope the work. We do not publish prices.",
+      "links": [{ "label": "Book a free consultation", "to": "/contact#consult" }]
+    },
+    {
+      "id": "reply-time",
+      "title": "Reply time",
+      "questions": ["how fast do you reply", "when will you get back to me", "reply time", "response time", "how soon do you answer"],
+      "answer": "We reply within 1 business day.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "phones",
+      "title": "Phone numbers",
+      "questions": ["what is your phone number", "call india", "us phone number", "how do i call you", "telephone"],
+      "answer": "India and WhatsApp: +91 98182 38969. US: +1 (425) 400-9246.",
+      "links": [{ "label": "Call India", "href": "tel:+919818238969" }, { "label": "Call US", "href": "tel:+14254009246" }]
+    },
+    {
+      "id": "whatsapp",
+      "title": "WhatsApp",
+      "questions": ["whatsapp number", "message you on whatsapp", "is whatsapp the india number", "chat on whatsapp"],
+      "answer": "WhatsApp is the India number, +91 98182 38969.",
+      "links": [{ "label": "WhatsApp", "href": "https://wa.me/919818238969" }]
+    },
+    {
+      "id": "email",
+      "title": "Email",
+      "questions": ["what is your email", "email address", "project manager email", "how do i email you"],
+      "answer": "Email project.manager@jfknowledge.com.",
+      "links": [{ "label": "Email", "href": "mailto:project.manager@jfknowledge.com" }]
+    },
+    {
+      "id": "office-india",
+      "title": "New Delhi office",
+      "questions": ["new delhi address", "india office", "where in delhi", "jasola office", "omaxe square"],
+      "answer": "India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025. Monday–Friday, 9:00 AM – 7:00 PM IST.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "office-seattle",
+      "title": "Seattle office",
+      "questions": ["seattle address", "us office", "600 1st ave", "where in seattle", "washington office"],
+      "answer": "United States: 600 1st Ave, Seattle, WA 98104. Monday–Friday, 9:00 AM – 5:00 PM PST.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "hours",
+      "title": "Office hours",
+      "questions": ["what are your hours", "when are you open", "business hours", "opening times", "contact hours"],
+      "answer": "New Delhi: Monday–Friday, 9:00 AM – 7:00 PM IST. Seattle: Monday–Friday, 9:00 AM – 5:00 PM PST.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "hours-india",
+      "title": "India hours",
+      "questions": ["india office hours", "delhi opening hours", "ist hours", "what time are you open in india"],
+      "answer": "New Delhi is open Monday–Friday, 9:00 AM – 7:00 PM IST.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "hours-us",
+      "title": "Seattle hours",
+      "questions": ["seattle office hours", "us opening hours", "pst hours", "est hours", "what time are you open in seattle"],
+      "answer": "Seattle is open Monday–Friday, 9:00 AM – 5:00 PM PST.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "onsite-support",
+      "title": "On-site support",
+      "questions": ["do you support on site", "on site or remote", "can you come to our office", "which cities do you cover", "remote it support"],
+      "answer": "On-site IT support is not a published service. The four services are E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing.",
+      "links": [{ "label": "Book a free consultation", "to": "/contact#consult" }]
+    },
+    {
+      "id": "consultation",
+      "title": "Free consultation",
+      "questions": ["book a free consultation", "talk to a specialist", "how do we start", "how do i get started", "request a call", "no obligation consultation"],
+      "answer": "Book a free consultation. Share your name, phone, work email, and company. We reply within 1 business day. A specialist replies. This is not a call centre.",
+      "links": [{ "label": "Book a free consultation", "to": "/contact#consult" }]
+    },
+    {
+      "id": "where-based",
+      "title": "Where you are based",
+      "questions": ["where are you based", "where are your offices", "two offices", "india and seattle", "locations"],
+      "answer": "Two offices. India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025, Monday–Friday, 9:00 AM – 7:00 PM IST. United States: 600 1st Ave, Seattle, WA 98104, Monday–Friday, 9:00 AM – 5:00 PM PST.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "questions": ["linkedin", "social media profile", "company linkedin", "where are you on social"],
+      "answer": "The only social link published on the site is LinkedIn.",
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/" }]
+    },
+    {
+      "id": "start-date",
+      "title": "When work starts",
+      "questions": ["how quickly can we start", "when can you begin", "start date", "how soon can a project start"],
+      "answer": "We agree a start date after the consultation, once the scope is clear. There is no published turnaround beyond the 1 business day reply.",
+      "links": [{ "label": "Book a free consultation", "to": "/contact#consult" }]
+    },
+    {
+      "id": "process",
+      "title": "How a learning project works",
+      "questions": ["how does a project work", "needs analysis to delivery", "what are the steps", "learning project process", "from brief to delivery"],
+      "answer": "A learning project typically runs needs analysis, curriculum design, SME validation, instructional design, then delivery as ILT, VILT, eLearning, or blended, LMS-ready. Step 1 is a free consultation.",
+      "links": [{ "label": "E-learning", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "blog",
+      "title": "Journal",
+      "questions": ["do you have a blog", "journal articles", "read your articles", "latest insights"],
+      "answer": "The JFKC Journal has articles on custom eLearning, off-the-shelf training, and bookkeeping. The latest pieces are linked from the home page and the blog index.",
+      "links": [{ "label": "Blog", "to": "/blog" }]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and terms",
+      "questions": ["privacy policy", "terms and conditions", "legal pages"],
+      "answer": "Privacy and terms are published on their own pages.",
+      "links": [{ "label": "Privacy", "to": "/privacy" }, { "label": "Terms", "to": "/terms" }]
+    },
+    {
+      "id": "one-partner",
+      "title": "One partner",
+      "questions": ["can one company do learning and finance", "learning and bookkeeping together", "one accountable partner", "do you only do training"],
+      "answer": "JFKC can be one partner across the four published services: E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing. You can also use a single service.",
+      "links": [{ "label": "All services", "to": "/services" }]
+    },
+    {
+      "id": "sme",
+      "title": "Subject experts",
+      "questions": ["do subject matter experts review content", "sme validation", "who checks accuracy"],
+      "answer": "Learning projects include SME validation so accuracy is checked by experts before design and delivery.",
+      "links": [{ "label": "Content & Design", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "microlearning",
+      "title": "Micro-learning",
+      "questions": ["do you make microlearning", "short modules", "bite sized learning", "performance support"],
+      "answer": "Yes. Micro-learning and performance support are part of Content & Design and of E-Learning & Digital Innovation. They are short formats learners use on the job.",
+      "links": [{ "label": "E-Learning & Digital Innovation", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "blended",
+      "title": "Blended learning",
+      "questions": ["blended learning", "classroom plus digital", "mix of ilt and elearning"],
+      "answer": "Blended programmes combine classroom and digital learning. Training Delivery also covers blended programmes.",
+      "links": [{ "label": "Training Delivery", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "authoring",
+      "title": "Authoring tools",
+      "questions": ["storyline training", "articulate storyline", "adobe captivate", "camtasia", "lectora"],
+      "answer": "Training Modules include a hands-on introduction to Articulate Storyline, Adobe Captivate, Camtasia, and Lectora. Learning Technology also covers authoring-tool guidance.",
+      "links": [{ "label": "Training Modules", "to": "/elearning-digital-innovation" }]
+    },
+    {
+      "id": "not-a-case-study",
+      "title": "Client stories",
+      "questions": ["client logos", "testimonials", "case studies", "who are your clients", "customer reviews"],
+      "answer": "Client logos, testimonials, and case-study results are not published on the site. Portfolio cards describe sample types. They are not client case studies.",
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
+    },
+    {
+      "id": "contact-page",
+      "title": "Contact page",
+      "questions": ["how do i contact you", "contact form", "talk to the team", "send a brief"],
+      "answer": "Use the contact form, call, WhatsApp, or email project.manager@jfknowledge.com. We reply within 1 business day.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "india-phone",
+      "title": "India phone",
+      "questions": ["india phone number", "delhi phone", "call the india office", "+91 number"],
+      "answer": "The India number is +91 98182 38969. The same number is used for WhatsApp.",
+      "links": [{ "label": "Call India", "href": "tel:+919818238969" }, { "label": "WhatsApp", "href": "https://wa.me/919818238969" }]
+    },
+    {
+      "id": "us-phone",
+      "title": "US phone",
+      "questions": ["us phone number", "seattle phone", "international number", "425 number"],
+      "answer": "The US number is +1 (425) 400-9246.",
+      "links": [{ "label": "Call US", "href": "tel:+14254009246" }]
+    },
+    {
+      "id": "samples-industry",
+      "title": "Industry sample",
+      "questions": ["watch a sample for my industry", "industry video", "sample module for healthcare", "bfsi sample"],
+      "answer": "Open an industry page for that sector. The page shows a designed screen and a description. It is not a client film.",
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
+    },
+    {
+      "id": "guarantee-learning",
+      "title": "Completion claims",
+      "questions": ["do you guarantee completion rates", "what results do you promise", "roi of training"],
+      "answer": "The site does not publish completion rates, ROI figures, or client results. A project starts from the goal, the audience, and the outcome, then a custom quote.",
+      "links": [{ "label": "Book a free consultation", "to": "/contact#consult" }]
+    },
+    {
+      "id": "specialist",
+      "title": "Who replies",
+      "questions": ["is this a call centre", "who replies to the form", "do i talk to a specialist"],
+      "answer": "A JFKC specialist replies. This is not a call centre. We reply within 1 business day.",
+      "links": [{ "label": "Contact", "to": "/contact" }]
+    },
+    {
+      "id": "web-and-learning",
+      "title": "WebStudio versus courses",
+      "questions": ["can you build our website and our courses", "website and elearning", "webstudio and lms together"],
+      "answer": "WebStudio is the website builder in the Athena suite. Courses are built as eLearning and can run in your LMS or in Athena. They are separate products on the Products page.",
+      "links": [{ "label": "Products", "to": "/elearning-digital-innovation" }]
+    }
+  ]
+}

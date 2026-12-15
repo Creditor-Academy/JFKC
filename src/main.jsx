@@ -28,7 +28,7 @@ const preloadRoute = () => {
   if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/')) {
     return import('./pages/ElearningPillar.jsx')
   }
-  if (path === '/portfolio') return import('./pages/Portfolio.jsx')
+  if (path === '/elearning-portfolio' || path === '/portfolio') return import('./pages/Portfolio.jsx')
   if (path.startsWith('/portfolio/')) return import('./pages/IndustryDetail.jsx')
   if (path === '/blog') return import('./pages/Blog.jsx')
   if (path.startsWith('/blog/')) return import('./pages/BlogDetail.jsx')

@@ -7,7 +7,7 @@ import { DarkCta, DarkHero } from '../components/site/DarkPage';
 export default function IndustryDetail() {
   const { slug } = useParams();
   const industry = getIndustryBySlug(slug);
-  if (!industry) return <Navigate to="/portfolio" replace />;
+  if (!industry) return <Navigate to="/elearning-portfolio" replace />;
   const metadata = getIndustrySeo(slug);
 
   return (
@@ -20,7 +20,7 @@ export default function IndustryDetail() {
         image="/photos/work-learn-1280.webp"
         imageAlt="A person working on a laptop"
       >
-        <Link to="/portfolio" className="mt-6 inline-flex text-sm font-semibold text-[#F97316]">Back to portfolio</Link>
+        <Link to="/elearning-portfolio" className="mt-6 inline-flex text-sm font-semibold text-[#F97316]">Back to portfolio</Link>
       </DarkHero>
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <h2 className="text-3xl font-semibold">Learning for {industry.name}</h2>

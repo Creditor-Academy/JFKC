@@ -82,7 +82,8 @@ export function AppShell() {
           <Route path="/career" element={<Career />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/elearning-portfolio" element={<Portfolio />} />
+          <Route path="/portfolio" element={<RedirectTo to="/elearning-portfolio" />} />
           <Route path="/portfolio/:slug" element={<IndustryDetail />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceRedirect />} />

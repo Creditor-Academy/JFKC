@@ -92,7 +92,8 @@ const CRUMB_LABELS = {
   '/privacy': 'Privacy Policy',
   '/terms': 'Terms and Conditions',
   '/services': 'Services',
-  '/portfolio': 'Portfolio',
+  '/portfolio': 'E-learning portfolio',
+  '/elearning-portfolio': 'E-learning portfolio',
   '/blog': 'Blog',
 };
 
@@ -120,7 +121,7 @@ export const breadcrumbSchema = (path = '/', leafLabel) => {
     const isLast = index === segments.length - 1;
     crumbs.push({
       name: (isLast && leafLabel) || CRUMB_LABELS[acc] || humanize(segment),
-      item: `${SITE_ORIGIN}${acc}`,
+      item: `${SITE_ORIGIN}${acc === '/portfolio' ? '/elearning-portfolio' : acc}`,
     });
   });
 

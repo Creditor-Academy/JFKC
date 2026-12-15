@@ -1,5 +1,5 @@
 /**
- * E-learning samples shown on /portfolio.
+ * E-learning samples shown on /elearning-portfolio.
  *
  * The array starts empty. Add an item when a course is ready:
  * {

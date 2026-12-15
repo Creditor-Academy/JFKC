@@ -216,14 +216,14 @@
       "title": "Portfolio samples",
       "questions": ["show me samples", "showreel", "portfolio videos", "sample work", "watch a demo", "clear conversations"],
       "answer": "The portfolio describes six sample types: a Clear Conversations e-learning demo, a Storyline branching scenario, a gamified module, an avatar presenter lesson, a whiteboard explainer, and custom interactions. The site does not play those files. They are samples, not client case studies.",
-      "links": [{ "label": "Portfolio", "to": "/portfolio" }]
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
     },
     {
       "id": "industries",
       "title": "Industries",
       "questions": ["which industries do you work with", "how many industries", "13 industries", "do you work in healthcare", "banking training", "industry samples"],
       "answer": "There are 13 industry pages: BFSI and fintech, retail FMCG and e-commerce, logistics and supply chain, corporate, healthcare and pharma, aviation, automobiles and manufacturing, oil and gas, IT and business intelligence, universities and edtech, hospitality and tourism, telecommunications, and government and public sector. Each page plays a JFKC sample, not a client case study.",
-      "links": [{ "label": "Portfolio", "to": "/portfolio" }]
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
     },
     {
       "id": "about",
@@ -412,7 +412,7 @@
       "title": "Client stories",
       "questions": ["client logos", "testimonials", "case studies", "who are your clients", "customer reviews"],
       "answer": "Client logos, testimonials, and case-study results are not published on the site. Portfolio cards describe sample types. They are not client case studies.",
-      "links": [{ "label": "Portfolio", "to": "/portfolio" }]
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
     },
     {
       "id": "contact-page",
@@ -440,7 +440,7 @@
       "title": "Industry sample",
       "questions": ["watch a sample for my industry", "industry video", "sample module for healthcare", "bfsi sample"],
       "answer": "Open an industry page for that sector. The page shows a designed screen and a description. It is not a client film.",
-      "links": [{ "label": "Portfolio", "to": "/portfolio" }]
+      "links": [{ "label": "Portfolio", "to": "/elearning-portfolio" }]
     },
     {
       "id": "guarantee-learning",

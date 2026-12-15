@@ -61,7 +61,7 @@ export const seo = {
       'Custom courses we design and build. Samples of branching scenarios, gamification, micro-learning, and content creation will be added here.',
     keywords:
       'JF Knowledge Centre portfolio, e-learning portfolio, digital learning projects, instructional design samples, corporate training portfolio',
-    path: '/portfolio',
+    path: '/elearning-portfolio',
   },
   blog: {
     title: 'Journal | Learning, Finance, Staffing and Marketing | JFKC',

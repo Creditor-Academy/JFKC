@@ -26,6 +26,7 @@ const LEGACY_REDIRECTS = [
   [/^\/term_conditions\/.+/, '/terms'],
   [/^\/careers$/, '/career'],
   [/^\/careers\/.+/, '/career'],
+  [/^\/portfolio\/?$/, '/elearning-portfolio'],
   [/^\/product_detail\/.+/, '/elearning-digital-innovation'],
   [/^\/products\/?$/, '/elearning-digital-innovation'],
   [/^\/training-modules\/?$/, '/elearning-digital-innovation'],

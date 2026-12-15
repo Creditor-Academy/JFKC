@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/elearning-portfolio/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-learning Portfolio | JF Knowledge Centre</title>
+<meta name="description" content="Interactive e-learning samples by JF Knowledge Centre. Try each course live or watch the walkthrough.">
+<style>
+@font-face{font-family:Poppins;src:url(banking/level-1/assets/fonts/Poppins-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(banking/level-1/assets/fonts/Poppins-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(banking/level-1/assets/fonts/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(banking/level-1/assets/fonts/Poppins-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0B0C;color:#fff;font-family:Poppins,"Segoe UI",system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid #F97316;outline-offset:3px}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;max-width:1120px;margin:0 auto;padding:10px 16px;background:rgba(5,5,12,.88);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.logo{background:#fff;border-radius:8px;padding:4px 8px;line-height:0}
+.logo img{height:36px;width:auto}
+.links{display:none;gap:4px;margin-left:8px}
+.links a{border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600;color:rgba(255,255,255,.8)}
+.book{margin-left:auto;display:none;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#F97316;font-size:14px;font-weight:600}
+.menu{margin-left:auto;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:22px}
+.drawer{display:none;flex-direction:column;gap:4px;padding:8px 16px 16px;background:#05050c;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer a{padding:12px;border-radius:12px;font-weight:600}
+.drawer.open{display:flex}
+.hero{display:grid;gap:40px;align-items:center;max-width:1120px;margin:0 auto;padding:64px 16px;min-height:70vh}
+.eyebrow{margin:0;color:#F97316;font-size:14px;font-weight:600;letter-spacing:.18em}
+h1{margin:16px 0 0;max-width:36rem;font-size:clamp(2.25rem,5vw,3rem);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.lead{margin:16px 0 0;max-width:28rem;font-size:1.125rem;color:rgba(255,255,255,.8)}
+.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 20px;border-radius:999px;background:#F97316;font-size:14px;font-weight:600}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid #F97316}
+.wrap{max-width:1120px;margin:0 auto;padding:8px 16px 56px}
+h2{margin:0;font-size:1.875rem;font-weight:600}
+.note{margin:12px 0 0;max-width:40rem;color:rgba(255,255,255,.6)}
+.grid{display:grid;gap:16px;margin-top:32px}
+.card{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:#111}
+.card>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.body{display:flex;flex:1;flex-direction:column;padding:20px}
+.badges,.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.badges li{border-radius:999px;border:1px solid rgba(249,115,22,.4);padding:4px 12px;color:#FDBA74;font-size:12px;font-weight:600}
+.card h3{margin:12px 0 0;font-size:1.125rem;font-weight:600}
+.card p{margin:8px 0 0;color:rgba(255,255,255,.7);font-size:14px}
+.feats{margin-top:12px}
+.feats li{border-radius:999px;border:1px solid rgba(255,255,255,.15);padding:4px 12px;color:rgba(255,255,255,.8);font-size:12px}
+.demo{margin-top:16px;min-height:44px;display:inline-flex;align-items:center;color:#F97316;font-size:14px;font-weight:600}
+.vid{margin-top:16px}
+.vid h4{margin:0 0 8px;color:rgba(255,255,255,.5);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.poster{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.poster img,.poster video,video.play{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000}
+.play{position:absolute;top:50%;left:50%;display:flex;width:56px;height:56px;align-items:center;justify-content:center;border-radius:999px;background:#F97316;transform:translate(-50%,-50%)}
+.play svg{width:24px;height:24px;margin-left:4px;fill:#fff}
+.band{padding:64px 16px;text-align:center}
+.band h2{font-size:1.875rem}
+.band p{max-width:32rem;margin:12px auto 0;color:rgba(255,255,255,.65)}
+.foot{border-top:1px solid #F97316;background:#0B0B0C}
+.foot-grid{display:grid;gap:40px;max-width:1120px;margin:0 auto;padding:56px 16px}
+.foot h2{font-size:14px;letter-spacing:.02em}
+.foot p,.foot li{color:rgba(255,255,255,.8);font-size:14px}
+.foot ul{margin:16px 0 0;padding:0;list-style:none}
+.foot li+li{margin-top:8px}
+.foot a:hover{color:#FDBA74}
+.legal{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:16px;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:14px}
+.wa{border-radius:999px;background:#25D366;padding:6px 12px;color:#0A0A12;font-weight:600}
+@media (min-width:1024px){
+  .links,.book{display:flex}
+  .menu{display:none}
+  .hero{grid-template-columns:1fr 1fr;padding:64px 24px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1.2fr 1fr 1fr 1.2fr;padding:56px 24px}
+  .wrap,.nav{padding-left:24px;padding-right:24px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="/" aria-label="JF Knowledge Centre home"><img src="logo.webp" alt="JF Knowledge Centre" width="180" height="40"></a>
+  <nav class="links" aria-label="Primary">
+    <a href="/elearning-digital-innovation">E-learning</a>
+    <a href="/bookkeeping-accounting-cpa">Bookkeeping</a>
+    <a href="/staff-augmentation-payroll">Staff &amp; payroll</a>
+    <a href="/digital-marketing-web-brand">Web &amp; brand</a>
+    <a href="/ai">AI at JFKC</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a class="book" href="/contact#consult">Book free consultation</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+</header>
+<nav id="drawer" class="drawer" hidden>
+  <a href="/elearning-digital-innovation">E-learning</a>
+  <a href="/bookkeeping-accounting-cpa">Bookkeeping</a>
+  <a href="/staff-augmentation-payroll">Staff &amp; payroll</a>
+  <a href="/digital-marketing-web-brand">Web &amp; brand</a>
+  <a href="/ai">AI at JFKC</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="/contact#consult">Book free consultation</a>
+</nav>
+<section class="hero">
+  <div>
+    <p class="eyebrow">PORTFOLIO</p>
+    <h1>E-learning portfolio</h1>
+    <p class="lead">Custom courses we design and build.</p>
+    <a class="cta" href="/contact#consult">Book a free consultation</a>
+  </div>
+  <img src="hero.webp" alt="Two people working at a computer">
+</section>
+<main class="wrap">
+  <h2>Sample courses</h2>
+  <p class="note">All names and organisations in these samples are fictional.</p>
+  <div class="grid">
+    <article class="card">
+      <img src="banking/level-1/thumbnail.png" alt="">
+      <div class="body">
+        <ul class="badges"><li>Banking</li><li>Level 1</li></ul>
+        <h3>Customer Service Excellence in Retail Banking</h3>
+        <p>A 10-slide, avatar-guided course on trusted service at every touchpoint, with click-to-reveal hotspots, flip cards and a scenario knowledge check.</p>
+        <ul class="feats"><li>Avatar guide</li><li>Hotspots</li><li>Flip cards</li><li>Chat builder</li><li>Knowledge check</li></ul>
+        <a class="demo" href="banking/level-1/index.html">Try live demo</a>
+        <div class="vid">
+          <h4>Walkthrough video</h4>
+          <button class="poster" type="button" data-src="banking/level-1/walkthrough.mp4" aria-label="Play walkthrough for Customer Service Excellence in Retail Banking"><img src="banking/level-1/thumbnail.png" alt=""><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="retail/level-2/thumbnail.png" alt="">
+      <div class="body">
+        <ul class="badges"><li>Retail</li><li>Level 2</li></ul>
+        <h3>Visual Merchandising &amp; Loss Prevention Essentials</h3>
+        <p>A 10-slide interactive course on displays that sell and stock that stays safe, with a store-floor explore, drag-and-drop and a scored quiz.</p>
+        <ul class="feats"><li>Store-floor hotspots</li><li>Tabs</li><li>Labelled graphic</li><li>Drag and drop</li><li>Scored quiz</li></ul>
+        <a class="demo" href="retail/level-2/index.html">Try live demo</a>
+        <div class="vid">
+          <h4>Walkthrough video</h4>
+          <button class="poster" type="button" data-src="retail/level-2/walkthrough.mp4" aria-label="Play walkthrough for Visual Merchandising and Loss Prevention Essentials"><img src="retail/level-2/thumbnail.png" alt=""><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="equipment/level-3/thumbnail.png" alt="">
+      <div class="body">
+        <ul class="badges"><li>Equipment Training</li><li>Level 3</li><li>AR/VR</li></ul>
+        <h3>Forklift Operation &amp; Safety: Immersive Equipment Training</h3>
+        <p>A 10-slide immersive course with a 3D forklift to explore, an AR pre-use inspection, a VR warehouse hazard hunt, a drive-and-lift simulation and a branching scenario.</p>
+        <ul class="feats"><li>3D model</li><li>AR inspection</li><li>VR hazard hunt</li><li>Simulation</li><li>Branching scenario</li></ul>
+        <a class="demo" href="equipment/level-3/index.html">Try live demo</a>
+        <div class="vid">
+          <h4>Walkthrough video</h4>
+          <button class="poster" type="button" data-src="equipment/level-3/walkthrough.mp4" aria-label="Play walkthrough for Forklift Operation and Safety: Immersive Equipment Training"><img src="equipment/level-3/thumbnail.png" alt=""><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="airport/module-1/thumbnail.png" alt="">
+      <div class="body">
+        <ul class="badges"><li>Aviation / Airport Operations</li><li>3D animation + interactive</li></ul>
+        <h3>Airport Operations: From Check-in to Take-off</h3>
+        <p>A 10-slide clickable course that follows a passenger from check-in to take-off, with a 3D apron turnaround to explore, baggage drag-and-drop, a gate scenario, a scored quiz and a cinematic 3D animated film.</p>
+        <ul class="feats"><li>3D animated film</li><li>3D apron hotspots</li><li>Drag and drop</li><li>Click-to-reveal</li><li>Gate scenario</li><li>Scored quiz</li></ul>
+        <a class="demo" href="airport/module-1/index.html">Try live demo</a>
+        <div class="vid">
+          <h4>3D animation video</h4>
+          <button class="poster" type="button" data-src="airport/module-1/assets/video/airport_3d_animation.mp4" aria-label="Play 3D animation for Airport Operations: From Check-in to Take-off"><img src="airport/module-1/thumbnail.png" alt=""><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="platform-sim/module-1/thumbnail.png" alt="">
+      <div class="body">
+        <ul class="badges"><li>Software / Platform Simulation</li><li>Watch · Try · Test simulation</li></ul>
+        <h3>Pipelyra Sales Platform Essentials: Simulation &amp; Walkthrough</h3>
+        <p>A 10-slide software simulation of a fictional customer relationship management (CRM) platform: a guided dashboard tour, Watch it and Try it lessons, a drag-and-drop pipeline board, a live report and a scored Test it with a certificate.</p>
+        <ul class="feats"><li>Software simulation</li><li>Watch it</li><li>Try it with hints</li><li>Drag and drop pipeline</li><li>Scored Test it</li></ul>
+        <a class="demo" href="platform-sim/module-1/index.html">Try live demo</a>
+        <div class="vid">
+          <h4>Walkthrough video</h4>
+          <button class="poster" type="button" data-src="platform-sim/module-1/walkthrough.mp4" aria-label="Play walkthrough for Pipelyra Sales Platform Essentials: Simulation and Walkthrough"><img src="platform-sim/module-1/thumbnail.png" alt=""><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+<section class="band">
+  <h2>Talk through a course</h2>
+  <p>Tell us the audience and what they need to be able to do.</p>
+  <a class="cta" href="/contact#consult">Book a free consultation</a>
+</section>
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="/"><img src="logo.webp" alt="JF Knowledge Centre" width="180" height="40"></a>
+      <p style="margin-top:16px;max-width:20rem">A technology-driven AI adoption company. Four pillars. A person checks the work.</p>
+      <p><a href="https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/">LinkedIn</a></p>
+    </div>
+    <div>
+      <h2>Services</h2>
+      <ul>
+        <li><a href="/elearning-digital-innovation">E-learning, Digital Innovation &amp; Content Creation</a></li>
+        <li><a href="/bookkeeping-accounting-cpa">Bookkeeping, Accounting &amp; CPA Services</a></li>
+        <li><a href="/staff-augmentation-payroll">Staff Augmentation &amp; Payroll</a></li>
+        <li><a href="/digital-marketing-web-brand">Digital Marketing, Website Creation &amp; Brand Building</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/ai">AI at JFKC</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/career">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025. Monday–Friday, 9:00 AM – 7:00 PM IST.</p>
+      <p>United States: 600 1st Ave, Seattle, WA 98104. Monday–Friday, 9:00 AM – 5:00 PM EST.</p>
+      <p><a href="tel:+919818238969">India &amp; WhatsApp +91 98182 38969</a><br><a href="tel:+14254009246">US +1 (425) 400-9246</a><br><a href="mailto:project.manager@jfknowledge.com">project.manager@jfknowledge.com</a></p>
+    </div>
+  </div>
+  <div class="legal">
+    <p>© 2026 JF Knowledge Centre. All rights reserved.</p>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a class="wa" href="https://wa.me/919818238969">WhatsApp +91 98182 38969</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.menu').addEventListener('click', function () {
+  var drawer = document.getElementById('drawer');
+  var open = drawer.classList.toggle('open');
+  drawer.hidden = !open;
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+document.querySelectorAll('.poster').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var video = document.createElement('video');
+    video.className = 'play';
+    video.src = button.getAttribute('data-src');
+    video.poster = button.querySelector('img').src;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    button.replaceWith(video);
+  });
+});
+</script>
+</body>
+</html>

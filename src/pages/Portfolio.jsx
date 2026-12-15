@@ -22,7 +22,7 @@ function Walkthrough({ item }) {
     );
   }
   return (
-    <button type="button" className="relative block w-full" aria-label={`Play walkthrough for ${item.title}`} onClick={() => setPlaying(true)}>
+    <button type="button" className="relative block w-full" aria-label={`Play ${item.videoLabel || 'walkthrough'} for ${item.title}`} onClick={() => setPlaying(true)}>
       <img src={item.thumbnail} alt="" className="aspect-video w-full rounded-xl object-cover" />
       <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#F97316] text-white" aria-hidden="true">
         <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-current"><path d="M8 5v14l11-7z" /></svg>
@@ -66,7 +66,7 @@ export default function Portfolio() {
                 </ul>
                 <a className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316]" href={item.href}>Try live demo</a>
                 <div className="mt-4">
-                  <h4 className="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">Walkthrough video</h4>
+                  <h4 className="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">{item.videoLabel || 'Walkthrough video'}</h4>
                   <div className="mt-2">
                     <Walkthrough item={item} />
                   </div>

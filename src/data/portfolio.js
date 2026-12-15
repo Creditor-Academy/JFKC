@@ -41,4 +41,14 @@ export const portfolioItems = [
     video: '/elearning-portfolio/equipment/level-3/walkthrough.mp4',
     href: '/elearning-portfolio/equipment/level-3/index.html',
   },
+  {
+    title: 'Airport Operations: From Check-in to Take-off',
+    badges: ['Aviation / Airport Operations', '3D animation + interactive'],
+    description: 'A 10-slide clickable course that follows a passenger from check-in to take-off, with a 3D apron turnaround to explore, baggage drag-and-drop, a gate scenario, a scored quiz and a cinematic 3D animated film.',
+    features: ['3D animated film', '3D apron hotspots', 'Drag and drop', 'Click-to-reveal', 'Gate scenario', 'Scored quiz'],
+    thumbnail: '/elearning-portfolio/airport/module-1/thumbnail.png',
+    video: '/elearning-portfolio/airport/module-1/assets/video/airport_3d_animation.mp4',
+    videoLabel: '3D animation video',
+    href: '/elearning-portfolio/airport/module-1/index.html',
+  },
 ];

@@ -19,7 +19,7 @@ export const offices = {
     label: 'United States',
     lines: ['600 1st Ave', 'Seattle, WA 98104'],
     maps: 'https://maps.google.com/?q=600+1st+Ave+Seattle+WA+98104',
-    hoursNote: 'Monday–Friday, 9:00 AM – 5:00 PM EST',
+    hoursNote: 'Monday–Friday, 9:00 AM – 5:00 PM PST',
   },
 };
 

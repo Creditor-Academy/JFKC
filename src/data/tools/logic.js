@@ -163,7 +163,7 @@ export function localizationScope({ languages = '', types = [], voice = false, s
   if (voice) items.push('Voice-over, reviewed with the on-screen text.');
   if (subtitles) items.push('Subtitles or captions for video lessons.');
   if (!types.length && !voice && !subtitles) items.push('Select the content types so the checklist matches the work.');
-  items.push('A quality review is part of the published service.');
+  items.push('A person reviews the work before it is treated as final. Course work is part of E-learning.');
   return { items, guidance: true };
 }
 

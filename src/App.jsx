@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { ActionDock } from './components/site/ActionDock';
@@ -61,30 +61,36 @@ function ServiceRedirect() {
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
+      window.history.scrollRestoration = 'auto';
     }
   }, []);
 
   useEffect(() => {
     if (hash) {
-      const id = hash.slice(1);
+      const id = decodeURIComponent(hash.slice(1));
+      let attempts = 0;
+      let timer = 0;
       const scrollToTarget = () => {
         const target = document.getElementById(id);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-          return true;
-        }
-        return false;
+        if (!target) return false;
+        target.scrollIntoView({ behavior: 'smooth' });
+        return true;
       };
-      if (!scrollToTarget()) {
-        const timer = setTimeout(scrollToTarget, 120);
-        return () => clearTimeout(timer);
-      }
-      return undefined;
+      if (scrollToTarget()) return undefined;
+      const tick = () => {
+        attempts += 1;
+        if (scrollToTarget() || attempts >= 12) return;
+        timer = window.setTimeout(tick, 100);
+      };
+      timer = window.setTimeout(tick, 100);
+      return () => window.clearTimeout(timer);
     }
+
+    if (navigationType === 'POP') return undefined;
 
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
@@ -92,7 +98,7 @@ const ScrollToTop = () => {
       window.scrollTo(0, 0);
     });
     return () => cancelAnimationFrame(raf);
-  }, [pathname, hash]);
+  }, [pathname, hash, navigationType]);
 
   return null;
 };

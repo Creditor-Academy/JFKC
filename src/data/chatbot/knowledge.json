@@ -18,9 +18,14 @@
     {
       "id": "services-overview",
       "title": "Services",
-      "questions": ["what services do you offer", "what do you do", "list your services", "seven services", "what can jfkc help with", "services hub"],
-      "answer": "JF Knowledge Centre offers seven services: Content & Design, E-Learning & Digital Innovation, Recruitment & Staffing, IT Assets & AMC, Bookkeeping & Accounting, Translation & Localization, and Digital Marketing. Learning solutions also include Immersive Learning, Learning Technology, Training Delivery, and Training Modules.",
-      "links": [{ "label": "All services", "to": "/services" }]
+      "questions": ["what services do you offer", "what do you do", "list your services", "what can jfkc help with", "services hub", "four pillars"],
+      "answer": "JF Knowledge Centre publishes four services: E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing.",
+      "links": [
+        { "label": "E-learning", "to": "/elearning-digital-innovation" },
+        { "label": "Bookkeeping & CPA", "to": "/bookkeeping-accounting-cpa" },
+        { "label": "Staffing & Payroll", "to": "/staff-augmentation-payroll" },
+        { "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }
+      ]
     },
     {
       "id": "content-design",
@@ -75,15 +80,20 @@
       "id": "it-amc",
       "title": "IT assets and AMC",
       "questions": ["it amc", "hardware maintenance contract", "it asset management", "laptop support", "device provisioning", "annual maintenance"],
-      "answer": "IT Assets & AMC covers hardware maintenance for laptops, desktops, servers, printers, and networking, plus device provisioning, software support, website maintenance, preventive maintenance, and a helpdesk.",
-      "links": [{ "label": "IT Assets & AMC", "to": "/" }]
+      "answer": "IT Assets & AMC is not a published service. The four services are E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing.",
+      "links": [
+        { "label": "E-learning", "to": "/elearning-digital-innovation" },
+        { "label": "Bookkeeping & CPA", "to": "/bookkeeping-accounting-cpa" },
+        { "label": "Staffing & Payroll", "to": "/staff-augmentation-payroll" },
+        { "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }
+      ]
     },
     {
       "id": "it-websites",
       "title": "Website maintenance",
       "questions": ["do you maintain websites", "website technical support", "site upkeep"],
-      "answer": "Yes. Website maintenance and technical support are part of the IT asset services.",
-      "links": [{ "label": "IT Assets & AMC", "to": "/" }]
+      "answer": "Website creation is part of Digital Marketing. Hardware maintenance is not a published service.",
+      "links": [{ "label": "Digital Marketing", "to": "/digital-marketing-web-brand" }]
     },
     {
       "id": "bookkeeping",
@@ -110,15 +120,15 @@
       "id": "translation",
       "title": "Translation and localization",
       "questions": ["translation and localization", "do you localize courses", "voice over in another language", "data annotation", "adapt content for another market"],
-      "answer": "Translation & Localization covers course localization, voice-over and on-screen text, data annotation for AI projects, and a quality review. Localization adapts examples and tone, not only the words.",
-      "links": [{ "label": "Translation & Localization", "to": "/elearning-digital-innovation" }]
+      "answer": "Translation and localization is not a separate service. Course work is part of E-learning.",
+      "links": [{ "label": "E-learning", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "translation-languages",
       "title": "Languages",
       "questions": ["which languages do you cover", "how many languages", "can you translate into my language", "language pairs", "do you speak other languages"],
-      "answer": "Translation into multiple languages, ask us about yours.",
-      "links": [{ "label": "Translation & Localization", "to": "/elearning-digital-innovation" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
+      "answer": "The published pages do not list languages. Course work is part of E-learning. Ask us about yours.",
+      "links": [{ "label": "E-learning", "to": "/elearning-digital-innovation" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
     },
     {
       "id": "marketing",
@@ -229,7 +239,7 @@
       "id": "about",
       "title": "About",
       "questions": ["who are you", "about jf knowledge centre", "about the company", "what is jfkc", "your mission"],
-      "answer": "JF Knowledge Centre designs custom eLearning, instructional design, immersive learning, and learning technology for enterprise teams, with offices in New Delhi and Seattle. Athena, the LMS, is part of that work, along with recruitment, IT assets, bookkeeping, localization, and digital marketing.",
+      "answer": "JF Knowledge Centre publishes four services: E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing. Offices are in New Delhi and Seattle.",
       "links": [{ "label": "About", "to": "/about" }]
     },
     {
@@ -292,14 +302,14 @@
       "id": "office-seattle",
       "title": "Seattle office",
       "questions": ["seattle address", "us office", "600 1st ave", "where in seattle", "washington office"],
-      "answer": "United States: 600 1st Ave, Seattle, WA 98104. Monday–Friday, 9:00 AM – 5:00 PM EST.",
+      "answer": "United States: 600 1st Ave, Seattle, WA 98104. Monday–Friday, 9:00 AM – 5:00 PM PST.",
       "links": [{ "label": "Contact", "to": "/contact" }]
     },
     {
       "id": "hours",
       "title": "Office hours",
       "questions": ["what are your hours", "when are you open", "business hours", "opening times", "contact hours"],
-      "answer": "New Delhi: Monday–Friday, 9:00 AM – 7:00 PM IST. Seattle: Monday–Friday, 9:00 AM – 5:00 PM EST.",
+      "answer": "New Delhi: Monday–Friday, 9:00 AM – 7:00 PM IST. Seattle: Monday–Friday, 9:00 AM – 5:00 PM PST.",
       "links": [{ "label": "Contact", "to": "/contact" }]
     },
     {
@@ -312,16 +322,16 @@
     {
       "id": "hours-us",
       "title": "Seattle hours",
-      "questions": ["seattle office hours", "us opening hours", "est hours", "what time are you open in seattle"],
-      "answer": "Seattle is open Monday–Friday, 9:00 AM – 5:00 PM EST.",
+      "questions": ["seattle office hours", "us opening hours", "pst hours", "est hours", "what time are you open in seattle"],
+      "answer": "Seattle is open Monday–Friday, 9:00 AM – 5:00 PM PST.",
       "links": [{ "label": "Contact", "to": "/contact" }]
     },
     {
       "id": "onsite-support",
       "title": "On-site support",
       "questions": ["do you support on site", "on site or remote", "can you come to our office", "which cities do you cover", "remote it support"],
-      "answer": "On-site and remote support available, ask us about your location.",
-      "links": [{ "label": "IT Assets & AMC", "to": "/" }, { "label": "Book a free consultation", "to": "/contact#consult" }]
+      "answer": "On-site IT support is not a published service. The four services are E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing.",
+      "links": [{ "label": "Book a free consultation", "to": "/contact#consult" }]
     },
     {
       "id": "consultation",
@@ -334,7 +344,7 @@
       "id": "where-based",
       "title": "Where you are based",
       "questions": ["where are you based", "where are your offices", "two offices", "india and seattle", "locations"],
-      "answer": "Two offices. India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025, Monday–Friday, 9:00 AM – 7:00 PM IST. United States: 600 1st Ave, Seattle, WA 98104, Monday–Friday, 9:00 AM – 5:00 PM EST.",
+      "answer": "Two offices. India: GF-41, Omaxe Square, Jasola District Centre, New Delhi 110025, Monday–Friday, 9:00 AM – 7:00 PM IST. United States: 600 1st Ave, Seattle, WA 98104, Monday–Friday, 9:00 AM – 5:00 PM PST.",
       "links": [{ "label": "Contact", "to": "/contact" }]
     },
     {
@@ -356,7 +366,7 @@
       "title": "How a learning project works",
       "questions": ["how does a project work", "needs analysis to delivery", "what are the steps", "learning project process", "from brief to delivery"],
       "answer": "A learning project typically runs needs analysis, curriculum design, SME validation, instructional design, then delivery as ILT, VILT, eLearning, or blended, LMS-ready. Step 1 is a free consultation.",
-      "links": [{ "label": "Home", "to": "/" }]
+      "links": [{ "label": "E-learning", "to": "/elearning-digital-innovation" }]
     },
     {
       "id": "blog",
@@ -376,7 +386,7 @@
       "id": "one-partner",
       "title": "One partner",
       "questions": ["can one company do learning and finance", "learning and bookkeeping together", "one accountable partner", "do you only do training"],
-      "answer": "JFKC can be one partner for learning and for recruitment, IT assets, bookkeeping, localization, and digital marketing. You can also use a single service.",
+      "answer": "JFKC can be one partner across the four published services: E-learning, Bookkeeping & CPA, Staffing & Payroll, and Digital Marketing. You can also use a single service.",
       "links": [{ "label": "All services", "to": "/services" }]
     },
     {

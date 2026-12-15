@@ -70,13 +70,15 @@ export default function Portfolio() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-4">
-                  <a
-                    className="inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316] transition-colors hover:text-[#FDBA74]"
-                    href={item.href}
-                  >
-                    Try live demo →
-                  </a>
-                  <div className="mt-4">
+                  {item.href ? (
+                    <a
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316] transition-colors hover:text-[#FDBA74]"
+                      href={item.href}
+                    >
+                      Try live demo →
+                    </a>
+                  ) : null}
+                  <div className={item.href ? 'mt-4' : undefined}>
                     <h4 className="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">{item.videoLabel || 'Walkthrough video'}</h4>
                     <div className="mt-2">
                       <Walkthrough item={item} />

@@ -9,7 +9,7 @@
  *   features: ['Avatar guide', 'Hotspots'],
  *   thumbnail: '/elearning-portfolio/example/thumbnail.png',
  *   video: '/elearning-portfolio/example/walkthrough.mp4',
- *   href: '/elearning-portfolio/example/index.html',
+ *   href: '/elearning-portfolio/example/index.html', // omit when there is no live package
  * }
  * Do not put text, badges, or buttons on the thumbnail. The play control is the only mark on the video poster.
  */
@@ -60,5 +60,21 @@ export const portfolioItems = [
     thumbnail: '/elearning-portfolio/platform-sim/module-1/thumbnail.png',
     video: '/elearning-portfolio/platform-sim/module-1/walkthrough.mp4',
     href: '/elearning-portfolio/platform-sim/module-1/index.html',
+  },
+  {
+    title: 'Well Control & H2S Emergency Response',
+    badges: ['Level 4', 'Oil & Gas · Offshore Drilling', 'Real-time simulation'],
+    description:
+      'Work a real-time shift on a 3D drilling platform. Audit a permit, catch a kick on live gauges, hold the choke through the kill and make timed decisions in a hydrogen sulphide (H2S) release.',
+    features: [
+      '3D platform walkaround',
+      'Permit audit',
+      'Live gauges',
+      'Remote choke panel',
+      'Timed H2S decisions',
+      'Scored assessment',
+    ],
+    thumbnail: '/elearning-portfolio/oil-gas/thumbnail.png',
+    video: '/elearning-portfolio/oil-gas/walkthrough.mp4',
   },
 ];

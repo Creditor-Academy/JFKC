@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport Operations: From Check-in to Take-off | JFKnowledge e-learning sample</title>
+<meta name="description" content="JFKnowledge e-learning portfolio sample: Airport Operations module with 2D and 3D animation, a 3D apron turnaround, baggage sorting, a gate scenario and a scored quiz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%225%22 fill=%22%23FFCC00%22/%3E%3Cpath d=%22M3 13l7-1 5-7h2l-2 7 4 0 2-2h1l-1 3 1 3h-1l-2-2-4 0 2 7h-2l-5-7-7-1z%22 fill=%22%23111%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage" role="application" aria-label="Airport Operations course player">
+    <div class="sky" aria-hidden="true"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></div>
+    <header class="top">
+      <div class="brand" aria-label="JFKnowledge"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13l7-1 5-7h2l-2 7h4l2-2h1l-1 3 1 3h-1l-2-2h-4l2 7h-2l-5-7-7-1z"/></svg></span><span><b>JF</b>Knowledge</span><em>Aviation</em></div>
+      <div class="ttl"><span class="gate" aria-hidden="true">NBX</span><span id="ctitle"></span></div>
+      <div class="board" aria-live="polite"><span class="lbl">Module</span><span class="flaps" id="snum">01</span><span class="of">/ <span id="stot">10</span></span></div>
+    </header>
+    <main id="slide" tabindex="-1"></main>
+    <div id="cc" class="cc" aria-live="polite"><span class="face" aria-hidden="true"></span><span class="who" aria-hidden="true">Daniel</span><span class="tx" id="cctx"></span></div>
+    <div id="cue" class="cue" role="status"><span class="tk" aria-hidden="true">✓</span>Click Next to continue.</div>
+    <footer class="bot">
+      <div class="lft">
+        <button class="hb" id="bMenu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Menu</span></button>
+        <button class="hb" id="bReplay" aria-label="Replay slide"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>Replay</span></button>
+        <button class="hb" id="bCC" aria-label="Closed captions" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6"/></svg><span>CC</span></button>
+      </div>
+      <div class="route" aria-hidden="true"><div class="rline"><i id="rfill"></i></div><div id="segs"></div><span class="rplane" id="rplane"><svg viewBox="0 0 24 24"><path d="M3 13l7-1 5-7h2l-2 7h4l2-2h1l-1 3 1 3h-1l-2-2h-4l2 7h-2l-5-7-7-1z"/></svg></span></div>
+      <div class="hint" id="hint" aria-live="polite"></div>
+      <div class="rgt">
+        <button class="hb back" id="bBack" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
+        <button class="nextb" id="bNext" aria-label="Next"><span>Next</span><svg viewBox="0 0 24 24" class="ar"><path d="M5 12h13M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" class="lk"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button>
+      </div>
+    </footer>
+    <aside id="drawer" aria-label="Course menu">
+      <div class="dhead"><b>Itinerary</b><button class="x" id="bClose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <ol id="mlist"></ol>
+    </aside>
+    <div id="scrim"></div>
+  </div>
+</div>
+<script src="js/content.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/player.js"></script>
+<script src="js/people.js"></script>
+<script src="js/anim2d.js"></script>
+<script src="js/air3d.js"></script>
+<script src="js/slides.js"></script>
+</body>
+</html>

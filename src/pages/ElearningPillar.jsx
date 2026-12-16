@@ -239,8 +239,8 @@ export default function ElearningPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="E-learning, Digital Innovation & Content Creation | JFKC"
-        description="Learning built by people and accelerated by AI. JFKC’s 15–20 instructional designers set the goals and sign off every course."
+        title="Custom eLearning Development & Content Creation | JFKC"
+        description="Custom eLearning development and content creation for teams worldwide. Learning built by people and accelerated by AI. JFKC’s 15–20 instructional designers set the goals and sign off every course."
         path="/elearning-digital-innovation"
         breadcrumbLabel="E-learning"
         jsonLd={[

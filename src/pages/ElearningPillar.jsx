@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { SITE_ORIGIN } from '../data/schema';
+import { TextLinkList } from '../components/site/DarkPage';
+import { faqSchemaFromItems, pillarServiceSchema, SITE_ORIGIN } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 
 const SERVICES = [
@@ -223,6 +224,17 @@ const FAQ = [
   },
 ];
 
+const JOURNAL_LINKS = [
+  {
+    to: '/blog/custom-e-learning-solutions-align-training-with-business-goals',
+    label: 'Custom E-Learning Solutions: How to Build Training Around Your Business Goals',
+  },
+  {
+    to: '/blog/custom-e-learning-vs-off-the-shelf-training',
+    label: 'Custom E-Learning vs. Off-the-Shelf Training: Which Is Right for Your Business?',
+  },
+];
+
 export default function ElearningPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
@@ -231,7 +243,15 @@ export default function ElearningPillar() {
         description="Learning built by people and accelerated by AI. JFKC’s 15–20 instructional designers set the goals and sign off every course."
         path="/elearning-digital-innovation"
         breadcrumbLabel="E-learning"
-        jsonLd={videoLd}
+        jsonLd={[
+          pillarServiceSchema({
+            name: 'E-learning, Digital Innovation & Content Creation',
+            description: 'Learning built by people and accelerated by AI. Our instructional designers set the goals and own the quality.',
+            path: '/elearning-digital-innovation',
+          }),
+          faqSchemaFromItems(FAQ),
+          videoLd,
+        ]}
       />
 
       <section className="bg-[#0B0B0C]">
@@ -309,6 +329,8 @@ export default function ElearningPillar() {
           ))}
         </div>
       </section>
+
+      <TextLinkList title="Journal" links={JOURNAL_LINKS} />
 
       <section className="px-4 py-16 text-center sm:px-6">
         <h2 className="text-3xl font-semibold">Talk through a course</h2>

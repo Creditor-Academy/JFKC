@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.webp';
+import { industries } from '../data/industries';
 import { PILLARS } from '../data/pillars';
 import { email, linkedIn, offices, phones } from '../data/site';
 import { track } from '../lib/track';
@@ -39,6 +40,7 @@ const Footer = () => {
           <ul className="mt-4 space-y-2 text-sm text-white/80">
             <li><Link className="hover:text-[#FDBA74]" to="/elearning-portfolio">Portfolio</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/about">About</Link></li>
+            <li><Link className="hover:text-[#FDBA74]" to="/blog">Journal</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/contact">Contact</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/career">Careers</Link></li>
           </ul>
@@ -65,6 +67,16 @@ const Footer = () => {
             </p>
           </div>
         </div>
+      </div>
+      <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        <h2 className="text-sm font-semibold tracking-wide text-white">Industries</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/80">
+          {industries.map((item) => (
+            <li key={item.slug}>
+              <Link className="hover:text-[#FDBA74]" to={`/portfolio/${item.slug}`}>{item.name}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

@@ -43,7 +43,6 @@ export const organizationSchema = {
     },
   ],
   sameAs: ['https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/'],
-  openingHours: ['Mo-Fr 09:00-19:00', 'Mo-Fr 09:00-17:00'],
   location: [
     {
       '@type': 'LocalBusiness',
@@ -146,6 +145,19 @@ const publisher = {
     url: organizationSchema.logo,
   },
 };
+
+export const pillarServiceSchema = ({ name, description, path }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  url: `${SITE_ORIGIN}${path}`,
+  provider: {
+    '@type': 'Organization',
+    name: organizationSchema.name,
+    url: organizationSchema.url,
+  },
+});
 
 export const serviceSchema = (service) => ({
   '@context': 'https://schema.org',

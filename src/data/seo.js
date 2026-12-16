@@ -1,8 +1,8 @@
 export const seo = {
   home: {
-    title: 'AI Adoption and Technology | JF Knowledge Centre',
+    title: 'E-learning, Bookkeeping, Staffing and Marketing | JFKC',
     description:
-      'JF Knowledge Centre builds custom AI-enabled products and solutions that help organisations improve their workforce and their costs, with expert review.',
+      'JF Knowledge Centre: E-learning, Bookkeeping and CPA, Staffing and Payroll, and Digital Marketing, web and brand. AI drafts. Specialists review.',
     keywords:
       'JF Knowledge Centre, e-learning solutions, LMS development, digital learning, instructional design, corporate training',
     path: '/',
@@ -58,7 +58,7 @@ export const seo = {
   portfolio: {
     title: 'E-learning Portfolio | JF Knowledge Centre',
     description:
-      'Custom courses we design and build. Samples of branching scenarios, gamification, micro-learning, and content creation will be added here.',
+      'Five e-learning samples are live, covering banking, retail, equipment, airport operations, and a software simulation. Names in the samples are fictional.',
     keywords:
       'JF Knowledge Centre portfolio, e-learning portfolio, digital learning projects, instructional design samples, corporate training portfolio',
     path: '/elearning-portfolio',

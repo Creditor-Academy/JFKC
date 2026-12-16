@@ -16,6 +16,22 @@ export function DarkHero({ eyebrow, title, lead, image, imageAlt, children }) {
   );
 }
 
+export function TextLinkList({ title, links }) {
+  if (!links.length) return null;
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <h2 className="text-lg font-semibold">{title}</h2>
+      <ul className="mt-3 space-y-2 text-sm">
+        {links.map((link) => (
+          <li key={link.to}>
+            <Link className="font-semibold text-[#F97316] hover:text-[#FDBA74]" to={link.to}>{link.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function DarkCta({ title, text }) {
   return (
     <section className="px-4 py-16 text-center sm:px-6">

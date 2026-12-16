@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { AiMini, AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import SEO from '../components/SEO';
+import { TextLinkList } from '../components/site/DarkPage';
+import { faqSchemaFromItems, pillarServiceSchema } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 
 const SERVICES = [
@@ -117,6 +119,25 @@ const FAQ = [
   },
 ];
 
+const JOURNAL_LINKS = [
+  {
+    to: '/blog/cpa-services-for-small-businesses',
+    label: 'CPA Services for Small Businesses: A Practical Guide to Better Financial Management',
+  },
+  {
+    to: '/blog/delayed-financial-reporting-ca-ai',
+    label: 'Problem vs. Solution: Delayed Financial Visibility vs. Timely CA + AI Reporting',
+  },
+  {
+    to: '/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight',
+    label: 'How the JFKC Hybrid Model Works: AI Efficiency + Chartered Accountant Oversight',
+  },
+  {
+    to: '/blog/ca-ai-bookkeeping-international-business',
+    label: 'Problem vs. Solution: Why International Businesses Are Moving to CA + AI Bookkeeping',
+  },
+];
+
 export default function BookkeepingPillar() {
   const [stepsRef, drawn] = useDrawnOnce();
   return (
@@ -126,6 +147,14 @@ export default function BookkeepingPillar() {
         description="For businesses and accounting firms. JFKC’s 20–25 accounting and CPA professionals review every entry. AI reads documents and drafts reports."
         path="/bookkeeping-accounting-cpa"
         breadcrumbLabel="Bookkeeping"
+        jsonLd={[
+          pillarServiceSchema({
+            name: 'Bookkeeping, Accounting & CPA Services',
+            description: 'Accounting expertise, with the routine work automated. For businesses that need the books kept, and white-label support for accounting practices.',
+            path: '/bookkeeping-accounting-cpa',
+          }),
+          faqSchemaFromItems(FAQ),
+        ]}
       />
 
       <section className="bg-[#0B0B0C]">
@@ -211,6 +240,8 @@ export default function BookkeepingPillar() {
           ))}
         </div>
       </section>
+
+      <TextLinkList title="Journal" links={JOURNAL_LINKS} />
 
       <section className="px-4 py-16 text-center sm:px-6">
         <h2 className="text-3xl font-semibold">Talk through the books</h2>

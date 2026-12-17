@@ -120,6 +120,12 @@ const legacyCases = [
   ['/portfolio', '/elearning-portfolio'],
   ['/portfolio/', '/elearning-portfolio'],
   ['/portfolio?ref=1', '/elearning-portfolio?ref=1'],
+  ['/portfolio/bfsi-fintech', '/elearning-portfolio'],
+  ['/portfolio/government-public-sector/', '/elearning-portfolio'],
+  ['/blog', '/'],
+  ['/blog/', '/'],
+  ['/blog/custom-e-learning-vs-off-the-shelf-training', '/elearning-digital-innovation'],
+  ['/blog/ca-ai-bookkeeping-international-business/', '/bookkeeping-accounting-cpa'],
   ['/product_detail/42', '/elearning-digital-innovation'],
   ['/product_detail/lms/module?x=1&y=2', '/elearning-digital-innovation?x=1&y=2'],
   ['/products', '/elearning-digital-innovation'],
@@ -226,8 +232,8 @@ const main = async () => {
       '/',
       '/about',
       '/about/',
+      '/contact',
       '/blog/delayed-financial-reporting-ca-ai',
-      '/blog/delayed-financial-reporting-ca-ai/',
     ]
     for (const requestPath of highlight) {
       const res = await follow(port, requestPath)
@@ -254,10 +260,13 @@ const main = async () => {
 
     const unknownSlug = await request(port, '/blog/not-a-real-post')
     const unknownSlashed = await request(port, '/blog/not-a-real-post/')
-    if (unknownSlug.status !== 200) fail(`/blog/not-a-real-post status ${unknownSlug.status}, want 200`)
-    if (unknownSlashed.status !== 200) fail(`/blog/not-a-real-post/ status ${unknownSlashed.status}, want 200`)
+    const unknownService = await request(port, '/services/not-a-real-service')
+    if (unknownSlug.status !== 404) fail(`/blog/not-a-real-post status ${unknownSlug.status}, want 404`)
+    if (unknownSlashed.status !== 404) fail(`/blog/not-a-real-post/ status ${unknownSlashed.status}, want 404`)
+    if (unknownService.status !== 200) fail(`/services/not-a-real-service status ${unknownService.status}, want 200`)
     report.push(`/blog/not-a-real-post ${unknownSlug.status}`)
     report.push(`/blog/not-a-real-post/ ${unknownSlashed.status}`)
+    report.push(`/services/not-a-real-service ${unknownService.status}`)
 
     if (failures.length) {
       process.stderr.write(`${failures.length} check${failures.length === 1 ? '' : 's'} failed:\n`)

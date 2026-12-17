@@ -9,10 +9,7 @@ const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
-const IndustryDetail = lazy(() => import('./pages/IndustryDetail'));
 const Services = lazy(() => import('./pages/Services'));
-const Blog = lazy(() => import('./pages/Blog'));
-const BlogDetail = lazy(() => import('./pages/BlogDetail'));
 const Career = lazy(() => import('./pages/Career'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -36,6 +33,15 @@ const PAGE_REDIRECTS = {
   '/learning-technology': E,
 };
 
+const BLOG_REDIRECTS = {
+  'custom-e-learning-solutions-align-training-with-business-goals': E,
+  'custom-e-learning-vs-off-the-shelf-training': E,
+  'cpa-services-for-small-businesses': BOOKS,
+  'delayed-financial-reporting-ca-ai': BOOKS,
+  'jfkc-hybrid-model-ai-chartered-accountant-oversight': BOOKS,
+  'ca-ai-bookkeeping-international-business': BOOKS,
+};
+
 const SERVICE_REDIRECTS = {
   'content-design': E,
   'data-translation-localization': E,
@@ -54,6 +60,13 @@ function RedirectTo({ to }) {
 function ServiceRedirect() {
   const { slug } = useParams();
   const to = SERVICE_REDIRECTS[slug];
+  if (!to) return <NotFound />;
+  return <RedirectTo to={to} />;
+}
+
+function BlogRedirect() {
+  const { slug } = useParams();
+  const to = BLOG_REDIRECTS[slug];
   if (!to) return <NotFound />;
   return <RedirectTo to={to} />;
 }
@@ -127,11 +140,11 @@ export function AppShell() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/elearning-portfolio" element={<Portfolio />} />
           <Route path="/portfolio" element={<RedirectTo to="/elearning-portfolio" />} />
-          <Route path="/portfolio/:slug" element={<IndustryDetail />} />
+          <Route path="/portfolio/:slug" element={<RedirectTo to="/elearning-portfolio" />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceRedirect />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogDetail />} />
+          <Route path="/blog" element={<RedirectTo to="/" />} />
+          <Route path="/blog/:slug" element={<BlogRedirect />} />
           {Object.entries(PAGE_REDIRECTS).map(([from, to]) => (
             <Route key={from} path={from} element={<RedirectTo to={to} />} />
           ))}

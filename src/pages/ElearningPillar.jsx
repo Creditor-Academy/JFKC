@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { TextLinkList } from '../components/site/DarkPage';
 import { faqSchemaFromItems, pillarServiceSchema, SITE_ORIGIN } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 
@@ -224,17 +223,6 @@ const FAQ = [
   },
 ];
 
-const JOURNAL_LINKS = [
-  {
-    to: '/blog/custom-e-learning-solutions-align-training-with-business-goals',
-    label: 'Custom E-Learning Solutions: How to Build Training Around Your Business Goals',
-  },
-  {
-    to: '/blog/custom-e-learning-vs-off-the-shelf-training',
-    label: 'Custom E-Learning vs. Off-the-Shelf Training: Which Is Right for Your Business?',
-  },
-];
-
 export default function ElearningPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
@@ -329,8 +317,6 @@ export default function ElearningPillar() {
           ))}
         </div>
       </section>
-
-      <TextLinkList title="Journal" links={JOURNAL_LINKS} />
 
       <section className="px-4 py-16 text-center sm:px-6">
         <h2 className="text-3xl font-semibold">Talk through a course</h2>

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AiMini, AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import SEO from '../components/SEO';
-import { TextLinkList } from '../components/site/DarkPage';
 import { faqSchemaFromItems, pillarServiceSchema } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 
@@ -119,25 +118,6 @@ const FAQ = [
   },
 ];
 
-const JOURNAL_LINKS = [
-  {
-    to: '/blog/cpa-services-for-small-businesses',
-    label: 'CPA Services for Small Businesses: A Practical Guide to Better Financial Management',
-  },
-  {
-    to: '/blog/delayed-financial-reporting-ca-ai',
-    label: 'Problem vs. Solution: Delayed Financial Visibility vs. Timely CA + AI Reporting',
-  },
-  {
-    to: '/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight',
-    label: 'How the JFKC Hybrid Model Works: AI Efficiency + Chartered Accountant Oversight',
-  },
-  {
-    to: '/blog/ca-ai-bookkeeping-international-business',
-    label: 'Problem vs. Solution: Why International Businesses Are Moving to CA + AI Bookkeeping',
-  },
-];
-
 export default function BookkeepingPillar() {
   const [stepsRef, drawn] = useDrawnOnce();
   return (
@@ -240,8 +220,6 @@ export default function BookkeepingPillar() {
           ))}
         </div>
       </section>
-
-      <TextLinkList title="Journal" links={JOURNAL_LINKS} />
 
       <section className="px-4 py-16 text-center sm:px-6">
         <h2 className="text-3xl font-semibold">Talk through the books</h2>

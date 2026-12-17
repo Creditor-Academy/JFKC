@@ -42,6 +42,7 @@ const Footer = () => {
             <li><Link className="hover:text-[#FDBA74]" to="/about">About</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/blog">Journal</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/contact">Contact</Link></li>
+            <li><Link className="hover:text-[#FDBA74]" to="/uae-gcc">UAE &amp; GCC</Link></li>
             <li><Link className="hover:text-[#FDBA74]" to="/career">Careers</Link></li>
           </ul>
         </div>

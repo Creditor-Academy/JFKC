@@ -136,6 +136,14 @@ const JOURNAL_LINKS = [
     to: '/blog/ca-ai-bookkeeping-international-business',
     label: 'Problem vs. Solution: Why International Businesses Are Moving to CA + AI Bookkeeping',
   },
+  {
+    to: '/blog/month-end-close-checklist',
+    label: 'Month-End Close Checklist for Small Businesses',
+  },
+  {
+    to: '/blog/outsourced-bookkeeping-what-to-expect',
+    label: 'Outsourced Bookkeeping: What Small Businesses Should Expect',
+  },
 ];
 
 export default function BookkeepingPillar() {

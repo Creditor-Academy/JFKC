@@ -17,12 +17,12 @@ const Career = lazy(() => import('./pages/Career'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const UaeGcc = lazy(() => import('./pages/UaeGcc'));
 const PillarPage = lazy(() => import('./pages/PillarPage'));
 const ElearningPillar = lazy(() => import('./pages/ElearningPillar'));
 const BookkeepingPillar = lazy(() => import('./pages/BookkeepingPillar'));
 const StaffingPillar = lazy(() => import('./pages/StaffingPillar'));
 const MarketingPillar = lazy(() => import('./pages/MarketingPillar'));
-const UaeGcc = lazy(() => import('./pages/UaeGcc'));
 
 const E = '/elearning-digital-innovation';
 const BOOKS = '/bookkeeping-accounting-cpa';
@@ -121,12 +121,12 @@ export function AppShell() {
           <Route path="/bookkeeping-accounting-cpa" element={<BookkeepingPillar />} />
           <Route path="/staff-augmentation-payroll" element={<StaffingPillar />} />
           <Route path="/digital-marketing-web-brand" element={<MarketingPillar />} />
-          <Route path="/uae-gcc" element={<UaeGcc />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/career" element={<Career />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/uae-gcc" element={<UaeGcc />} />
           <Route path="/elearning-portfolio" element={<Portfolio />} />
           <Route path="/portfolio" element={<RedirectTo to="/elearning-portfolio" />} />
           <Route path="/portfolio/:slug" element={<IndustryDetail />} />

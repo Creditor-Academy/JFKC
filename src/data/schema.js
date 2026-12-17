@@ -6,36 +6,82 @@ export const organizationSchema = {
   name: 'JF Knowledge Centre',
   alternateName: 'JFKC',
   url: `${SITE_ORIGIN}/`,
-  logo: {
-    '@type': 'ImageObject',
-    url: `${SITE_ORIGIN}/logobg.png`,
-  },
-  image: `${SITE_ORIGIN}/og-image.png`,
-  description:
-    'JF Knowledge Centre builds custom eLearning, instructional design, immersive learning and LMS solutions for corporate teams.',
-  email: 'info@jfknowledge.com',
+  logo: `${SITE_ORIGIN}/logobg.png`,
+  email: 'project.manager@jfknowledge.com',
   telephone: '+91-9818238969',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
-    addressLocality: 'New Delhi',
-    addressRegion: 'Delhi',
-    postalCode: '110025',
-    addressCountry: 'IN',
-  },
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
+      addressLocality: 'New Delhi',
+      postalCode: '110025',
+      addressCountry: 'IN',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '600 1st Ave',
+      addressLocality: 'Seattle',
+      addressRegion: 'WA',
+      postalCode: '98104',
+      addressCountry: 'US',
+    },
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      contactType: 'customer service',
       telephone: '+91-9818238969',
-      email: 'info@jfknowledge.com',
-      url: `${SITE_ORIGIN}/contact`,
-      areaServed: 'Worldwide',
-      availableLanguage: ['English', 'Hindi'],
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: 'English',
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+1-425-400-9246',
+      contactType: 'customer service',
+      areaServed: 'US',
+      availableLanguage: 'English',
     },
   ],
-  // TODO(marketing): add `sameAs: [...]` with the official social profile
-  // URLs (LinkedIn, Facebook, Instagram, X) once confirmed. Not guessed here.
+  sameAs: ['https://www.linkedin.com/company/jf-knowledge-centre-pvt-ltd/'],
+  location: [
+    {
+      '@type': 'LocalBusiness',
+      name: 'JF Knowledge Centre, New Delhi',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'GF-41, Omaxe Square, Jasola District Centre',
+        addressLocality: 'New Delhi',
+        postalCode: '110025',
+        addressCountry: 'IN',
+      },
+      openingHours: 'Mo-Fr 09:00-19:00',
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '19:00',
+      },
+    },
+    {
+      '@type': 'LocalBusiness',
+      name: 'JF Knowledge Centre, Seattle',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '600 1st Ave',
+        addressLocality: 'Seattle',
+        addressRegion: 'WA',
+        postalCode: '98104',
+        addressCountry: 'US',
+      },
+      openingHours: 'Mo-Fr 09:00-17:00',
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '17:00',
+      },
+    },
+  ],
 };
 
 const CRUMB_LABELS = {
@@ -45,13 +91,9 @@ const CRUMB_LABELS = {
   '/privacy': 'Privacy Policy',
   '/terms': 'Terms and Conditions',
   '/services': 'Services',
-  '/products': 'Products',
-  '/portfolio': 'Portfolio',
+  '/portfolio': 'E-learning portfolio',
+  '/elearning-portfolio': 'E-learning portfolio',
   '/blog': 'Blog',
-  '/training-modules': 'Training Modules',
-  '/training-delivery': 'Training Delivery',
-  '/immersive-learning': 'Immersive Learning',
-  '/learning-technology': 'Learning Technology',
 };
 
 const humanize = (segment) =>
@@ -78,7 +120,7 @@ export const breadcrumbSchema = (path = '/', leafLabel) => {
     const isLast = index === segments.length - 1;
     crumbs.push({
       name: (isLast && leafLabel) || CRUMB_LABELS[acc] || humanize(segment),
-      item: `${SITE_ORIGIN}${acc}`,
+      item: `${SITE_ORIGIN}${acc === '/portfolio' ? '/elearning-portfolio' : acc}`,
     });
   });
 
@@ -98,8 +140,24 @@ const publisher = {
   '@type': 'Organization',
   name: organizationSchema.name,
   url: organizationSchema.url,
-  logo: organizationSchema.logo,
+  logo: {
+    '@type': 'ImageObject',
+    url: organizationSchema.logo,
+  },
 };
+
+export const pillarServiceSchema = ({ name, description, path }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  url: `${SITE_ORIGIN}${path}`,
+  provider: {
+    '@type': 'Organization',
+    name: organizationSchema.name,
+    url: organizationSchema.url,
+  },
+});
 
 export const serviceSchema = (service) => ({
   '@context': 'https://schema.org',
@@ -146,7 +204,7 @@ export const plainText = (value) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-export const blogPostingSchema = (post, path) => {
+export const blogPostingSchema = (post, path, image) => {
   const canonical = `${SITE_ORIGIN}${path}`;
   const published = isoDate(post.date);
   return {
@@ -155,7 +213,7 @@ export const blogPostingSchema = (post, path) => {
     headline: post.title,
     description: post.metaDescription || post.excerpt,
     ...(published ? { datePublished: published } : {}),
-    image: absoluteUrl(post.image),
+    image: absoluteUrl(image || post.image),
     articleSection: post.category,
     author: {
       '@type': 'Organization',
@@ -164,6 +222,20 @@ export const blogPostingSchema = (post, path) => {
     },
     publisher,
     mainEntityOfPage: canonical,
+  };
+};
+
+export const faqSchemaFromItems = (items) => {
+  const clean = (items || []).filter((item) => item?.q && item?.a);
+  if (!clean.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: clean.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
   };
 };
 

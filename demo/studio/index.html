@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>JFKC Studio</title>
+  <style>
+    @font-face { font-family: Inter; src: url("../talent-platform/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: Inter; src: url("../talent-platform/fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+    @font-face { font-family: Inter; src: url("../talent-platform/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: Inter; src: url("../talent-platform/fonts/Inter-Bold.ttf") format("truetype"); font-weight: 700; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F7F8FA; color: #0F172A; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    #frame { width: 1920px; height: 1080px; overflow: hidden; position: relative; background: #F7F8FA; }
+    #app { width: 1920px; height: 1080px; position: absolute; left: 0; top: 0; display: grid; grid-template-columns: 240px 1fr; background: #F7F8FA; transform-origin: 0 0; }
+    aside.nav { background: #fff; border-right: 1px solid #E5E7EB; padding: 18px 14px 16px; display: flex; flex-direction: column; }
+    .brand { display: flex; gap: 10px; align-items: center; padding: 0 8px 14px; }
+    .logo { width: 34px; height: 34px; border-radius: 10px; background: #F97316; color: #fff; display: grid; place-items: center; font-weight: 700; }
+    .brand b { display: block; font-size: 15px; letter-spacing: -.02em; }
+    .brand span { display: block; color: #64748B; font-size: 12px; font-weight: 500; }
+    .ws { margin: 0 8px 14px; border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; background: #F7F8FA; }
+    .ws small { display: block; font-weight: 500; color: #64748B; font-size: 11px; }
+    nav { display: flex; flex-direction: column; gap: 2px; }
+    nav button { display: flex; align-items: center; gap: 10px; text-align: left; background: transparent; border: 0; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 500; color: #334155; }
+    nav button.on { background: #FFF7ED; color: #C2410C; }
+    .workspace { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .top { height: 64px; background: #fff; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; padding: 0 20px; }
+    .search { flex: 1; max-width: 460px; display: flex; align-items: center; gap: 8px; background: #F7F8FA; border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 12px; color: #94A3B8; font-size: 14px; }
+    .search input { border: 0; background: transparent; outline: none; width: 100%; color: #0F172A; font-size: 14px; }
+    .top-gap { flex: 1; }
+    .btn { border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 600; font-size: 14px; }
+    .btn.primary { background: #F97316; color: #fff; }
+    .btn.ghost { background: #fff; border: 1px solid #E5E7EB; color: #0F172A; }
+    .btn.navy { background: #1E3A5F; color: #fff; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E5E7EB; background: #fff; display: grid; place-items: center; position: relative; }
+    .badge { position: absolute; top: -4px; right: -4px; background: #F97316; color: #fff; border-radius: 99px; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; display: grid; place-items: center; }
+    .who { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 1px solid #E5E7EB; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; }
+    .who small { display: block; font-weight: 500; color: #64748B; font-size: 11px; }
+    .av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; flex: none; }
+    .av.lg { width: 40px; height: 40px; font-size: 13px; }
+    .av.sm { width: 22px; height: 22px; font-size: 9px; }
+    #view { flex: 1; min-height: 0; padding: 18px 22px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .crumb { color: #64748B; font-size: 12px; font-weight: 500; }
+    .crumb b { color: #0F172A; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -.03em; font-weight: 650; }
+    .sub { margin: 4px 0 0; color: #64748B; font-size: 13px; }
+    .tabs { display: flex; gap: 4px; background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 3px; }
+    .tabs span { padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #64748B; }
+    .tabs span.on { background: #FFF7ED; color: #C2410C; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.04); padding: 14px 16px; }
+    .card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+    .kpi .label { color: #64748B; font-size: 12px; font-weight: 600; }
+    .kpi .val { font-size: 28px; font-weight: 650; letter-spacing: -.03em; margin-top: 4px; }
+    .kpi .delta { margin-top: 6px; display: inline-flex; font-size: 12px; font-weight: 600; color: #047857; background: #ECFDF5; border-radius: 99px; padding: 2px 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: #64748B; font-weight: 650; padding: 6px 8px; border-bottom: 1px solid #E5E7EB; }
+    td { padding: 8px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    .person { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .pill { display: inline-flex; align-items: center; border-radius: 99px; padding: 2px 8px; font-size: 12px; font-weight: 650; background: #F1F5F9; color: #334155; }
+    .pill.orange { background: #FFF7ED; color: #C2410C; }
+    .pill.green { background: #ECFDF5; color: #047857; }
+    .pill.blue { background: #EFF6FF; color: #1D4ED8; }
+    .pill.red { background: #FEF2F2; color: #B91C1C; }
+    .muted { color: #64748B; font-size: 12px; font-weight: 500; }
+    .bars { display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 72px; gap: 8px; align-items: center; font-size: 12px; color: #334155; }
+    .track { height: 8px; background: #F1F5F9; border-radius: 99px; overflow: hidden; }
+    .track > i { display: block; height: 100%; border-radius: 99px; background: #1E3A5F; width: 0; }
+    .track > i.hot { background: #F97316; }
+    .track > i.alt { background: #3B82F6; }
+    svg.chart { width: 100%; height: 140px; }
+    .hidden { display: none !important; }
+    #toast { position: absolute; top: 78px; right: 22px; background: #fff; border: 1px solid #E5E7EB; border-left: 4px solid #059669; border-radius: 10px; box-shadow: 0 10px 24px rgba(15,23,42,.08); padding: 12px 14px; z-index: 60; min-width: 280px; }
+    #toast b { display: block; font-size: 14px; }
+    #toast span { color: #64748B; font-size: 12px; }
+    .actions { display: flex; justify-content: space-between; align-items: center; }
+    .who-line { font-size: 12px; color: #64748B; font-weight: 600; }
+    textarea { width: 100%; border: 1px solid #E5E7EB; border-radius: 10px; background: #fff; padding: 10px 12px; font-size: 14px; line-height: 1.45; min-height: 72px; resize: none; outline: none; }
+    .tone { border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px; background: #fff; text-align: left; }
+    .tone.on { border-color: #F97316; background: #FFF7ED; }
+    .tone b { display: block; font-size: 14px; }
+    .tone span { display: block; margin-top: 4px; color: #64748B; font-size: 12px; line-height: 1.4; }
+    .pick { display: flex; justify-content: space-between; align-items: center; border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px 12px; background: #fff; font-weight: 600; font-size: 14px; }
+    .pick.on { border-color: #F97316; background: #FFF7ED; }
+    .row-2 { display: grid; grid-template-columns: 1.05fr .95fr; gap: 12px; align-items: start; }
+    .wire { display: grid; gap: 8px; }
+    .wire i { display: block; background: #F1F5F9; border-radius: 8px; height: 28px; font-style: normal; }
+    .wire i.hero { height: 92px; background: linear-gradient(135deg, #FFF7ED, #E0E7FF); }
+    .preview { border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; background: #fff; min-height: 280px; }
+    .preview .bar { height: 36px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+    .preview .dot { width: 8px; height: 8px; border-radius: 50%; background: #E5E7EB; }
+    .preview .body { padding: 18px; }
+    .preview h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.03em; }
+    .checkline { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; font-weight: 600; }
+    .kanban { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: start; }
+    .col { background: #F7F8FA; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 280px; }
+    .col header { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+    .kcard { background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 10px; box-shadow: 0 1px 2px rgba(15,23,42,.04); display: flex; gap: 8px; }
+    .cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .day { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; min-height: 220px; }
+    .day b { display: block; font-size: 13px; margin-bottom: 8px; }
+    .post { background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 650; margin-bottom: 6px; }
+    .ads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ad { border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; background: #fff; }
+    .ad .art { height: 120px; background: linear-gradient(135deg, #1E3A5F, #F97316); }
+    .ad .copy { padding: 12px; }
+    .ad.on { outline: 2px solid #F97316; }
+    #cursor { position: absolute; z-index: 80; width: 22px; height: 22px; margin-left: -2px; margin-top: -2px; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(15,23,42,.25)); transition: left .42s cubic-bezier(.2,.7,.2,1), top .42s cubic-bezier(.2,.7,.2,1); }
+    .ripple { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(249,115,22,.35); z-index: 70; pointer-events: none; }
+    .ripple.on { transform: scale(3.4); opacity: 0; transition: transform .45s ease, opacity .45s ease; }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <div id="app">
+      <aside class="nav">
+        <div class="brand"><div class="logo">J</div><div><b>JFKC Studio</b><span>Marketing & brand</span></div></div>
+        <div class="ws"><div>Acme Co.<small>Sample workspace</small></div><span>▾</span></div>
+        <nav id="nav"></nav>
+      </aside>
+      <div class="workspace">
+        <header class="top">
+          <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Search briefs, pages, campaigns" /></div>
+          <div class="top-gap"></div>
+          <button class="btn primary" id="createBtn" type="button">New brief</button>
+          <button class="icon-btn" type="button" aria-label="Notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8"><path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge">2</span></button>
+          <div class="who"><span class="av" style="background:#1E3A5F">SS</span><div>Sample Strategist<small>Brand team</small></div></div>
+        </header>
+        <div id="view"></div>
+      </div>
+      <div id="toast" class="hidden"></div>
+      <div id="cursor" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l16 10-7 1.5L11 20z" fill="#F97316" stroke="#fff" stroke-width="1.2"/></svg></div>
+    </div>
+  </div>
+  <script>
+    const NAV = [
+      ['dash', 'Dashboard'],
+      ['brand', 'Brand'],
+      ['site', 'Website'],
+      ['seo', 'SEO'],
+      ['ads', 'Ads'],
+      ['social', 'Social'],
+      ['leads', 'Leads'],
+      ['report', 'Reports'],
+    ];
+    const nav = document.getElementById('nav');
+    NAV.forEach(([id, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.id = id;
+      b.textContent = label;
+      nav.append(b);
+    });
+    const view = document.getElementById('view');
+    const app = document.getElementById('app');
+    const cursor = document.getElementById('cursor');
+    function av(ini, color, size) { return `<span class="av ${size || ''}" style="background:${color}">${ini}</span>`; }
+    function pill(text, kind) { return `<span class="pill ${kind || ''}">${text}</span>`; }
+    function setNav(id) { nav.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id)); }
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const marks = [];
+    function mark(id) { marks.push({ id, t: performance.now() }); window.CHAPTER_MARKS = marks; document.body.dataset.chapter = id; }
+    let cam = { x: 960, y: 540, s: 1 };
+    function applyCam() {
+      app.style.transform = `translate(${960 - cam.x * cam.s}px, ${540 - cam.y * cam.s}px) scale(${cam.s})`;
+    }
+    function clamp(c) {
+      const vw = 1920 / c.s, vh = 1080 / c.s;
+      return { x: Math.min(1920 - vw / 2, Math.max(vw / 2, c.x)), y: Math.min(1080 - vh / 2, Math.max(vh / 2, c.y)), s: c.s };
+    }
+    function appPoint(el, ox = 0.5, oy = 0.5) {
+      const r = el.getBoundingClientRect();
+      const a = app.getBoundingClientRect();
+      return { x: (r.left - a.left) / cam.s + (r.width / cam.s) * ox, y: (r.top - a.top) / cam.s + (r.height / cam.s) * oy };
+    }
+    function ease(t) { return t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2; }
+    function glideCam(to, ms) {
+      const from = { ...cam };
+      const dest = clamp(to);
+      const t0 = performance.now();
+      return new Promise((resolve) => {
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / ms);
+          const e = ease(p);
+          cam = clamp({ x: from.x + (dest.x - from.x) * e, y: from.y + (dest.y - from.y) * e, s: from.s + (dest.s - from.s) * e });
+          applyCam();
+          if (p < 1) requestAnimationFrame(frame); else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+    function lookAt(el, scale, ms) {
+      const p = appPoint(el);
+      return glideCam({ x: p.x, y: p.y, s: scale }, ms || 700);
+    }
+    function resetCam(ms) { return glideCam({ x: 960, y: 540, s: 1 }, ms || 600); }
+    async function glide(el, ox, oy) {
+      const p = appPoint(el, ox, oy);
+      cursor.style.left = p.x + 'px';
+      cursor.style.top = p.y + 'px';
+      await sleep(460);
+    }
+    function ripple() {
+      const dot = document.createElement('i');
+      dot.className = 'ripple';
+      dot.style.left = cursor.style.left;
+      dot.style.top = cursor.style.top;
+      app.appendChild(dot);
+      requestAnimationFrame(() => dot.classList.add('on'));
+      setTimeout(() => dot.remove(), 480);
+    }
+    async function clickAt(el, ox, oy) { await glide(el, ox, oy); ripple(); await sleep(160); }
+    function toast(title, text) {
+      const el = document.getElementById('toast');
+      el.classList.remove('hidden');
+      el.innerHTML = `<b>${title}</b><span>${text}</span>`;
+    }
+    function hideToast() { document.getElementById('toast').classList.add('hidden'); }
+    function crumb(parts) { return `<div class="crumb">${parts.map((p, i) => i === parts.length - 1 ? `<b>${p}</b>` : `${p} / `).join('')}</div>`; }
+
+    function dashboard() {
+      setNav('dash');
+      view.innerHTML = `
+        ${crumb(['Home', 'Dashboard'])}
+        <div class="head"><div><h1>Marketing overview</h1><p class="sub">Acme Co. · sample workspace · USD</p></div><div class="tabs"><span class="on">This week</span><span>Brand</span><span>Campaigns</span></div></div>
+        <div class="grid-4">
+          ${[['Open briefs', '4', 'Waiting on a writer'], ['Pages in review', '3', 'Designer queue'], ['Campaigns live', '2', 'Search and social'], ['Leads this week', '6', 'In the CRM']].map((k) => `<div class="card kpi"><div class="label">${k[0]}</div><div class="val">${k[1]}</div><div class="delta">${k[2]}</div></div>`).join('')}
+        </div>
+        <div class="row-2">
+          <div class="card"><h2>Inquiries by channel</h2>
+            <svg class="chart" viewBox="0 0 640 140" id="chart">
+              <polyline fill="none" stroke="#1E3A5F" stroke-width="3" points="10,100 80,88 150,92 220,70 290,74 360,52 430,58 500,40 580,46 630,32"/>
+              <polyline fill="none" stroke="#F97316" stroke-width="3" points="10,118 80,110 150,104 220,96 290,90 360,84 430,78 500,70 580,64 630,58"/>
+            </svg>
+            <div class="muted">Site and paid · sample chart</div>
+          </div>
+          <div class="card"><h2>Work in review</h2>
+            <div class="checkline"><span>Homepage headline</span>${pill('Writer', 'orange')}</div>
+            <div class="checkline"><span>Services page outline</span>${pill('Designer', 'blue')}</div>
+            <div class="checkline"><span>Search campaign</span>${pill('Live', 'green')}</div>
+            <div class="checkline"><span>Hot lead · Sample Lead A</span>${pill('Today', 'orange')}</div>
+          </div>
+        </div>`;
+    }
+
+    function brand(step) {
+      setNav('brand');
+      const tones = [
+        ['Direct', 'Short sentences. Clear offer. No filler.'],
+        ['Warm', 'Plain language. Helpful, never stiff.'],
+        ['Precise', 'Specific claims a person can check.'],
+      ];
+      const lines = [
+        'A clearer site for teams that are ready to grow.',
+        'Build the brand, the site, and the next inquiry.',
+        'Marketing that a strategist still signs off.',
+      ];
+      view.innerHTML = `
+        ${crumb(['Home', 'Brand', 'Tone of voice'])}
+        <div class="head"><div><h1>Brand brief</h1><p class="sub">Acme Co. · writer picks the direction</p></div>${pill(step >= 3 ? 'Direction set' : 'In review', step >= 3 ? 'green' : 'orange')}</div>
+        <div class="card"><h2>Brief</h2><textarea id="brief" readonly>${step ? 'Acme Co. helps operations teams keep work moving. Voice should be clear, warm, and specific.' : ''}</textarea></div>
+        <div class="grid-3" id="tones">
+          ${tones.map((t, i) => `<button class="tone ${step >= 2 && i === 1 ? 'on' : ''}" id="tone${i}" type="button"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('')}
+        </div>
+        <div class="card" id="lines"><h2>Headline options</h2>
+          ${step >= 2 ? lines.map((line, i) => `<div class="pick ${step >= 3 && i === 0 ? 'on' : ''}" id="line${i}">${line}${step >= 3 && i === 0 ? pill('Picked', 'orange') : ''}</div>`).join('') : '<p class="muted">Headlines appear after a direction is chosen.</p>'}
+          <div class="actions" style="margin-top:12px"><span class="who-line">Writer</span><button class="btn primary" id="approveBrand" type="button">${step >= 3 ? 'Direction approved' : 'Approve direction'}</button></div>
+        </div>`;
+    }
+
+    function website(step) {
+      setNav('site');
+      const blocks = ['Hero', 'What we do', 'How a project starts', 'Proof', 'Contact'];
+      view.innerHTML = `
+        ${crumb(['Home', 'Website', 'Homepage'])}
+        <div class="head"><div><h1>Page outline</h1><p class="sub">Homepage · designer approves the structure</p></div>${pill(step >= 2 ? 'Approved' : 'Draft', step >= 2 ? 'green' : 'orange')}</div>
+        <div class="row-2">
+          <div class="card" id="outline"><h2>Sections</h2>
+            ${blocks.map((b, i) => `<div class="checkline"><span>${i + 1}. ${b}</span>${pill(step ? 'In the wireframe' : 'Suggested', step ? 'blue' : '')}</div>`).join('')}
+          </div>
+          <div>
+            <div class="card wire" id="wire" style="margin-bottom:12px"><h2>Wireframe</h2>
+              <i class="hero"></i><i></i><i style="width:70%"></i><i></i>
+            </div>
+            <div class="preview" id="preview"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+              <div class="body"><div class="muted">acme.example</div><h3>${step >= 1 ? 'A clearer site for teams that are ready to grow.' : 'Page preview'}</h3><p class="muted">Hero, services, and a form. Sample page only.</p></div>
+            </div>
+            <div class="actions" style="margin-top:12px"><span class="who-line">Designer</span><button class="btn primary" id="approveSite" type="button">${step >= 2 ? 'Page approved' : 'Approve page'}</button></div>
+          </div>
+        </div>`;
+    }
+
+    function seo(done) {
+      setNav('seo');
+      const clusters = [['Brand terms', 'Acme, Acme operations'], ['Service terms', 'Operations support, vendor follow-up'], ['Questions', 'How a weekly update is written']];
+      const checks = ['Title matches the page', 'Headings follow the outline', 'Internal links to services', 'Form is on the page'];
+      view.innerHTML = `
+        ${crumb(['Home', 'SEO'])}
+        <div class="head"><div><h1>Keyword clusters</h1><p class="sub">Homepage · on-page checklist</p></div>${pill(done ? 'Reviewed' : 'Draft', done ? 'green' : 'orange')}</div>
+        <div class="row-2">
+          <div class="card" id="clusters"><h2>Clusters</h2>
+            ${clusters.map((c) => `<div class="checkline"><span>${c[0]}<br><span class="muted">${c[1]}</span></span>${pill('Group', 'blue')}</div>`).join('')}
+          </div>
+          <div class="card" id="checklist"><h2>On-page checklist</h2>
+            ${checks.map((c) => `<div class="checkline"><span>${c}</span>${pill(done ? 'Ready' : 'Open', done ? 'green' : 'orange')}</div>`).join('')}
+            <div class="actions" style="margin-top:12px"><span class="who-line">Strategist</span><button class="btn primary" id="approveSeo" type="button">${done ? 'Checklist approved' : 'Approve checklist'}</button></div>
+          </div>
+        </div>`;
+    }
+
+    function ads(step) {
+      setNav('ads');
+      view.innerHTML = `
+        ${crumb(['Home', 'Ads'])}
+        <div class="head"><div><h1>Creative variants</h1><p class="sub">Search and social · sample test</p></div>${pill(step >= 2 ? 'Variant B ahead' : 'Test running', step >= 2 ? 'green' : 'blue')}</div>
+        <div class="ads" id="ads">
+          <article class="ad ${step >= 2 ? '' : ''}" id="adA"><div class="art"></div><div class="copy"><b>Variant A</b><p class="muted">Keep the work moving this week.</p>${pill(step >= 2 ? 'Behind' : 'Live', step >= 2 ? '' : 'blue')}</div></article>
+          <article class="ad ${step >= 2 ? 'on' : ''}" id="adB"><div class="art" style="background:linear-gradient(135deg,#F97316,#1E3A5F)"></div><div class="copy"><b>Variant B</b><p class="muted">A clearer site for teams that are ready to grow.</p>${pill(step >= 2 ? 'Ahead' : 'Live', step >= 2 ? 'green' : 'blue')}</div></article>
+        </div>
+        <div class="card"><h2>Sample test</h2><p class="muted">Variant B is ahead on the sample creative test. A strategist decides what stays live.</p>
+          <div class="actions" style="margin-top:10px"><span class="who-line">Strategist</span><button class="btn primary" id="approveAds" type="button">${step >= 2 ? 'Kept Variant B' : 'Keep Variant B'}</button></div>
+        </div>`;
+    }
+
+    function social(done) {
+      setNav('social');
+      const days = [
+        ['Mon', 'Thought-leadership note'],
+        ['Tue', 'Photo from the office'],
+        ['Wed', 'Short update'],
+        ['Thu', 'Pin to the services page'],
+        ['Fri', 'Campaign note'],
+      ];
+      view.innerHTML = `
+        ${crumb(['Home', 'Social'])}
+        <div class="head"><div><h1>Content calendar</h1><p class="sub">Next week · scheduled posts</p></div>${pill(done ? 'Scheduled' : 'Draft', done ? 'green' : 'orange')}</div>
+        <div class="cal" id="cal">
+          ${days.map((d) => `<div class="day"><b>${d[0]}</b><div class="post">${d[1]}</div><div class="muted">${done ? 'Scheduled' : 'Ready to schedule'}</div></div>`).join('')}
+        </div>
+        <div class="actions"><span class="who-line">Social manager</span><button class="btn primary" id="approveSocial" type="button">${done ? 'Calendar approved' : 'Approve calendar'}</button></div>`;
+    }
+
+    const STAGES = ['New', 'Qualified', 'Nurturing', 'Meeting booked', 'Won'];
+    function leads(stage) {
+      setNav('leads');
+      const others = {
+        0: [['B', 'SB', '#1E3A5F', 'Sample Lead B', 'Warm']],
+        1: [['C', 'SC', '#0F766E', 'Sample Lead C', 'Cold']],
+        2: [['D', 'SD', '#7C3AED', 'Sample Lead D', 'Warm']],
+        3: [],
+        4: [['E', 'SE', '#0369A1', 'Sample Lead E', 'Won']],
+      };
+      const cols = STAGES.map((title, i) => {
+        const items = [...(others[i] || [])];
+        if (i === stage) items.unshift(['A', 'SA', '#F97316', 'Sample Lead A', stage === 4 ? 'Won' : 'Hot']);
+        return `<section class="col" id="col-${i}"><header><span>${title}</span><span class="pill">${items.length}</span></header>${items.map(kcard).join('')}</section>`;
+      }).join('');
+      view.innerHTML = `
+        ${crumb(['Home', 'Leads', 'Pipeline'])}
+        <div class="head"><div><h1>Lead pipeline</h1><p class="sub">New, qualified, nurturing, meeting booked, won</p></div><div class="tabs"><span>Hot</span><span>Warm</span><span>Cold</span></div></div>
+        <div class="kanban" id="kanban">${cols}</div>
+        <div class="card" id="score"><h2>AI lead score · Sample Lead A</h2>
+          <div class="checkline"><span>Fit</span>${pill('Hot', 'orange')}</div>
+          <div class="checkline"><span>Intent</span>${pill(stage >= 1 ? 'Hot' : 'Warm', 'orange')}</div>
+          <p class="muted">AI scores every lead on fit and intent. A strategist reviews hot leads the same day.</p>
+          <div class="actions"><span class="who-line">Strategist</span><button class="btn primary" id="reviewLead" type="button">${stage >= 4 ? 'Marked won' : 'Review hot lead'}</button></div>
+        </div>`;
+    }
+    function kcard(p) {
+      return `<article class="kcard" data-id="${p[0]}"><span>${av(p[1], p[2])}</span><div style="flex:1"><strong style="font-size:13px">${p[3]}</strong><div class="muted">${p[4]}</div></div></article>`;
+    }
+    async function moveLead(from, to) {
+      const card = document.querySelector('.kcard[data-id="A"]');
+      const dest = document.getElementById('col-' + to);
+      if (!card || !dest) return;
+      const first = card.getBoundingClientRect();
+      dest.appendChild(card);
+      const last = card.getBoundingClientRect();
+      const dx = (first.left - last.left) / cam.s;
+      const dy = (first.top - last.top) / cam.s;
+      card.style.transform = `translate(${dx}px, ${dy}px)`;
+      card.style.transition = 'none';
+      requestAnimationFrame(() => {
+        card.style.transition = 'transform .7s cubic-bezier(.2,.7,.2,1)';
+        card.style.transform = 'translate(0,0)';
+      });
+      document.querySelectorAll('.col header .pill').forEach((el, i) => {
+        const base = [1, 1, 1, 0, 1];
+        base[to] += 1;
+        el.textContent = String(base[i]);
+      });
+      await sleep(760);
+    }
+
+    function report(done) {
+      setNav('report');
+      view.innerHTML = `
+        ${crumb(['Home', 'Reports'])}
+        <div class="head"><div><h1>Performance review</h1><p class="sub">Acme Co. · sample week · strategist approves</p></div>${pill(done ? 'Approved' : 'Needs review', done ? 'green' : 'orange')}</div>
+        <div class="grid-4">
+          ${[['Site', 'Inquiries from the homepage'], ['Search', 'Campaign still live'], ['Social', 'Calendar scheduled'], ['Leads', 'Hot lead reviewed']].map((k) => `<div class="card kpi"><div class="label">${k[0]}</div><div class="val" style="font-size:16px;margin-top:10px">${k[1]}</div></div>`).join('')}
+        </div>
+        <div class="card" id="summary"><h2>What the strategist reviews</h2>
+          <div class="checkline"><span>Homepage is using the approved headline</span>${pill('Done', 'green')}</div>
+          <div class="checkline"><span>Variant B stays in the sample test</span>${pill('Done', 'green')}</div>
+          <div class="checkline"><span>Sample Lead A moved to won</span>${pill(done ? 'Done' : 'Today', done ? 'green' : 'orange')}</div>
+          <p class="muted">AI drafts the review. A strategist approves it before anyone treats it as final.</p>
+          <div class="actions"><span class="who-line">Strategist</span><button class="btn primary" id="approveReport" type="button">${done ? 'Review approved' : 'Approve review'}</button></div>
+        </div>`;
+    }
+
+    async function typeInto(el, text) {
+      for (let i = 1; i <= text.length; i += 1) {
+        el.value = text.slice(0, i);
+        if (i % 2 === 0) await sleep(28);
+      }
+    }
+    function place(x, y) { cursor.style.left = x + 'px'; cursor.style.top = y + 'px'; }
+
+    async function run() {
+      cursor.style.display = 'block';
+      place(280, 180);
+      dashboard();
+      await sleep(1200);
+      await glide(document.querySelector('.kpi'));
+      await lookAt(document.querySelector('.grid-4'), 1.16, 700);
+      await sleep(2600);
+      await resetCam(550);
+
+      mark('brand');
+      await clickAt(nav.querySelector('[data-id="brand"]'));
+      brand(0);
+      await sleep(250);
+      const brief = document.getElementById('brief');
+      brief.readOnly = false;
+      await clickAt(brief, 0.2, 0.4);
+      await typeInto(brief, 'Acme Co. helps operations teams keep work moving. Voice should be clear, warm, and specific.');
+      brief.readOnly = true;
+      await sleep(900);
+      await clickAt(document.getElementById('tone1'));
+      brand(2);
+      await lookAt(document.getElementById('lines'), 1.12, 650);
+      await sleep(1800);
+      await clickAt(document.getElementById('line0'));
+      brand(3);
+      await clickAt(document.getElementById('approveBrand'));
+      toast('Direction approved', 'Writer picked the warm voice and the first headline.');
+      await sleep(1800);
+      hideToast();
+      await resetCam(450);
+
+      mark('site');
+      await clickAt(nav.querySelector('[data-id="site"]'));
+      website(0);
+      await sleep(1200);
+      await lookAt(document.getElementById('wire'), 1.14, 650);
+      await sleep(1600);
+      website(1);
+      await lookAt(document.getElementById('preview'), 1.16, 650);
+      await sleep(1800);
+      await clickAt(document.getElementById('approveSite'));
+      website(2);
+      toast('Page approved', 'Designer approved the homepage outline.');
+      await sleep(1000);
+      hideToast();
+      await resetCam(450);
+
+      mark('seo');
+      await clickAt(nav.querySelector('[data-id="seo"]'));
+      seo(false);
+      await sleep(800);
+      await lookAt(document.getElementById('clusters'), 1.12, 600);
+      await sleep(2000);
+      await clickAt(document.getElementById('approveSeo'));
+      seo(true);
+      toast('Checklist approved', 'Strategist signed off the on-page checklist.');
+      await sleep(1000);
+      hideToast();
+      await resetCam(450);
+
+      mark('ads');
+      await clickAt(nav.querySelector('[data-id="ads"]'));
+      ads(1);
+      await sleep(800);
+      await lookAt(document.getElementById('ads'), 1.12, 650);
+      await sleep(2000);
+      ads(2);
+      await clickAt(document.getElementById('approveAds'));
+      toast('Variant kept', 'Strategist kept Variant B live.');
+      await sleep(1000);
+      hideToast();
+      await resetCam(450);
+
+      mark('social');
+      await clickAt(nav.querySelector('[data-id="social"]'));
+      social(false);
+      await sleep(800);
+      await lookAt(document.getElementById('cal'), 1.1, 600);
+      await sleep(2000);
+      await clickAt(document.getElementById('approveSocial'));
+      social(true);
+      toast('Calendar approved', 'Social manager scheduled the week.');
+      await sleep(1000);
+      hideToast();
+      await resetCam(450);
+
+      mark('leads');
+      await clickAt(nav.querySelector('[data-id="leads"]'));
+      leads(0);
+      await sleep(900);
+      await lookAt(document.getElementById('kanban'), 1.08, 650);
+      await sleep(1400);
+      await clickAt(document.getElementById('reviewLead'));
+      await moveLead(0, 1);
+      await sleep(450);
+      await moveLead(1, 2);
+      await sleep(450);
+      await moveLead(2, 3);
+      await sleep(450);
+      await moveLead(3, 4);
+      const badge = document.querySelector('.kcard[data-id="A"] .muted');
+      if (badge) badge.textContent = 'Won';
+      toast('Hot lead reviewed', 'Sample Lead A moved from new to won.');
+      await sleep(2000);
+      hideToast();
+      await resetCam(450);
+
+      mark('report');
+      await clickAt(nav.querySelector('[data-id="report"]'));
+      report(false);
+      await sleep(800);
+      await lookAt(document.getElementById('summary'), 1.12, 650);
+      await sleep(2000);
+      await clickAt(document.getElementById('approveReport'));
+      report(true);
+      toast('Review approved', 'Strategist approved the sample week.');
+      await sleep(2600);
+      hideToast();
+      await resetCam(400);
+      await sleep(1200);
+      document.body.dataset.done = '1';
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('play') === '1') run();
+    else if (params.get('play') === 'hold') {
+      cursor.style.display = 'none';
+      dashboard();
+      window.__start = run;
+    } else {
+      cursor.style.display = 'none';
+      dashboard();
+    }
+  </script>
+</body>
+</html>

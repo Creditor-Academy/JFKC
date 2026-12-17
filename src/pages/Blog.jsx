@@ -8,7 +8,7 @@ export default function Blog() {
     <main className="bg-[#0B0B0C] text-white">
       <SEO
         title="Journal | Learning, Finance, Staffing and Marketing | JFKC"
-        description="Notes from JF Knowledge Centre on learning design, bookkeeping, staffing, and digital marketing."
+        description="Notes from JF Knowledge Centre on eLearning, bookkeeping and CPA services, staffing and digital marketing. Read the latest posts."
         path="/blog"
         breadcrumbLabel="Blog"
       />

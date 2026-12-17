@@ -32,10 +32,15 @@ const preloadRoute = () => {
   if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/')) {
     return import('./pages/ElearningPillar.jsx')
   }
-  if (path === '/elearning-portfolio' || path === '/portfolio') return import('./pages/Portfolio.jsx')
-  if (path.startsWith('/portfolio/')) return import('./pages/IndustryDetail.jsx')
-  if (path === '/blog') return import('./pages/Blog.jsx')
-  if (path.startsWith('/blog/')) return import('./pages/BlogDetail.jsx')
+  if (path === '/elearning-portfolio' || path === '/portfolio' || path.startsWith('/portfolio/')) return import('./pages/Portfolio.jsx')
+  if (path === '/blog') return import('./pages/Home.jsx')
+  if (path.startsWith('/blog/custom-e-learning-')) return import('./pages/ElearningPillar.jsx')
+  if (
+    path.startsWith('/blog/cpa-services-') ||
+    path.startsWith('/blog/delayed-financial-reporting-') ||
+    path.startsWith('/blog/jfkc-hybrid-model-') ||
+    path.startsWith('/blog/ca-ai-bookkeeping-')
+  ) return import('./pages/BookkeepingPillar.jsx')
   return import('./pages/NotFound.jsx')
 }
 

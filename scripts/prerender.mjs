@@ -232,7 +232,7 @@ const main = async () => {
 
   const template = await readFile(templatePath, 'utf8');
   const routes = sitemapRoutes();
-  if (routes.length < 30) throw new Error(`Expected at least 30 sitemap routes, found ${routes.length}.`);
+  if (routes.length < 12) throw new Error(`Expected at least 12 sitemap routes, found ${routes.length}.`);
   const assets = assetMap();
 
   const vite = await createServer({

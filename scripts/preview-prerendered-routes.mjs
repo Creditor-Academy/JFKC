@@ -12,10 +12,10 @@ import path from 'node:path'
 // - `/route/` 301s to `/route` when that prerendered file (or another real
 //   file) exists, which matches the canonical. `/` is left as it is.
 // - A slashless route is rewritten to its prerendered file.
-// - One unknown slug under /blog, /services, or /portfolio still boots the
-//   app. Every other miss is a 404 with dist/404.html.
+// - One unknown slug under /services still boots the app. /blog and
+//   /portfolio/<slug> 301 below. Every other miss is a 404 with dist/404.html.
 
-const DYNAMIC_SLUG = /^\/(?:blog|portfolio|services)\/[^/]+\/?$/
+const DYNAMIC_SLUG = /^\/services\/[^/]+\/?$/
 
 // Exact paths, plus at least one extra character under the old prefixes.
 // `/about-us/` and `/product_detail` alone are not in this list.
@@ -27,6 +27,14 @@ const LEGACY_REDIRECTS = [
   [/^\/careers$/, '/career'],
   [/^\/careers\/.+/, '/career'],
   [/^\/portfolio\/?$/, '/elearning-portfolio'],
+  [/^\/portfolio\/[^/]+\/?$/, '/elearning-portfolio'],
+  [/^\/blog\/?$/, '/'],
+  [/^\/blog\/custom-e-learning-solutions-align-training-with-business-goals\/?$/, '/elearning-digital-innovation'],
+  [/^\/blog\/custom-e-learning-vs-off-the-shelf-training\/?$/, '/elearning-digital-innovation'],
+  [/^\/blog\/cpa-services-for-small-businesses\/?$/, '/bookkeeping-accounting-cpa'],
+  [/^\/blog\/delayed-financial-reporting-ca-ai\/?$/, '/bookkeeping-accounting-cpa'],
+  [/^\/blog\/jfkc-hybrid-model-ai-chartered-accountant-oversight\/?$/, '/bookkeeping-accounting-cpa'],
+  [/^\/blog\/ca-ai-bookkeeping-international-business\/?$/, '/bookkeeping-accounting-cpa'],
   [/^\/product_detail\/.+/, '/elearning-digital-innovation'],
   [/^\/products\/?$/, '/elearning-digital-innovation'],
   [/^\/training-modules\/?$/, '/elearning-digital-innovation'],

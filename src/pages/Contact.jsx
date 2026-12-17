@@ -1,4 +1,5 @@
 import { contactServiceLabels, offices } from '../data/site';
+import { contactPageSchema } from '../data/schema';
 import SEO from '../components/SEO';
 import { LeadForm } from '../components/site/Blocks';
 import { DarkHero } from '../components/site/DarkPage';
@@ -9,9 +10,10 @@ export default function Contact() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="Contact JF Knowledge Centre | Talk with the Team"
-        description="Share a short brief with JF Knowledge Centre. We reply within 1 business day. India and United States offices and hours are on this page."
+        title="Contact JF Knowledge Centre (JFKC) | Free Consultation"
+        description="Contact JF Knowledge Centre: send a short brief and we reply within 1 business day. India and US office hours are listed. Book a free consultation."
         path="/contact"
+        jsonLd={contactPageSchema("Contact JF Knowledge Centre: send a short brief and we reply within 1 business day. India and US office hours are listed. Book a free consultation.")}
         breadcrumbLabel="Contact"
       />
       <DarkHero

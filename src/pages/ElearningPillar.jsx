@@ -233,6 +233,14 @@ const JOURNAL_LINKS = [
     to: '/blog/custom-e-learning-vs-off-the-shelf-training',
     label: 'Custom E-Learning vs. Off-the-Shelf Training: Which Is Right for Your Business?',
   },
+  {
+    to: '/blog/customize-off-the-shelf-elearning',
+    label: 'How to Customize Off-the-Shelf eLearning Courses for Your Team',
+  },
+  {
+    to: '/blog/elearning-localization-guide',
+    label: 'eLearning Localization: Translating Training for Global Teams',
+  },
 ];
 
 export default function ElearningPillar() {

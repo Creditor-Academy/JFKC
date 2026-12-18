@@ -5,6 +5,15 @@ import { DarkCta, DarkHero } from '../components/site/DarkPage';
 import { seo } from '../data/seo';
 import { portfolioItems } from '../data/portfolio';
 
+function CoursePicture({ item, className }) {
+  return (
+    <picture className="block w-full">
+      {item.thumbnailAvif ? <source srcSet={item.thumbnailAvif} type="image/avif" /> : null}
+      <img src={item.thumbnail} alt="" className={className} loading="lazy" decoding="async" />
+    </picture>
+  );
+}
+
 function Walkthrough({ item }) {
   const [playing, setPlaying] = useState(false);
   if (!item.video) return null;
@@ -28,7 +37,7 @@ function Walkthrough({ item }) {
       aria-label={`Play ${item.videoLabel || 'walkthrough'} for ${item.title}`}
       onClick={() => setPlaying(true)}
     >
-      <img src={item.thumbnail} alt="" className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" decoding="async" />
+      <CoursePicture item={item} className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
       <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#F97316] text-white shadow-lg transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
         <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-current"><path d="M8 5v14l11-7z" /></svg>
       </span>
@@ -55,7 +64,7 @@ export default function Portfolio() {
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {portfolioItems.map((item) => (
             <article key={item.title} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141418] transition-colors hover:border-[#F97316]/40">
-              <img src={item.thumbnail} alt="" className="aspect-video w-full object-cover" loading="lazy" decoding="async" />
+              <CoursePicture item={item} className="aspect-video w-full object-cover" />
               <div className="flex flex-1 flex-col p-5">
                 <ul className="flex flex-wrap gap-2">
                   {item.badges.map((badge) => (
@@ -70,13 +79,15 @@ export default function Portfolio() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-4">
-                  <a
-                    className="inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316] transition-colors hover:text-[#FDBA74]"
-                    href={item.href}
-                  >
-                    Try live demo →
-                  </a>
-                  <div className="mt-4">
+                  {item.href ? (
+                    <a
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-[#F97316] transition-colors hover:text-[#FDBA74]"
+                      href={item.href}
+                    >
+                      Try live demo →
+                    </a>
+                  ) : null}
+                  <div className={item.href ? 'mt-4' : undefined}>
                     <h4 className="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">{item.videoLabel || 'Walkthrough video'}</h4>
                     <div className="mt-2">
                       <Walkthrough item={item} />

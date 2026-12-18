@@ -958,6 +958,55 @@ export const blogs = [
         type: 'p',
         text: 'Some off-the-shelf training courses can be lightly edited, for example by adding a company logo, an introduction or a short policy section. Deeper changes, such as showing your own systems or approval steps, usually need custom development. Teams that want to adapt existing material can explore [e-learning](/elearning-digital-innovation).',
       },
+      { type: 'h2', text: 'How to Choose Off-the-Shelf eLearning Content: A Practical Checklist' },
+      {
+        type: 'p',
+        text: 'Two off-the-shelf eLearning libraries can look alike in a demo and behave very differently once employees use them. Before you buy or license off-the-shelf eLearning courses, check each of the points below and write down the answers so you can compare options fairly.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Topic fit: does the course teach the skill or rule your employees actually need, at the right level for their roles?',
+          'Currency: how often is the content reviewed, and who updates it when laws, tools or good practice change?',
+          'Technical format: is it SCORM, xAPI or another standard that your LMS supports, and has it been tested on the devices your employees use?',
+          'Accessibility and language: are captions, transcripts, screen-reader support and the languages your teams need included?',
+          'Tracking and reporting: can you see completions, scores and attempts per learner, and export them?',
+          'Licence terms: is the price per learner, per library or per course, how long does access last, and what happens when you add staff?',
+          'Look and tone: can you add your logo, an introduction or a short policy page, or is the course fixed as delivered?',
+          'Length and style: do the lessons fit into a working day, and will employees finish them?',
+        ],
+      },
+      { type: 'h3', text: 'Questions to Ask Off-the-Shelf eLearning Content Providers' },
+      {
+        type: 'ul',
+        items: [
+          'Can we preview a full course, not only a demo clip?',
+          'Which topics are reviewed by subject specialists, and how is that recorded?',
+          'What is the process and timeline when a course needs correcting?',
+          'Can we license a small set of courses first and add more later?',
+          'What do we receive if we stop the licence: reports, learner records, or the course files?',
+        ],
+      },
+      { type: 'h3', text: 'Off-the-Shelf eLearning Content for Teams in Different Countries' },
+      {
+        type: 'p',
+        text: 'Rules, spelling, units, currencies and workplace examples differ between countries. If your employees are in the US, the UK, the Gulf region or several places at once, check that the content reflects the rules and language of the places where people work. General awareness topics usually travel well. Topics tied to local law or to your own procedures often need a local or custom module alongside the ready-made course.',
+      },
+      { type: 'h3', text: 'A Simple Rollout Plan for Off-the-Shelf Training Content' },
+      {
+        type: 'ul',
+        items: [
+          'Step 1: List the three or four topics where a ready-made course is good enough.',
+          'Step 2: Shortlist libraries against the checklist above and preview complete courses.',
+          'Step 3: Pilot with one team and ask what was unclear or missing.',
+          'Step 4: Add a short custom introduction or job-specific module where employees must follow your own steps.',
+          'Step 5: Track completion and quiz results, then review the plan each quarter.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'When the pilot shows that employees need your own processes and systems, JFKC can build the custom part. See [custom eLearning development and content creation](/elearning-digital-innovation), or [talk to the team](/contact#consult) about a mixed approach.',
+      },
       { type: 'h2', text: 'Custom E-Learning vs. Off-the-Shelf Training: Key Differences' },
       {
         type: 'table',
@@ -1214,6 +1263,22 @@ export const blogs = [
           {
             q: 'What is the difference between bespoke eLearning and off-the-shelf eLearning?',
             a: 'Bespoke eLearning is another name for custom eLearning: it is designed and built for one organisation. Off-the-shelf eLearning is pre-built for many organisations and bought or licensed as it is.',
+          },
+          {
+            q: 'What should I look for in off-the-shelf eLearning content providers?',
+            a: 'Look for content that matches the topic and level you need, a clear update process, a format your LMS supports (such as SCORM or xAPI), accessibility and language options, learner-level reporting and licence terms you understand. Ask to preview a full course before you commit.',
+          },
+          {
+            q: 'How is off-the-shelf eLearning content priced?',
+            a: 'Pricing models vary. Some providers charge per learner, some per course or library, and some use an annual subscription. Compare the cost over the whole period you will use the content, including what happens when your headcount changes.',
+          },
+          {
+            q: 'Will off-the-shelf eLearning courses work in any LMS?',
+            a: 'Courses delivered in standard formats such as SCORM or xAPI are designed to work in most learning management systems, but you should test a sample in your own LMS first, including tracking and reporting.',
+          },
+          {
+            q: 'Can off-the-shelf training content be used for teams in different countries?',
+            a: 'General awareness topics often can. Topics that depend on local law, local terms or your own procedures usually need local or custom material added to the ready-made course.',
           },
         ],
       },

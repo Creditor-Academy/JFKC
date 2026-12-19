@@ -10,6 +10,9 @@ const preloadRoute = () => {
   if (path === '/') return import('./pages/Home.jsx')
   if (path === '/elearning-digital-innovation') return import('./pages/ElearningPillar.jsx')
   if (path === '/bookkeeping-accounting-cpa') return import('./pages/BookkeepingPillar.jsx')
+  if (path === '/bookkeeping-services-uae' || path === '/bookkeeping-services-us' || path === '/bookkeeping-services-uk') {
+    return import('./pages/BookkeepingCountry.jsx')
+  }
   if (path === '/staff-augmentation-payroll') return import('./pages/StaffingPillar.jsx')
   if (path === '/digital-marketing-web-brand') return import('./pages/MarketingPillar.jsx')
   if (path === '/about') return import('./pages/About.jsx')

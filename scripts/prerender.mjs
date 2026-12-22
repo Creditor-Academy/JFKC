@@ -139,14 +139,19 @@ const stripShellHead = (html) =>
     .replace(/<meta\b[^>]*name=["']twitter:[^"']+["'][^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '');
 
-const inject = (template, rendered) => {
+// The root div carries the route it was rendered for. src/main.jsx hydrates only when that
+// route matches the URL in the browser, so a server fallback that sends this page's HTML for a
+// different URL (for example the home page for /portfolio) never causes a hydration mismatch.
+const routeAttr = (route) => String(route).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+const inject = (template, rendered, route) => {
   const { head, body } = splitHead(rendered);
   if (!head.includes('<title')) throw new Error('Prerender did not emit a title.');
   if (!body.includes('<h1')) throw new Error('Prerender did not emit an H1.');
   let html = stripShellHead(template);
   html = html.replace('</head>', `${head}\n</head>`);
   if (!html.includes('<div id="root"></div>')) throw new Error('Shell is missing <div id="root"></div>.');
-  html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  html = html.replace('<div id="root"></div>', `<div id="root" data-prerender-route="${routeAttr(route)}">${body}</div>`);
   return html;
 };
 
@@ -244,7 +249,7 @@ const main = async () => {
 
     for (const route of routes) {
       const rendered = rewriteAssets(await render(route), assets);
-      const document = inject(template, rendered);
+      const document = inject(template, rendered, route);
       const file = outputFile(route);
       await mkdir(path.dirname(file), { recursive: true });
       await writeFile(file, document);
@@ -258,7 +263,7 @@ const main = async () => {
     }
 
     const notFoundRendered = rewriteAssets(await render(PROBE_404), assets);
-    const notFoundHtml = inject(template, notFoundRendered);
+    const notFoundHtml = inject(template, notFoundRendered, '*');
     await writeFile(path.join(distDir, '404.html'), notFoundHtml);
 
     const robots = readMeta(notFoundHtml, 'name', 'robots') || '';

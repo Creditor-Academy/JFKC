@@ -10,6 +10,9 @@ const preloadRoute = () => {
   if (path === '/') return import('./pages/Home.jsx')
   if (path === '/elearning-digital-innovation') return import('./pages/ElearningPillar.jsx')
   if (path === '/bookkeeping-accounting-cpa') return import('./pages/BookkeepingPillar.jsx')
+  if (path === '/bookkeeping-services-uae' || path === '/bookkeeping-services-us' || path === '/bookkeeping-services-uk') {
+    return import('./pages/BookkeepingCountry.jsx')
+  }
   if (path === '/staff-augmentation-payroll') return import('./pages/StaffingPillar.jsx')
   if (path === '/digital-marketing-web-brand') return import('./pages/MarketingPillar.jsx')
   if (path === '/about') return import('./pages/About.jsx')
@@ -45,8 +48,25 @@ const app = (
   </StrictMode>
 )
 
+// Prerendered HTML is hydrated only when it was rendered for the URL being viewed.
+// If the server sends another page's HTML (for example the home page as a fallback for a
+// route that has no prerendered file, or 404.html), hydrating it throws React error #418,
+// so the app renders on the client instead.
+const normalizePath = (value) => {
+  let path = value || '/'
+  try { path = decodeURI(path) } catch { /* keep the raw path */ }
+  return path.replace(/\/+$/, '') || '/'
+}
+
+const canHydrate = () => {
+  if (!root || root.childElementCount === 0) return false
+  const route = root.getAttribute('data-prerender-route')
+  if (!route || route === '*') return false
+  return normalizePath(route) === normalizePath(window.location.pathname)
+}
+
 const start = () => {
-  if (root && root.childElementCount > 0) hydrateRoot(root, app)
+  if (canHydrate()) hydrateRoot(root, app)
   else createRoot(root).render(app)
 }
 

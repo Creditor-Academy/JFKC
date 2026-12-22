@@ -4,6 +4,7 @@ import SEO from '../components/SEO';
 import { TextLinkList } from '../components/site/DarkPage';
 import { faqSchemaFromItems, pillarServiceSchema } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
+import { bookkeepingCountryList } from '../data/bookkeepingCountries';
 
 const SERVICES = [
   {
@@ -227,6 +228,19 @@ export default function BookkeepingPillar() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-white/70">Clients across the US, UK, Europe, the GCC and India. Leading cloud accounting platforms, plus AI document capture and reconciliation.</p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <h2 className="text-3xl font-semibold">Bookkeeping by region</h2>
+        <p className="mt-3 max-w-2xl text-white/60">The same reviewed bookkeeping service, described for the records and reporting that businesses in each region ask about.</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          {bookkeepingCountryList.map((item) => (
+            <li key={item.path} className="rounded-2xl border border-white/10 bg-[#111] p-5">
+              <Link to={item.path} className="text-lg font-semibold text-[#F97316]">{item.title.replace(' | JFKC', '')}</Link>
+              <p className="mt-2 text-sm leading-relaxed text-white/65">{item.description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">

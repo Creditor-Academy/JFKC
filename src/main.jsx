@@ -15,7 +15,7 @@ const preloadRoute = () => {
   }
   if (path === '/staff-augmentation-payroll') return import('./pages/StaffingPillar.jsx')
   if (path === '/digital-marketing-web-brand') return import('./pages/MarketingPillar.jsx')
-  if (path === '/about' || path === '/about-us' || path.startsWith('/about-us-menu/')) return import('./pages/About.jsx')
+  if (path === '/about') return import('./pages/About.jsx')
   if (path === '/contact') return import('./pages/Contact.jsx')
   if (path === '/career' || path === '/careers' || path.startsWith('/careers/')) return import('./pages/Career.jsx')
   if (path === '/privacy') return import('./pages/Privacy.jsx')
@@ -35,6 +35,7 @@ const preloadRoute = () => {
   if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/') || path.startsWith('/training_module_detail/')) {
     return import('./pages/ElearningPillar.jsx')
   }
+  if (path === '/about-us' || path.startsWith('/about-us-menu/')) return import('./pages/About.jsx')
   if (path === '/elearning-portfolio' || path === '/portfolio' || path.startsWith('/samplevideos_detail/')) return import('./pages/Portfolio.jsx')
   if (path.startsWith('/portfolio/')) return import('./pages/IndustryDetail.jsx')
   if (path === '/blog') return import('./pages/Blog.jsx')

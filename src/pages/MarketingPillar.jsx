@@ -463,7 +463,7 @@ export default function MarketingPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="Digital Marketing, SEO & Website Creation Services | JFKC"
+        title="Digital Marketing, SEO & Website Creation | JFKC"
         description="Website creation, SEO, paid campaigns, social media, branding and lead generation from strategists, designers and writers. Book a free consultation."
         path="/digital-marketing-web-brand"
         breadcrumbLabel="Digital Marketing"

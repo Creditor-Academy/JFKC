@@ -4,6 +4,8 @@ import hybridModelBanner from '../assets/blogs/How the JFKC Hybrid Model Works.w
 import delayedReportingBanner from '../assets/jfkc blog banner 23 oct.webp';
 import customLearningBanner from '../assets/JFKC blog banner 6 nov (2).webp';
 import alignTrainingBanner from '../assets/blogs/10_nov_blog.webp';
+import chooseCompanyBanner from '../assets/blogs/how-to-choose-an-elearning-development-company.webp';
+import classroomToElearningBanner from '../assets/blogs/convert-classroom-training-to-elearning.webp';
 import customizeShelfBanner from '../assets/blogs/customize-off-the-shelf-elearning.webp';
 import monthEndCloseBanner from '../assets/blogs/month-end-close-checklist.webp';
 import elearningLocalizationBanner from '../assets/blogs/elearning-localization-guide.webp';
@@ -18,6 +20,303 @@ export const blogCategories = [
 ];
 
 export const blogs = [
+  {
+    slug: 'how-to-choose-an-elearning-development-company',
+    title: 'How to Choose an eLearning Development Company: 12 Questions to Ask',
+    excerpt: 'Hiring a partner to build custom eLearning? 12 practical questions to ask about process, instructional design, authoring tools, LMS compatibility, accessibility, pricing and ownership.',
+    subtitle: 'Choosing an eLearning development partner is less about finding the flashiest demo and more about finding a team whose process fits yours.',
+    category: 'E-Learning',
+    date: 'December 23, 2026',
+    readTime: '6 min',
+    image: chooseCompanyBanner,
+    imageAlt: 'A team meeting around a table, on the banner for How to Choose an eLearning Development Company',
+    metaTitle: 'How to Choose an eLearning Development Company | JFKC',
+    metaDescription: 'Hiring a partner to build custom eLearning? 12 questions to ask about process, design, LMS compatibility, accessibility, pricing and ownership.',
+    metaKeywords: 'how to choose an elearning development company, elearning development company, custom elearning vendor, elearning vendor selection, questions to ask an elearning vendor, elearning outsourcing',
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: 'Once you have decided that ready-made courses will not cover what your team needs, the next decision is who will build the custom training. If you are still weighing that choice, start with our guide to [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training).',
+      },
+      {
+        type: 'p',
+        text: 'Choosing an eLearning development partner is less about finding the flashiest demo and more about finding a team whose process fits yours. The questions below help you compare proposals on the things that decide whether a project lands on time, works in your LMS and actually changes how people do their jobs.',
+      },
+      { type: 'h2', text: 'Questions about fit and understanding' },
+      { type: 'h3', text: '1. How will you learn about our business and our learners?' },
+      {
+        type: 'p',
+        text: 'A good partner asks before they quote. Expect questions about your audience (roles, locations, languages, devices), the behaviour you want to change, and how you will measure it. If a proposal arrives without any of these questions being asked, the course will likely be built around content, not around performance. Our post on [aligning custom eLearning with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals) covers what that discovery stage should produce.',
+      },
+      { type: 'h3', text: '2. Can we see work from a similar context?' },
+      {
+        type: 'p',
+        text: 'Ask for samples from your industry or a comparable one, and for work at the level of interactivity you are considering. Look at how scenarios are written, how feedback is given and whether the visual style can be adapted to your brand. If confidentiality limits what they can show, a short sample module or a storyboard extract is a reasonable request.',
+      },
+      { type: 'h2', text: 'Questions about process' },
+      { type: 'h3', text: '3. What does your development process look like, step by step?' },
+      {
+        type: 'p',
+        text: 'Most custom projects follow a similar path: analysis, design document, storyboard or script, prototype, full build, review rounds and delivery. Ask the vendor to walk you through theirs, including what you approve at each stage. Approving a storyboard before anything is built is far cheaper than changing a finished module.',
+      },
+      { type: 'h3', text: '4. Who will work on our project?' },
+      {
+        type: 'p',
+        text: 'Find out who does the instructional design, writing, visual design, development and quality checks, and who your day-to-day contact will be. Ask whether a subject-matter expert from your side is expected to join reviews, and roughly how much of their time that takes.',
+      },
+      { type: 'h3', text: '5. How many review rounds are included, and what counts as a change?' },
+      {
+        type: 'p',
+        text: 'Review cycles are where timelines slip. Agree up front how many rounds are included at each stage, how feedback should be submitted (one consolidated document works better than scattered emails), and what happens if you add new content after sign-off.',
+      },
+      { type: 'h2', text: 'Questions about design quality' },
+      { type: 'h3', text: '6. How do you make training practical rather than just informative?' },
+      {
+        type: 'p',
+        text: 'Strong eLearning puts learners in realistic situations: scenarios, branching decisions, simulations and practice with feedback. Ask how the vendor would turn your policies or procedures into activities, and how they decide when a simple page of information is enough.',
+      },
+      { type: 'h3', text: '7. How do you handle accessibility?' },
+      {
+        type: 'p',
+        text: 'Ask which accessibility standard they design to, and how they test for it: keyboard navigation, screen-reader labels, captions and transcripts for audio and video, colour contrast and readable font sizes. Accessibility is much easier to build in from the start than to retrofit.',
+      },
+      { type: 'h2', text: 'Questions about technology' },
+      { type: 'h3', text: '8. Which authoring tools and output formats will you use?' },
+      {
+        type: 'p',
+        text: 'The tool matters less than the output. Confirm the course will be published in a standard your LMS supports, such as SCORM or xAPI, and that it works on the devices your learners actually use, including phones if your team is not desk-based.',
+      },
+      { type: 'h3', text: '9. Will it work in our LMS, and who tests that?' },
+      {
+        type: 'p',
+        text: 'Ask the vendor to test a short pilot package in your LMS early in the project, not at the end. Check completion tracking, scoring, bookmarking and how the course behaves on slower connections. If you do not have an LMS yet, ask what they recommend you look for.',
+      },
+      { type: 'h3', text: '10. Can you deliver in other languages?' },
+      {
+        type: 'p',
+        text: 'If your teams work in more than one country, ask whether translation and localization are handled in-house or by a third party, and whether the course is designed from the start with text expansion, right-to-left languages and local examples in mind. Our [eLearning localization guide](/blog/elearning-localization-guide) explains what that involves.',
+      },
+      { type: 'h2', text: 'Questions about cost and ownership' },
+      { type: 'h3', text: '11. How is the project priced, and what is not included?' },
+      {
+        type: 'p',
+        text: 'Pricing usually depends on course length, interactivity level, media (custom illustration, animation, voice-over, video) and number of languages. Ask for a breakdown, not just a total, and check what is excluded: stock media licences, voice talent, translation, LMS setup and post-launch updates are common extras.',
+      },
+      { type: 'h3', text: '12. Who owns the source files, and what happens after launch?' },
+      {
+        type: 'p',
+        text: 'Make sure you receive the editable source files, not only the published package, so you can update the course later with any team. Ask about support after launch: fixing bugs, updating content when a policy changes, and how quickly they respond.',
+      },
+      { type: 'h2', text: 'Red flags to watch for' },
+      {
+        type: 'ul',
+        items: [
+          'A fixed quote before anyone has asked about your learners or goals.',
+          'No storyboard or prototype stage, so the first thing you see is a finished build.',
+          'Vague answers about review rounds or change requests.',
+          'No plan to test in your LMS until the very end.',
+          'Source files not included, or only available for an extra fee you learn about late.',
+        ],
+      },
+      { type: 'h2', text: 'A simple way to compare proposals' },
+      {
+        type: 'p',
+        text: 'Put the shortlisted proposals side by side and score each one on the same points: understanding of your goals, relevant samples, clarity of process, review terms, accessibility approach, LMS testing, language support, price breakdown and ownership of source files. The cheapest proposal is not always the lowest-cost project once change requests and rework are counted.',
+      },
+      { type: 'h2', text: 'Frequently Asked Questions' },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: 'How long does it take to develop a custom eLearning course?',
+            a: 'It depends on length, interactivity, media and how quickly reviews come back. A short module with simple interactions moves much faster than a long course with branching scenarios, custom animation and several languages. Ask each vendor for a timeline that shows their stages and the time they assume for your reviews.',
+          },
+          {
+            q: 'Should we hire an eLearning company or build training in-house?',
+            a: 'In-house teams know the business best but may not have instructional design, media and development skills, or the capacity to take on a large project. Many organisations use a partner for the initial build and keep editable source files so their own team can make later updates.',
+          },
+          {
+            q: 'What should we prepare before contacting an eLearning development company?',
+            a: 'A short brief helps: who the learners are, what they need to do differently, any existing material (slides, manuals, videos), your LMS and the output format it needs, languages, deadline and a budget range. Even a rough brief leads to more comparable proposals.',
+          },
+          {
+            q: 'Can an eLearning company update our existing courses?',
+            a: 'Usually, yes, if you have the source files or the content is simple enough to rebuild. Older courses built in outdated formats often need to be republished in a current standard so they work on modern browsers and mobile devices.',
+          },
+        ],
+      },
+      { type: 'h2', text: 'Talk to us about your project' },
+      {
+        type: 'p',
+        text: 'JF Knowledge Centre designs and builds custom eLearning, from instructional design and content writing to development, translation and localization. See what our [eLearning services](/elearning-digital-innovation) cover, or open the sample courses in our [portfolio](/elearning-portfolio). If you are planning a training project, [contact us](/contact) and tell us what your learners need to do differently.',
+      },
+      {
+        type: 'p',
+        text: 'Read next: [How to Customize Off-the-Shelf eLearning Courses for Your Team](/blog/customize-off-the-shelf-elearning) and [How to Convert Classroom Training to eLearning: A Step-by-Step Guide](/blog/convert-classroom-training-to-elearning).',
+      },
+    ],
+  },
+  {
+    slug: 'convert-classroom-training-to-elearning',
+    title: 'How to Convert Classroom Training to eLearning: A Step-by-Step Guide',
+    excerpt: 'Moving instructor-led training online? A practical 8-step guide to auditing your material, redesigning for self-paced learning, choosing a format and testing before launch.',
+    subtitle: 'Conversion is not the same as uploading slides.',
+    category: 'E-Learning',
+    date: 'December 23, 2026',
+    readTime: '6 min',
+    image: classroomToElearningBanner,
+    imageAlt: 'A learner with headphones at a laptop, on the banner for How to Convert Classroom Training to eLearning',
+    metaTitle: 'How to Convert Classroom Training to eLearning | JFKC',
+    metaDescription: 'Moving instructor-led training online? An 8-step guide to auditing your material, redesigning for self-paced learning, and testing before launch.',
+    metaKeywords: 'convert classroom training to elearning, convert instructor-led training to elearning, ILT to elearning conversion, classroom to online training, blended learning',
+    cta: 'Contact us',
+    ctaLink: '/contact',
+    body: [
+      {
+        type: 'p',
+        text: 'Many organisations already have good training. It lives in slide decks, trainer notes, handouts and the heads of experienced facilitators. The problem is that it only works when everyone is in the same room at the same time. Converting that classroom training into eLearning lets new hires, remote staff and teams in other regions learn on their own schedule, without losing what made the original session useful.',
+      },
+      {
+        type: 'p',
+        text: 'Conversion is not the same as uploading slides. A deck that supported a live trainer rarely works on its own, because the trainer supplied the stories, the questions and the feedback. The steps below show how to keep that value when the trainer is no longer there.',
+      },
+      {
+        type: 'p',
+        text: 'If you are still deciding whether to build custom courses at all, read [custom eLearning vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training) first.',
+      },
+      { type: 'h2', text: 'Step 1: Audit what you already have' },
+      {
+        type: 'p',
+        text: 'Gather every piece of the existing course: slides, facilitator guides, handouts, activity sheets, assessments, recordings and any job aids. Then talk to the people who deliver it. Ask them:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Which parts do learners struggle with most?',
+          'Which questions come up every single session?',
+          'Which activities do learners remember weeks later?',
+          'What do you say out loud that is not written anywhere?',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'That last question matters most. Much of a classroom course is unwritten, and if it is not captured now it will be lost in the conversion.',
+      },
+      { type: 'h2', text: 'Step 2: Restate the goal as on-the-job behaviour' },
+      {
+        type: 'p',
+        text: 'Classroom agendas are often organised by topic. eLearning works better when it is organised by what people need to do differently after the course. Rewrite each learning objective as an observable action, such as "process a refund request using the correct approval path" rather than "understand the refund policy".',
+      },
+      {
+        type: 'p',
+        text: 'This also tells you what to cut. Content that does not support one of those actions can move to a reference document instead of the course. Our post on [aligning custom eLearning with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals) goes deeper on this step.',
+      },
+      { type: 'h2', text: 'Step 3: Decide what stays live' },
+      {
+        type: 'p',
+        text: 'Not everything should move online. A blended approach often works best:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Self-paced eLearning for knowledge, procedures, policies and practice that learners can repeat.',
+          'Live virtual or in-person sessions for discussion, role-play, coaching and questions that need an expert.',
+          'Job aids and checklists for steps people only need at the moment of use.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Deciding this early keeps the online modules focused and stops them from trying to replace every part of the live experience.',
+      },
+      { type: 'h2', text: 'Step 4: Break the content into short modules' },
+      {
+        type: 'p',
+        text: 'A full-day workshop does not become a full-day online course. Split the content into short modules, each built around one task or decision, so learners can finish one in a single sitting and return to it later as a refresher. Short modules are also easier to update when a process changes, because you only rebuild the part that changed.',
+      },
+      { type: 'h2', text: 'Step 5: Replace the trainer\'s voice with design' },
+      {
+        type: 'p',
+        text: 'In the classroom, the facilitator kept people engaged. Online, that job moves to the design. Useful techniques include:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Scenarios that put the learner in a realistic situation and ask them to choose what to do next.',
+          'Worked examples that show an expert thinking through a problem step by step.',
+          'Knowledge checks with feedback that explain why an answer is right or wrong, the way a trainer would.',
+          'Stories and short video drawn from the facilitator\'s real examples captured in Step 1.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Avoid long screens of text and "click next" pages with nothing to do. If a screen asks nothing of the learner, ask whether it needs to be in the course.',
+      },
+      { type: 'h2', text: 'Step 6: Choose the right format for each module' },
+      {
+        type: 'p',
+        text: 'Different content suits different formats. A short procedure may work best as a simulation or a step-by-step walkthrough. A conversation skill may need branching scenarios. A product overview may be a short video with a quick check. You can click through several of these formats in our [sample courses](/elearning-portfolio).',
+      },
+      {
+        type: 'p',
+        text: 'Make sure every module can be published in a standard package your learning platform accepts, and check how it will report completions and scores before development starts.',
+      },
+      { type: 'h2', text: 'Step 7: Plan for accessibility and other languages' },
+      {
+        type: 'p',
+        text: 'Converting a course is a good moment to make it work for everyone. Add captions and transcripts to audio and video, make sure the course can be used with a keyboard, use enough colour contrast and write alternative text for meaningful images.',
+      },
+      {
+        type: 'p',
+        text: 'If the training is for teams in several countries, design with translation in mind from the start: leave room for text expansion, avoid text baked into images and keep examples culturally neutral where you can. Our [eLearning localization guide](/blog/elearning-localization-guide) covers this in detail.',
+      },
+      { type: 'h2', text: 'Step 8: Pilot, measure and refine' },
+      {
+        type: 'p',
+        text: 'Before rolling out, run a pilot with a small group that matches your real audience, ideally including people who took the classroom version. Watch where they get stuck, ask what was unclear and check whether the assessments measure the behaviour from Step 2. Fix what you find, then launch.',
+      },
+      {
+        type: 'p',
+        text: 'After launch, keep an eye on completion, assessment results and feedback from managers. These tell you which modules need another pass.',
+      },
+      { type: 'h2', text: 'Do it in-house or work with a partner?' },
+      {
+        type: 'p',
+        text: 'Small conversions can often be handled in-house if you have someone with instructional design experience and an authoring tool. Larger programmes, tight deadlines or courses that need scenarios, animation or several languages are where an external team helps. If you are comparing partners, use our [12 questions to ask an eLearning development company](/blog/how-to-choose-an-elearning-development-company).',
+      },
+      {
+        type: 'p',
+        text: 'JF Knowledge Centre helps organisations turn existing classroom material into custom eLearning, from the content audit to storyboards, development and delivery. See our [eLearning and digital innovation services](/elearning-digital-innovation) or [contact us](/contact) to talk through your course.',
+      },
+      { type: 'h2', text: 'Frequently Asked Questions' },
+      {
+        type: 'faq',
+        items: [
+          {
+            q: 'How long does it take to convert classroom training to eLearning?',
+            a: 'It depends on the length of the course, how complete the existing material is and how interactive the result needs to be. A short module built from well-documented content moves faster than a full programme where much of the knowledge still sits with the trainer. A content audit (Step 1) gives you the information needed for a realistic estimate.',
+          },
+          {
+            q: 'Can I just record the classroom session and put it online?',
+            a: 'A recording can be a useful reference, but it is rarely effective as training on its own. Learners cannot ask questions, there is no practice or feedback, and long recordings are hard to search. It works better to reuse the best parts of a recording as short clips inside a designed module.',
+          },
+          {
+            q: 'Should all classroom training move online?',
+            a: 'No. Knowledge, procedures and repeatable practice usually suit eLearning well. Discussion, coaching and complex role-play often work better live. Many teams use a blended approach that combines both.',
+          },
+          {
+            q: 'What do I need to provide to an eLearning partner?',
+            a: 'Your existing slides, facilitator notes, handouts and assessments, access to a subject matter expert for questions and reviews, your brand guidelines, and details of the learning platform the course will run on.',
+          },
+          {
+            q: 'Will converted courses work in our learning management system?',
+            a: 'They should, as long as the course is published in a standard package format that your platform supports. Confirm the format and how completions are tracked before development starts, and test one module in your platform early.',
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: 'outsourced-bookkeeping-what-to-expect',
     title: 'Outsourced Bookkeeping: What Small Businesses Should Expect',
@@ -184,6 +483,10 @@ export const blogs = [
       {
         type: 'p',
         text: 'JF Knowledge Centre offers [bookkeeping and accounting services](/bookkeeping-accounting-cpa) for small and medium businesses and startups, covering monthly bookkeeping, accounts payable and receivable, bank reconciliations, financial reporting and year-end support. If you would like to talk through what your business needs, [book a free consultation](/contact).',
+      },
+      {
+        type: 'p',
+        text: 'Read next: [CPA Services for Small Businesses: A Practical Guide to Better Financial Management](/blog/cpa-services-for-small-businesses) and [Month-End Close Checklist for Small Businesses](/blog/month-end-close-checklist).',
       },
     ],
   },
@@ -352,6 +655,10 @@ export const blogs = [
       {
         type: 'p',
         text: 'JF Knowledge Centre designs eLearning modules, and course localization is part of its [e-learning and content creation services](/elearning-digital-innovation). Teams in the UAE and the wider GCC can also read our [UAE and GCC page](/uae-gcc). If you are taking training to teams in new countries, [contact us](/contact) to talk through your languages, markets and the courses you want to adapt.',
+      },
+      {
+        type: 'p',
+        text: 'Read next: [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company) and [How to Convert Classroom Training to eLearning: A Step-by-Step Guide](/blog/convert-classroom-training-to-elearning).',
       },
     ],
   },
@@ -747,6 +1054,10 @@ export const blogs = [
             a: 'If the licence allows it, yes. Good localization also adapts examples, names, currencies and layouts, not just the words.',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'Read next: [eLearning Localization: Translating Training for Global Teams](/blog/elearning-localization-guide) and [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company).',
       },
     ],
   },
@@ -1471,7 +1782,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: "To explore JFKC's learning and development services, visit the [JFKC Services page](https://jfknowledge.com/services) or [contact the team](https://jfknowledge.com/contact).",
+        text: "To explore JFKC's learning and development services, visit the [JFKC Services page](/services) or [contact the team](/contact).",
       },
       {
         type: 'links',
@@ -1498,7 +1809,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'Ready to build a learning programme around your business goals? Explore the learning services offered by [JF Knowledge Centre](https://jfknowledge.com/services) and identify an approach that supports your organisation’s training needs.',
+        text: 'Ready to build a learning programme around your business goals? Explore the learning services offered by [JF Knowledge Centre](/services) and identify an approach that supports your organisation’s training needs.',
       },
       { type: 'cta' },
       {
@@ -1546,9 +1857,13 @@ export const blogs = [
           },
           {
             q: '10. How can JFKC help organisations with custom learning?',
-            a: 'JFKC offers learning-focused services, including Custom Learning, Learning Strategy, Learning Consultancy and other learning development areas. Organisations can explore the [services page](https://jfknowledge.com/services) to understand the available areas of support.',
+            a: 'JFKC offers learning-focused services, including Custom Learning, Learning Strategy, Learning Consultancy and other learning development areas. Organisations can explore the [services page](/services) to understand the available areas of support.',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'Read next: [How to Convert Classroom Training to eLearning: A Step-by-Step Guide](/blog/convert-classroom-training-to-elearning) and [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company).',
       },
     ],
   },
@@ -2018,6 +2333,10 @@ export const blogs = [
           },
         ],
       },
+      {
+        type: 'p',
+        text: 'Read next: [How to Customize Off-the-Shelf eLearning Courses for Your Team](/blog/customize-off-the-shelf-elearning) and [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company).',
+      },
     ],
   },
   {
@@ -2349,6 +2668,10 @@ export const blogs = [
             a: 'Gather recent bank statements, accounting records, invoices, bills, prior financial reports, tax or year-end documents, and details of your current accounting systems. Also prepare a list of your biggest financial concerns and reporting needs.',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'Read next: [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect) and [Month-End Close Checklist for Small Businesses](/blog/month-end-close-checklist).',
       },
     ],
   },
@@ -2782,6 +3105,10 @@ export const blogs = [
           },
         ],
       },
+      {
+        type: 'p',
+        text: 'Read next: [Month-End Close Checklist for Small Businesses](/blog/month-end-close-checklist) and [How the JFKC Hybrid Model Works: AI Efficiency + Chartered Accountant Oversight](/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight).',
+      },
     ],
   },
   {
@@ -3160,6 +3487,10 @@ export const blogs = [
         type: 'note',
         text: 'This content is educational and describes a general workflow. Final services, qualifications, reporting standards, compliance responsibilities, security procedures, and deliverables depend on the agreed engagement scope.',
       },
+      {
+        type: 'p',
+        text: 'Read next: [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect) and [Problem vs. Solution: Why International Businesses Are Moving to CA + AI Bookkeeping](/blog/ca-ai-bookkeeping-international-business).',
+      },
     ],
   },
   {
@@ -3447,6 +3778,10 @@ export const blogs = [
             href: 'https://www.gao.gov/products/gao-25-107197',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'Read next: [Problem vs. Solution: Delayed Financial Visibility vs. Timely CA + AI Reporting](/blog/delayed-financial-reporting-ca-ai) and [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect).',
       },
     ],
   },

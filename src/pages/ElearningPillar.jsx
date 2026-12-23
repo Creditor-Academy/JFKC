@@ -241,6 +241,14 @@ const JOURNAL_LINKS = [
     to: '/blog/elearning-localization-guide',
     label: 'eLearning Localization: Translating Training for Global Teams',
   },
+  {
+    to: '/blog/how-to-choose-an-elearning-development-company',
+    label: 'How to Choose an eLearning Development Company: 12 Questions to Ask',
+  },
+  {
+    to: '/blog/convert-classroom-training-to-elearning',
+    label: 'How to Convert Classroom Training to eLearning: A Step-by-Step Guide',
+  },
 ];
 
 export default function ElearningPillar() {

@@ -33,7 +33,7 @@ export const blogs = [
       'Outsourced Bookkeeping: What Small Businesses Should Expect — JF Knowledge Centre',
     metaTitle: 'Outsourced Bookkeeping Services: What to Expect | JFKC',
     metaDescription:
-      'What outsourced bookkeeping services cover, how onboarding and the monthly routine work, what you still own, and the questions to ask before you choose a provider.',
+      'What outsourced bookkeeping services cover, how onboarding and the monthly routine work, what you still own, and what to ask before you choose.',
     metaKeywords:
       'outsourced bookkeeping services, outsource bookkeeping for small business, what does an outsourced bookkeeper do, remote bookkeeping services, bookkeeping provider questions',
     cta: 'Contact us',
@@ -202,7 +202,7 @@ export const blogs = [
       'eLearning Localization: Translating Training for Global Teams — JF Knowledge Centre',
     metaTitle: 'eLearning Localization: Translating for Global Teams | JFKC',
     metaDescription:
-      'How to localize eLearning for teams in other countries: what to translate, what to adapt, right-to-left languages, voice-over, testing and a step-by-step process.',
+      'How to localize eLearning for teams in other countries: what to translate, what to adapt, right-to-left languages, voice-over and testing.',
     metaKeywords:
       'elearning localization services, elearning translation, course localization process, translating training materials, localize online training, multilingual elearning',
     cta: 'Contact us',
@@ -369,7 +369,7 @@ export const blogs = [
     imageAlt: 'Month-End Close Checklist for Small Businesses — JF Knowledge Centre',
     metaTitle: 'Month-End Close Checklist for Small Businesses | JFKC',
     metaDescription:
-      'A practical month-end close checklist for small businesses: bank and card reconciliations, receivables, payables, accruals, payroll, inventory, review and reporting.',
+      'A practical month-end close checklist for small businesses: reconciliations, receivables, payables, accruals, payroll, inventory and reporting.',
     metaKeywords:
       'month end close checklist, month end closing process, month end close process steps, small business bookkeeping checklist, monthly accounting close',
     cta: 'Contact us',
@@ -560,7 +560,7 @@ export const blogs = [
       'How to Customize Off-the-Shelf eLearning Courses for Your Team — JF Knowledge Centre',
     metaTitle: 'How to Customize Off-the-Shelf eLearning Courses | JFKC',
     metaDescription:
-      "Bought a ready-made eLearning course that doesn't quite fit? A practical guide to customizing off-the-shelf training: branding, scenarios, policies, localization and LMS setup.",
+      "Bought an off-the-shelf eLearning course that doesn't quite fit? How to customize branding, scenarios, policies, languages and LMS setup.",
     metaKeywords:
       'customize off the shelf elearning, off the shelf elearning content, off the shelf training courses, tailor elearning courses, adapt ready-made training',
     cta: 'Contact us',

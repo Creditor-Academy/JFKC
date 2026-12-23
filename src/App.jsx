@@ -120,7 +120,7 @@ export function AppShell() {
       <Navbar />
       <Suspense
         fallback={
-          <div className="min-h-[50vh]" role="status" aria-live="polite">
+          <div className="min-h-screen bg-[#0B0B0C]" role="status" aria-live="polite">
             <span className="sr-only">Loading page</span>
           </div>
         }

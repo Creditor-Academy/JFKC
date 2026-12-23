@@ -28,7 +28,7 @@ export default function Career() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {highlights.map(([title, text, image, alt]) => (
             <article key={title} className="overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
-              <img src={image} alt={alt} className="aspect-[16/10] w-full object-cover" />
+              <img src={image} alt={alt} width={1280} height={854} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
               <div className="p-5">
                 <h3 className="text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">{text}</p>

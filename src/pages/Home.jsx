@@ -49,7 +49,7 @@ const Home = () => (
       <div className="mx-auto grid min-h-[88vh] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
         <div>
           <h1 className="max-w-xl text-4xl font-medium tracking-tight text-white sm:text-6xl">AI speed. Human judgement. One team.</h1>
-          <p className="mt-4 max-w-md text-lg text-white/85">AI drafts. Specialists review.</p>
+          <p className="mt-4 max-w-md text-lg text-white/85">E-learning, bookkeeping, staffing and digital marketing. AI drafts. Specialists review.</p>
           <Link to="/contact#consult" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#F97316] px-5 text-sm font-semibold text-white">Book a free consultation</Link>
         </div>
         <StockPhoto name="hero-team" priority alt="A diverse team working together around laptops in warm light" className="aspect-[4/3] w-full rounded-2xl border border-[#F97316]" sizes="(min-width: 1024px) 50vw, 100vw" />

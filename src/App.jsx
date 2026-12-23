@@ -22,6 +22,7 @@ const ElearningPillar = lazy(() => import('./pages/ElearningPillar'));
 const BookkeepingPillar = lazy(() => import('./pages/BookkeepingPillar'));
 const StaffingPillar = lazy(() => import('./pages/StaffingPillar'));
 const MarketingPillar = lazy(() => import('./pages/MarketingPillar'));
+const BookkeepingCountry = lazy(() => import('./pages/BookkeepingCountry'));
 
 const E = '/elearning-digital-innovation';
 const BOOKS = '/bookkeeping-accounting-cpa';
@@ -118,6 +119,9 @@ export function AppShell() {
           <Route path="/" element={<Home />} />
           <Route path="/elearning-digital-innovation" element={<ElearningPillar />} />
           <Route path="/bookkeeping-accounting-cpa" element={<BookkeepingPillar />} />
+          <Route path="/bookkeeping-services-uae" element={<BookkeepingCountry country="uae" />} />
+          <Route path="/bookkeeping-services-us" element={<BookkeepingCountry country="us" />} />
+          <Route path="/bookkeeping-services-uk" element={<BookkeepingCountry country="uk" />} />
           <Route path="/staff-augmentation-payroll" element={<StaffingPillar />} />
           <Route path="/digital-marketing-web-brand" element={<MarketingPillar />} />
           <Route path="/about" element={<About />} />

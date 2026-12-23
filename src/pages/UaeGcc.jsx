@@ -7,7 +7,7 @@ import { faqSchemaFromItems, organizationSchema, SITE_ORIGIN } from '../data/sch
 const PATH = '/uae-gcc';
 const TITLE = 'E-Learning and Bookkeeping Support in UAE and GCC | JFKC';
 const DESCRIPTION =
-  'E-learning development, course localization and outsourced bookkeeping for businesses in the UAE and GCC. Ask about Arabic and English versions. Free consultation.';
+  'E-learning development, course localization and outsourced bookkeeping for businesses in the UAE and GCC. Ask about Arabic and English. Free consultation.';
 
 const GCC_COUNTRIES = [
   'United Arab Emirates',

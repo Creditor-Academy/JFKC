@@ -9,7 +9,7 @@ const Services = () => (
     <SEO {...seo.services} />
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <p className="text-xs font-semibold tracking-[0.22em] text-[#FB923C]">FOUR PILLARS</p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-tight sm:text-5xl">JFKC works under four pillars.</h1>
+      <h1 className="mt-3 max-w-3xl text-4xl font-medium tracking-tight sm:text-5xl">E-learning, bookkeeping, staffing and marketing services</h1>
       <PillarOrbit />
       <ul className="mx-auto mt-8 max-w-xl space-y-2 text-sm">
         {PILLARS.map((pillar) => (

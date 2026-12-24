@@ -187,7 +187,7 @@ export default function StaffingPillar() {
     <main className="bg-[#0B0B0C] text-white">
       <SEO
         title="Staff Augmentation, Recruitment & Payroll | JFKC"
-        description="Staff augmentation, recruitment and payroll, from the job post to the payslip. JFKC’s 15–20 talent specialists and payroll specialists review every hire and every pay run."
+        description="Staff augmentation, recruitment and payroll processing, from the job post to the payslip. Specialists review every hire and pay run. Free consultation."
         path="/staff-augmentation-payroll"
         breadcrumbLabel="Staffing"
         jsonLd={[

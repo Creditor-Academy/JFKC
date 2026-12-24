@@ -26,9 +26,9 @@ export const blogs = [
     readTime: '10 min',
     image: alignTrainingBanner,
     imageAlt: 'Custom E-Learning Solutions: Align Training with Business Goals — JF Knowledge Centre',
-    metaTitle: 'Custom eLearning Solutions Aligned to Business Goals | JFKC',
+    metaTitle: 'Custom eLearning Solutions for Business Goals | JFKC',
     metaDescription:
-      'Learn how custom e-learning solutions align employee training with business goals, close skill gaps and support measurable workplace performance.',
+      'How custom eLearning solutions align employee training with business goals, close skill gaps and support workplace performance. Book a free consultation.',
     metaKeywords:
       'custom e-learning solutions, custom e-learning development, business training solutions, corporate e-learning, employee training programmes, customised online training, workplace learning strategy, learning and development, employee skill development',
     cta: 'Explore JFKC Custom Learning services',
@@ -828,9 +828,9 @@ export const blogs = [
     readTime: '13 min',
     image: customLearningBanner,
     imageAlt: 'Custom e-learning vs off-the-shelf training — JF Knowledge Centre',
-    metaTitle: 'Off-the-Shelf vs Custom Training Programs for Business',
+    metaTitle: 'Off-the-Shelf vs Custom Training Programs | JFKC',
     metaDescription:
-      'Off-the-shelf vs custom training programs: compare off-the-shelf eLearning content with custom courses on cost, speed and fit, and when to use both.',
+      'Off-the-shelf eLearning content or custom courses? Compare cost, speed, fit and updates, and when to use both. Book a free consultation.',
     metaKeywords:
       'custom e-learning vs off-the-shelf training, custom e-learning solutions, off-the-shelf training, corporate e-learning, custom online training, employee training solutions, e-learning development, business training programmes, learning and development strategy, custom corporate training, off-the-shelf vs custom training programs for business, off-the-shelf eLearning content, off-the-shelf training content, off-the-shelf training courses, off-the-shelf eLearning courses, what is off-the-shelf training',
     cta: 'Explore JFKC Custom Learning services',
@@ -1630,9 +1630,9 @@ export const blogs = [
     image: delayedReportingBanner,
     imageAlt:
       'Problem vs Solution: delayed financial visibility compared with timely CA and AI reporting',
-    metaTitle: 'Delayed Financial Reporting: How CA + AI Improves Visibility',
+    metaTitle: 'Delayed Financial Reporting: Why and How to Fix | JFKC',
     metaDescription:
-      'Discover how delayed financial reporting affects business decisions and how CA + AI can improve reporting speed, accuracy and financial visibility.',
+      'Why finance reports take so long, how delays affect decisions, and how a CA + AI model can help. Book a free consultation with JFKC.',
     metaKeywords:
       'delayed financial reporting, financial visibility, CA and AI reporting, AI financial reporting, timely financial reporting, international accounting, financial reporting automation, bookkeeping delays, cash flow reporting, real-time financial insights, outsourced accounting, financial reporting for global businesses',
     cta: 'Talk to JF Knowledge Centre',
@@ -2061,9 +2061,9 @@ export const blogs = [
     readTime: '11 min',
     image: hybridModelBanner,
     imageAlt: 'JFKC hybrid AI accounting workflow with professional review',
-    metaTitle: 'JFKC Hybrid Model: AI Bookkeeping With CA Oversight',
+    metaTitle: 'JFKC Hybrid Model: AI Bookkeeping With CA Review',
     metaDescription:
-      'See how JFKC pairs AI bookkeeping with chartered accountant oversight for accurate records, timely reporting and quality control for international clients.',
+      'Do AI accounting firms still have a CA review the books? See how JFKC pairs AI bookkeeping with chartered accountant oversight. Book a free consultation.',
     metaKeywords:
       'AI accounting with chartered accountant oversight, hybrid accounting model, AI bookkeeping services, outsourced accounting for international businesses, chartered accountant review, financial reporting services, human-in-the-loop accounting, bookkeeping quality control, international accounting support',
     cta: 'Schedule a Process Demo with JFKC',

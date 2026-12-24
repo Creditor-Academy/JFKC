@@ -107,9 +107,9 @@ export const getIndustrySeo = (slug) => {
       path: '/portfolio/logistics-supply-chain',
     },
     'corporate-enterprises': {
-      title: 'Corporate & Enterprise eLearning and Training | JFKC',
+      title: 'Corporate eLearning for Compliance & Upskilling | JFKC',
       description:
-        'eLearning for corporate teams on leadership, compliance, onboarding, soft skills and role-based upskilling. Book a free consultation.',
+        'Role-based eLearning for corporate teams: leadership, compliance, onboarding and soft skills, aligned to your goals by JF Knowledge Centre.',
       keywords:
         'corporate training, enterprise learning, leadership training, compliance education, onboarding programs, role-based upskilling',
       path: '/portfolio/corporate-enterprises',

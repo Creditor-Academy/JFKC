@@ -909,7 +909,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: "To explore JFKC's learning and development services, visit the [JFKC Services page](https://jfknowledge.com/services) or [contact the team](https://jfknowledge.com/contact).",
+        text: "To explore JFKC's learning and development services, visit the [JFKC Services page](/services) or [contact the team](/contact).",
       },
       {
         type: 'links',
@@ -936,7 +936,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'Ready to build a learning programme around your business goals? Explore the learning services offered by [JF Knowledge Centre](https://jfknowledge.com/services) and identify an approach that supports your organisation’s training needs.',
+        text: 'Ready to build a learning programme around your business goals? Explore the learning services offered by [JF Knowledge Centre](/services) and identify an approach that supports your organisation’s training needs.',
       },
       { type: 'cta' },
       {
@@ -984,9 +984,13 @@ export const blogs = [
           },
           {
             q: '10. How can JFKC help organisations with custom learning?',
-            a: 'JFKC offers learning-focused services, including Custom Learning, Learning Strategy, Learning Consultancy and other learning development areas. Organisations can explore the [services page](https://jfknowledge.com/services) to understand the available areas of support.',
+            a: 'JFKC offers learning-focused services, including Custom Learning, Learning Strategy, Learning Consultancy and other learning development areas. Organisations can explore the [services page](/services) to understand the available areas of support.',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'Read next: [How to Convert Classroom Training to eLearning: A Step-by-Step Guide](/blog/convert-classroom-training-to-elearning) and [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company).',
       },
     ],
   },
@@ -1456,6 +1460,10 @@ export const blogs = [
           },
         ],
       },
+      {
+        type: 'p',
+        text: 'Read next: [How to Customize Off-the-Shelf eLearning Courses for Your Team](/blog/customize-off-the-shelf-elearning) and [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company).',
+      },
     ],
   },
   {
@@ -1787,6 +1795,10 @@ export const blogs = [
             a: 'Gather recent bank statements, accounting records, invoices, bills, prior financial reports, tax or year-end documents, and details of your current accounting systems. Also prepare a list of your biggest financial concerns and reporting needs.',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'Read next: [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect) and [Month-End Close Checklist for Small Businesses](/blog/month-end-close-checklist).',
       },
     ],
   },
@@ -2220,6 +2232,10 @@ export const blogs = [
           },
         ],
       },
+      {
+        type: 'p',
+        text: 'Read next: [Month-End Close Checklist for Small Businesses](/blog/month-end-close-checklist) and [How the JFKC Hybrid Model Works: AI Efficiency + Chartered Accountant Oversight](/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight).',
+      },
     ],
   },
   {
@@ -2598,6 +2614,10 @@ export const blogs = [
         type: 'note',
         text: 'This content is educational and describes a general workflow. Final services, qualifications, reporting standards, compliance responsibilities, security procedures, and deliverables depend on the agreed engagement scope.',
       },
+      {
+        type: 'p',
+        text: 'Read next: [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect) and [Problem vs. Solution: Why International Businesses Are Moving to CA + AI Bookkeeping](/blog/ca-ai-bookkeeping-international-business).',
+      },
     ],
   },
   {
@@ -2885,6 +2905,10 @@ export const blogs = [
             href: 'https://www.gao.gov/products/gao-25-107197',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'Read next: [Problem vs. Solution: Delayed Financial Visibility vs. Timely CA + AI Reporting](/blog/delayed-financial-reporting-ca-ai) and [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect).',
       },
     ],
   },

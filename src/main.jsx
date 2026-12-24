@@ -15,6 +15,7 @@ const preloadRoute = () => {
   }
   if (path === '/staff-augmentation-payroll') return import('./pages/StaffingPillar.jsx')
   if (path === '/digital-marketing-web-brand') return import('./pages/MarketingPillar.jsx')
+  if (path === '/uae-gcc') return import('./pages/UaeGcc.jsx')
   if (path === '/about') return import('./pages/About.jsx')
   if (path === '/contact') return import('./pages/Contact.jsx')
   if (path === '/career' || path === '/careers' || path.startsWith('/careers/')) return import('./pages/Career.jsx')

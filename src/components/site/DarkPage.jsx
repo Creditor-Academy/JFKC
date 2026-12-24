@@ -10,7 +10,7 @@ export function DarkHero({ eyebrow, title, lead, image, imageAlt, children }) {
           {lead ? <p className="mt-4 max-w-md text-lg text-white/80">{lead}</p> : null}
           {children}
         </div>
-        <img src={image} alt={imageAlt} className="aspect-[4/3] w-full rounded-2xl border border-[#F97316] object-cover" />
+        <img src={image} alt={imageAlt} width={1280} height={854} fetchPriority="high" className="aspect-[4/3] w-full rounded-2xl border border-[#F97316] object-cover" />
       </div>
     </section>
   );

@@ -29,12 +29,22 @@ const BOOKS = '/bookkeeping-accounting-cpa';
 const STAFF = '/staff-augmentation-payroll';
 const BRAND = '/digital-marketing-web-brand';
 
+// The server config 301s these too. They stay here so an old link still opens
+// the right page when the server sends the app shell instead.
 const PAGE_REDIRECTS = {
   '/products': E,
   '/training-modules': E,
   '/training-delivery': E,
   '/immersive-learning': E,
   '/learning-technology': E,
+  '/product_detail/*': E,
+  '/training_module_detail/*': E,
+  '/service_detail/*': '/services',
+  '/samplevideos_detail/*': '/elearning-portfolio',
+  '/about-us': '/about',
+  '/about-us-menu/*': '/about',
+  '/term_conditions/*': '/terms',
+  '/careers/*': '/career',
 };
 
 const SERVICE_REDIRECTS = {
@@ -110,7 +120,7 @@ export function AppShell() {
       <Navbar />
       <Suspense
         fallback={
-          <div className="min-h-[50vh]" role="status" aria-live="polite">
+          <div className="min-h-screen bg-[#0B0B0C]" role="status" aria-live="polite">
             <span className="sr-only">Loading page</span>
           </div>
         }
@@ -139,7 +149,6 @@ export function AppShell() {
           {Object.entries(PAGE_REDIRECTS).map(([from, to]) => (
             <Route key={from} path={from} element={<RedirectTo to={to} />} />
           ))}
-          <Route path="/product_detail/*" element={<RedirectTo to={E} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

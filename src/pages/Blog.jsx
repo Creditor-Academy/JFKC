@@ -26,6 +26,10 @@ export default function Blog() {
               <img
                 src={post.image}
                 alt={post.imageAlt || post.title}
+                width={1200}
+                height={675}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
               <div className="flex flex-1 flex-col p-6">

@@ -352,6 +352,8 @@ function CardMedia({ item }) {
       <img
         src={`/videos/marketing/${item.image}.webp`}
         alt={item.alt}
+        loading="lazy"
+        decoding="async"
         className="aspect-[16/10] w-full shrink-0 object-cover"
       />
     );

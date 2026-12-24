@@ -17,10 +17,10 @@ const preloadRoute = () => {
   if (path === '/digital-marketing-web-brand') return import('./pages/MarketingPillar.jsx')
   if (path === '/about') return import('./pages/About.jsx')
   if (path === '/contact') return import('./pages/Contact.jsx')
-  if (path === '/career') return import('./pages/Career.jsx')
+  if (path === '/career' || path === '/careers' || path.startsWith('/careers/')) return import('./pages/Career.jsx')
   if (path === '/privacy') return import('./pages/Privacy.jsx')
-  if (path === '/terms') return import('./pages/Terms.jsx')
-  if (path === '/services') return import('./pages/Services.jsx')
+  if (path === '/terms' || path === '/term_conditions' || path.startsWith('/term_conditions/')) return import('./pages/Terms.jsx')
+  if (path === '/services' || path.startsWith('/service_detail/')) return import('./pages/Services.jsx')
   if (path.startsWith('/services/')) {
     const slug = path.slice('/services/'.length)
     if (slug === 'it-assets-amc') return import('./pages/Home.jsx')
@@ -32,10 +32,11 @@ const preloadRoute = () => {
     }
     return import('./pages/NotFound.jsx')
   }
-  if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/')) {
+  if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/') || path.startsWith('/training_module_detail/')) {
     return import('./pages/ElearningPillar.jsx')
   }
-  if (path === '/elearning-portfolio' || path === '/portfolio') return import('./pages/Portfolio.jsx')
+  if (path === '/about-us' || path.startsWith('/about-us-menu/')) return import('./pages/About.jsx')
+  if (path === '/elearning-portfolio' || path === '/portfolio' || path.startsWith('/samplevideos_detail/')) return import('./pages/Portfolio.jsx')
   if (path.startsWith('/portfolio/')) return import('./pages/IndustryDetail.jsx')
   if (path === '/blog') return import('./pages/Blog.jsx')
   if (path.startsWith('/blog/')) return import('./pages/BlogDetail.jsx')
@@ -65,9 +66,26 @@ const canHydrate = () => {
   return normalizePath(route) === normalizePath(window.location.pathname)
 }
 
+// React adds the page's own title, canonical, and meta tags to <head>, but it does not remove
+// the ones that came with another page's HTML. Left in place, the page would have two canonicals
+// and the first would point at the wrong URL. Verification, viewport, and font tags stay.
+const OTHER_PAGE_HEAD = [
+  'title',
+  'link[rel="canonical"]',
+  'meta[name="description"]',
+  'meta[name="robots"]',
+  'meta[name^="twitter:"]',
+  'meta[property^="og:"]',
+  'script[type="application/ld+json"]',
+].join(',')
+
 const start = () => {
-  if (canHydrate()) hydrateRoot(root, app)
-  else createRoot(root).render(app)
+  if (canHydrate()) {
+    hydrateRoot(root, app)
+    return
+  }
+  document.head.querySelectorAll(OTHER_PAGE_HEAD).forEach((node) => node.remove())
+  createRoot(root).render(app)
 }
 
 preloadRoute().then(start, start)

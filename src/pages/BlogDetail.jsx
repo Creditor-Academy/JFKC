@@ -106,7 +106,7 @@ const BlogDetail = () => {
       </section>
 
       <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-        <img src={post.image} alt={post.imageAlt || ''} className="mb-10 aspect-[16/10] w-full rounded-2xl border border-[#F97316] object-cover" />
+        <img src={post.image} alt={post.imageAlt || post.title} className="mb-10 aspect-[1200/630] w-full rounded-2xl border border-[#F97316] bg-[#0B0B0C] object-contain" />
         <div className="space-y-5 text-base leading-relaxed text-white/75">
           {post.body.map((block, index) => {
             if (typeof block === 'string') {

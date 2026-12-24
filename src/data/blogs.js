@@ -1,9 +1,10 @@
-import cpaBanner from '../assets/blogs/jfkc blog banner 26 oct.webp';
-import bookkeepingBanner from '../assets/blogs/From Bookkeeping Stress to Smart Success.webp';
-import hybridModelBanner from '../assets/blogs/How the JFKC Hybrid Model Works.webp';
-import delayedReportingBanner from '../assets/jfkc blog banner 23 oct.webp';
-import customLearningBanner from '../assets/JFKC blog banner 6 nov (2).webp';
-import alignTrainingBanner from '../assets/blogs/10_nov_blog.webp';
+import cpaBanner from '../assets/blogs/cpa-services-for-small-businesses.webp';
+import bookkeepingBanner from '../assets/blogs/ca-ai-bookkeeping-international-business.webp';
+import hybridModelBanner from '../assets/blogs/jfkc-hybrid-model-ai-chartered-accountant-oversight.webp';
+import delayedReportingBanner from '../assets/blogs/delayed-financial-reporting-ca-ai.webp';
+import customLearningBanner from '../assets/blogs/custom-e-learning-vs-off-the-shelf-training.webp';
+import alignTrainingBanner from '../assets/blogs/custom-e-learning-solutions-align-training-with-business-goals.webp';
+import trainingForgottenBanner from '../assets/blogs/jfkc_banner_with_training_photo.webp';
 
 export const blogCategories = [
   'Bookkeeping',
@@ -14,6 +15,179 @@ export const blogCategories = [
 ];
 
 export const blogs = [
+  {
+    slug: 'why-training-is-forgotten',
+    title: 'Why Training Is Forgotten (and What Helps It Stick)',
+    excerpt:
+      'Why do employees forget training? See what memory research shows and five practical ways to help learning stick after the course ends.',
+    subtitle:
+      'What memory research shows about the forgetting curve and five practical ways to help workplace learning stick after the course ends.',
+    category: 'E-Learning',
+    date: 'December 24, 2026',
+    readTime: '5 min',
+    image: trainingForgottenBanner,
+    imageAlt: 'Why Training Is Forgotten and What Helps It Stick — JF Knowledge Centre',
+    metaTitle: 'Why Training Is Forgotten and How to Fix It | JFKC',
+    metaDescription:
+      'Why do employees forget training? See what memory research shows and five practical ways to help learning stick after the course ends.',
+    metaKeywords:
+      'why training is forgotten, forgetting curve, knowledge retention, spaced repetition, retrieval practice, corporate training',
+    cta: 'Explore JFKC e-learning services',
+    ctaLink: '/elearning-digital-innovation',
+    body: [
+      {
+        type: 'p',
+        text: 'Your team finished the course. The completion report is green. Three weeks later someone asks a question the course answered, and the same mistake shows up on the job.',
+      },
+      {
+        type: 'p',
+        text: 'This is not always a sign of careless employees or a bad trainer. Forgetting is normal. The problem is a training plan that ends on the day the course ends.',
+      },
+      {
+        type: 'h2',
+        text: 'What the forgetting curve really shows',
+      },
+      {
+        type: 'p',
+        text: 'In the 1880s, psychologist Hermann Ebbinghaus studied his own memory using lists of meaningless syllables. Forgetting was fast at first and then slowed down. In 2015, [Murre and Dros repeated the experiment](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644) and found a similar curve.',
+      },
+      {
+        type: 'p',
+        text: 'You may have read that people forget a fixed share, such as 70%, within a day. Treat such numbers with care. Both studies tested one person on meaningless material. How fast your employees forget depends on the content, what they already know and how soon they use it. The useful lesson is the pattern: without another encounter, much of what was learned can slip away.',
+      },
+      {
+        type: 'h2',
+        text: 'Five reasons training is forgotten',
+      },
+      {
+        type: 'h3',
+        text: '1. It happens only once',
+      },
+      {
+        type: 'p',
+        text: 'A single long session puts everything into one sitting. Learners have no second chance to meet the idea after some of it has faded.',
+      },
+      {
+        type: 'h3',
+        text: '2. Learners watch but rarely recall',
+      },
+      {
+        type: 'p',
+        text: 'Reading slides and watching videos can feel like learning. Recognising something on screen is different from remembering it when a customer or a machine is in front of you.',
+      },
+      {
+        type: 'h3',
+        text: '3. There is too much at once',
+      },
+      {
+        type: 'p',
+        text: 'When a module carries every rule and exception, learners struggle to tell what matters most.',
+      },
+      {
+        type: 'h3',
+        text: '4. It does not look like the job',
+      },
+      {
+        type: 'p',
+        text: 'General examples leave people to work out how a rule applies to their own role. Some never make that link.',
+      },
+      {
+        type: 'h3',
+        text: '5. Nobody uses it soon',
+      },
+      {
+        type: 'p',
+        text: 'If there is no chance to apply a skill, and managers never mention it, the message is that it was not important.',
+      },
+      {
+        type: 'h2',
+        text: 'Five ways to help training stick',
+      },
+      {
+        type: 'h3',
+        text: '1. Space it out',
+      },
+      {
+        type: 'p',
+        text: 'Return to key ideas over days and weeks. A [2006 review by Cepeda and colleagues](https://doi.org/10.1037/0033-2909.132.3.354) found a consistent benefit for spreading study over time compared with packing it together. The best gap depends on how long the knowledge needs to last.',
+      },
+      {
+        type: 'h3',
+        text: '2. Ask before you tell again',
+      },
+      {
+        type: 'p',
+        text: 'Use short quizzes and questions that make learners pull the answer from memory. In [experiments by Roediger and Karpicke](https://doi.org/10.1111/j.1467-9280.2006.01693.x), students who took memory tests remembered more after a week than students who studied the text again.',
+      },
+      {
+        type: 'h3',
+        text: '3. Keep each lesson focused',
+      },
+      {
+        type: 'p',
+        text: 'Give each module one clear job. Move reference detail into a checklist or job aid that people can open while working.',
+      },
+      {
+        type: 'h3',
+        text: '4. Practise real decisions',
+      },
+      {
+        type: 'p',
+        text: 'Use scenarios from the learner’s own work: an unhappy customer, a safety check, a form with an error. Give feedback that explains why an answer is right or wrong.',
+      },
+      {
+        type: 'h3',
+        text: '5. Bring managers in',
+      },
+      {
+        type: 'p',
+        text: 'Ask managers to set one task that uses the new skill in the first week, and to talk about how it went.',
+      },
+      {
+        type: 'h2',
+        text: 'A simple 30-day follow-up plan',
+      },
+      {
+        type: 'p',
+        text: 'Use this as a starting point and adjust the timing to your content.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Day 0: Learn the core idea and finish a short practice activity.',
+          'Day 2: Answer three recall questions without looking at the notes.',
+          'Day 7: Solve one work scenario and read the feedback.',
+          'Day 14: Apply the skill on a real task and discuss it with a manager.',
+          'Day 30: Take a short mixed quiz and revisit only the weak areas.',
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'How to tell whether it is working',
+      },
+      {
+        type: 'p',
+        text: 'Completion shows that people reached the end. It does not show what they can do later. Check recall a few weeks after the course, watch for the target behaviour at work, and track one business measure the training was meant to affect, such as error rates or repeat queries. Compare with the figures from before training, and remember that other changes can move them too.',
+      },
+      {
+        type: 'h2',
+        text: 'Plan for after the course',
+      },
+      {
+        type: 'p',
+        text: 'Good training is a series of small, well-timed moments rather than one large event. Pick one course you already run, add three short follow-ups and measure what changes.',
+      },
+      {
+        type: 'p',
+        text: 'Want help redesigning a course so that it lasts? Explore [JFKC e-learning services](https://jfknowledge.com/elearning-digital-innovation) or [talk to our team](https://jfknowledge.com/contact).',
+      },
+      {
+        type: 'cta',
+        label: 'Talk to our team',
+        href: '/contact',
+      },
+    ],
+  },
   {
     slug: 'custom-e-learning-solutions-align-training-with-business-goals',
     title: 'Custom E-Learning Solutions: How to Build Training Around Your Business Goals',

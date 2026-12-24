@@ -26,7 +26,7 @@ export default function Blog() {
               <img
                 src={post.image}
                 alt={post.imageAlt || post.title}
-                className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                className="aspect-[1200/630] w-full bg-[#0B0B0C] object-contain"
               />
               <div className="flex flex-1 flex-col p-6">
                 <p className="text-xs font-semibold tracking-wide text-[#F97316] uppercase">{post.category}</p>

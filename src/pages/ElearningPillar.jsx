@@ -256,7 +256,7 @@ export default function ElearningPillar() {
     <main className="bg-[#0B0B0C] text-white">
       <SEO
         title="Custom eLearning Development & Content Creation | JFKC"
-        description="Custom eLearning development: gamification, microlearning, VILT and localization, LMS-ready in SCORM or xAPI. Instructional designers sign off every course."
+        description="Custom eLearning development: gamification, microlearning, VILT and localization in SCORM or xAPI. Instructional designers sign off every course."
         path="/elearning-digital-innovation"
         breadcrumbLabel="E-learning"
         jsonLd={[

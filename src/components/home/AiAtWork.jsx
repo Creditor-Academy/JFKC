@@ -11,6 +11,7 @@ const CARDS = [
     title: 'Storyboards in hours',
     line: 'AI drafts the storyboard; our instructional designers refine it.',
     to: '/elearning-digital-innovation',
+    linkLabel: 'Explore e-learning services',
   },
   {
     key: 'books',
@@ -21,6 +22,7 @@ const CARDS = [
     title: 'Invoices to ledger',
     line: 'AI reads and codes invoices; our accountants review every entry.',
     to: '/bookkeeping-accounting-cpa',
+    linkLabel: 'Explore bookkeeping & CPA services',
   },
   {
     key: 'staff',
@@ -31,6 +33,7 @@ const CARDS = [
     title: 'Shortlists in minutes',
     line: 'AI screens profiles; our talent specialists make the shortlist.',
     to: '/staff-augmentation-payroll',
+    linkLabel: 'Explore staffing & payroll services',
   },
   {
     key: 'brand',
@@ -41,6 +44,7 @@ const CARDS = [
     title: 'Campaigns that convert',
     line: 'AI drafts content and ads; our marketers shape the brand.',
     to: '/digital-marketing-web-brand',
+    linkLabel: 'Explore digital marketing services',
   },
 ];
 
@@ -58,7 +62,7 @@ export function AiAtWork() {
                 <p className="text-xs font-semibold tracking-[0.16em] text-[#F97316] uppercase">{card.eyebrow}</p>
                 <h3 className="mt-2 text-lg font-semibold text-white">{card.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/55">{card.line}</p>
-                <Link to={card.to} className="mt-auto inline-flex min-h-11 items-center pt-3 text-sm font-semibold text-[#F97316]">Explore →</Link>
+                <Link to={card.to} className="mt-auto inline-flex min-h-11 items-center pt-3 text-sm font-semibold text-[#F97316] hover:text-[#FDBA74]">{card.linkLabel} →</Link>
               </div>
             </article>
           ))}

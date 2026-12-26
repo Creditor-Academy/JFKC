@@ -1246,7 +1246,8 @@ export const blogs = [
     date: 'November 10, 2026',
     readTime: '10 min',
     image: alignTrainingBanner,
-    imageAlt: 'Custom E-Learning Solutions: Align Training with Business Goals — JF Knowledge Centre',
+    imageAlt:
+      'A team collaborating around laptops on a custom e-learning banner: Custom e-learning that fits your business goals — JF Knowledge Centre',
     metaTitle: 'Custom eLearning Solutions for Business Goals | JFKC',
     metaDescription:
       'How custom eLearning solutions align employee training with business goals, close skill gaps and support workplace performance. Book a free consultation.',
@@ -1273,7 +1274,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'In this guide, we explore what custom e-learning solutions are, why they matter, how to develop a programme around business goals and how organisations can measure its effectiveness.',
+        text: 'In this guide, we explore what custom e-learning solutions are, why they matter when weighing [custom vs off-the-shelf training](/blog/custom-e-learning-vs-off-the-shelf-training), how to develop a programme around business goals and how organisations can measure its effectiveness.',
       },
       {
         type: 'h2',
@@ -1956,7 +1957,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: "To explore JFKC's learning and development services, visit the [JFKC Services page](/services) or [contact the team](/contact).",
+        text: "To explore JFKC's [custom e-learning development services](/elearning-digital-innovation), visit the [JFKC Services page](/services) or [contact the team](/contact).",
       },
       {
         type: 'links',
@@ -2403,7 +2404,7 @@ export const blogs = [
       { type: 'h2', text: 'How JFKC Can Support Your Custom Learning Requirements' },
       {
         type: 'p',
-        text: 'JF Knowledge Centre (JFKC) provides learning solutions designed to support businesses and educational organisations. Its custom learning offering focuses on creating tailor-made digital learning experiences aligned to business goals.',
+        text: 'JF Knowledge Centre (JFKC) provides learning solutions designed to support businesses and educational organisations. Its custom learning offering focuses on creating tailor-made digital learning experiences that [align training with business goals](/blog/custom-e-learning-solutions-align-training-with-business-goals).',
       },
       {
         type: 'ul',
@@ -2524,7 +2525,8 @@ export const blogs = [
     date: 'October 26, 2026',
     readTime: '12 min',
     image: cpaBanner,
-    imageAlt: 'CPA services for small businesses — JF Knowledge Centre',
+    imageAlt:
+      'An accountant reviewing financial documents and using a calculator at a desk — CPA services for small businesses by JF Knowledge Centre',
     metaTitle: 'CPA Services for Small Businesses | JF Knowledge Centre',
     metaDescription:
       'Discover how CPA services help small businesses improve bookkeeping, reporting, compliance, cash flow visibility, and financial decision-making.',
@@ -2783,7 +2785,7 @@ export const blogs = [
       { type: 'h2', text: 'How JF Knowledge Centre Supports Business Accounting Needs' },
       {
         type: 'p',
-        text: 'JF Knowledge Centre provides CPA, bookkeeping, and accounting support for businesses that need accurate records and timely financial information. Its service coverage includes:',
+        text: 'JF Knowledge Centre provides [bookkeeping, accounting and CPA services](/bookkeeping-accounting-cpa) for businesses that need accurate records and timely financial information. Its service coverage includes:',
       },
       {
         type: 'ul',
@@ -2815,7 +2817,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'If your current financial process is delayed, difficult to understand, or taking too much time away from the business, outsourced CPA and accounting support may be the next practical step.',
+        text: 'If your business is facing [delayed financial reporting](/blog/delayed-financial-reporting-ca-ai), records that are difficult to understand, or finance admin taking too much time away from the business, outsourced CPA and accounting support may be the next practical step.',
       },
       { type: 'h2', text: 'Frequently Asked Questions' },
       {
@@ -3246,11 +3248,11 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'A structured CA + AI reporting model can help automate repetitive tasks, flag exceptions and support more consistent reporting schedules. However, its effectiveness depends on data quality, system configuration, qualified oversight and clear responsibilities.',
+        text: 'A structured CA + AI reporting model built on [AI bookkeeping with CA oversight](/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight) can help automate repetitive tasks, flag exceptions and support more consistent reporting schedules. However, its effectiveness depends on data quality, system configuration, qualified oversight and clear responsibilities.',
       },
       {
         type: 'p',
-        text: 'By measuring reporting timelines, monitoring unresolved exceptions and reviewing the complete workflow, businesses can identify practical ways to improve financial visibility without compromising the quality of their records.',
+        text: 'By measuring reporting timelines, monitoring unresolved exceptions and reviewing the complete workflow — or working with a team providing [CA + AI bookkeeping support](/bookkeeping-accounting-cpa) — businesses can identify practical ways to improve financial visibility without compromising the quality of their records.',
       },
       { type: 'cta' },
       { type: 'h2', text: 'Frequently Asked Questions' },
@@ -3654,7 +3656,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'For international clients, that combination can be especially valuable. It offers a digital workflow that can scale across locations while keeping human expertise involved where it matters most.',
+        text: 'For international clients, [CA + AI bookkeeping for international businesses](/blog/ca-ai-bookkeeping-international-business) can be especially valuable. It offers a digital workflow that can scale across locations while keeping human expertise involved where it matters most.',
       },
       { type: 'cta' },
       {
@@ -3721,7 +3723,7 @@ export const blogs = [
       },
       {
         type: 'p',
-        text: 'The third pressure point is timing. A set of books can be technically complete and still arrive too late to help management. If a business sees its margin, cash position or overdue receivables only after month-end—or after the quarter has ended—it has less time to correct the problem.',
+        text: 'The third pressure point is timing. A set of books can be technically complete and still arrive too late to help management, making it essential to [fix delayed financial reporting](/blog/delayed-financial-reporting-ca-ai). If a business sees its margin, cash position or overdue receivables only after month-end—or after the quarter has ended—it has less time to correct the problem.',
       },
       {
         type: 'p',
@@ -3909,7 +3911,7 @@ export const blogs = [
       { type: 'h2', text: 'Schedule a consultation with JF Knowledge Centre' },
       {
         type: 'p',
-        text: 'If your business is spending too much time correcting books, waiting for reports or coordinating finance work across countries, JF Knowledge Centre can help you assess the problem before recommending a solution.',
+        text: 'If your business is spending too much time correcting books, waiting for reports or coordinating finance work across countries, explore JFKC’s [bookkeeping for international businesses](/bookkeeping-accounting-cpa) to assess the problem before recommending a solution.',
       },
       {
         type: 'p',

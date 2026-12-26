@@ -153,7 +153,7 @@ export default function BookkeepingPillar() {
     <main className="bg-[#0B0B0C] text-white">
       <SEO
         title="Outsourced Bookkeeping, Accounting & CPA Services | JFKC"
-        description="Outsourced bookkeeping, AP and AR, reconciliations and CPA support for businesses and accounting firms in the US, UK and GCC. Accountants review every entry."
+        description="Outsourced bookkeeping, AP/AR, reconciliations and CPA support for businesses and accounting firms in the US, UK and GCC. Accountants review every entry."
         path="/bookkeeping-accounting-cpa"
         breadcrumbLabel="Bookkeeping"
         jsonLd={[

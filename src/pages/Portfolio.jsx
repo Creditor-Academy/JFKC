@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { DarkCta, DarkHero } from '../components/site/DarkPage';
 import { seo } from '../data/seo';
+import { industries } from '../data/industries';
 import { portfolioItems } from '../data/portfolio';
 
 function CoursePicture({ item, className }) {
@@ -96,6 +97,25 @@ export default function Portfolio() {
                 </div>
               </div>
             </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="portfolio-industries-heading" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+        <h2 id="portfolio-industries-heading" className="text-3xl font-semibold">Industries we build courses for</h2>
+        <p className="mt-3 max-w-2xl text-white/60">Explore sector-specific e-learning topics, formats, and training workflows across 13 industries.</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {industries.map((item) => (
+            <Link
+              key={item.slug}
+              to={`/portfolio/${item.slug}`}
+              className="group flex flex-col rounded-2xl border border-white/10 bg-[#141418] p-5 transition-colors hover:border-[#F97316]/60"
+            >
+              <h3 className="text-lg font-semibold text-white transition-colors group-hover:text-[#FDBA74]">{item.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{item.short}</p>
+              <span className="mt-auto inline-flex items-center pt-4 text-sm font-semibold text-[#F97316] group-hover:text-[#FDBA74]">
+                Explore {item.name} e-learning →
+              </span>
+            </Link>
           ))}
         </div>
       </section>

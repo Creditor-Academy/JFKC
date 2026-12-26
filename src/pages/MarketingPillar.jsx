@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AiStyles, useDrawnOnce } from '../components/bookkeeping/InHouseAi';
 import { StaffClip } from '../components/staffing/StaffClip';
 import SEO from '../components/SEO';
-import { pillarServiceSchema } from '../data/schema';
+import { faqSchemaFromItems, pillarServiceSchema } from '../data/schema';
 import { MARKS } from '../data/brandMarks';
 
 const DEMO_CHAPTERS = [
@@ -140,6 +140,29 @@ const ROLES = [
   ['Web developers', 'Build fast, secure, search-friendly websites.'],
   ['Marketing automation and CRM specialists', 'Build lead capture, nurture journeys, and scoring.'],
   ['Analytics specialists', 'Track performance and report on what drives results.'],
+];
+
+const FAQ = [
+  {
+    q: 'What does the digital marketing service cover?',
+    a: 'Website creation, SEO and organic campaigns, paid campaigns, social media, brand building and copywriting, lead generation and funnel design, and analytics and reporting. You can start with one service and add others later.',
+  },
+  {
+    q: 'Can you guarantee a first-page ranking on Google?',
+    a: 'No. Rankings depend on the site, the offer, the competition and Google itself, so JFKC does not promise a position. We agree the work, the pages and the measures at the start, and report on them regularly.',
+  },
+  {
+    q: 'How does AI fit in?',
+    a: 'AI drafts copy, creative variants, keyword clusters and lead summaries. Strategists, designers and writers set the direction and review the work before it is published.',
+  },
+  {
+    q: 'Can you work with our existing website and channels?',
+    a: 'Yes. We start from the brand, the site and the channels you already use, then decide with you what to keep, improve or rebuild.',
+  },
+  {
+    q: 'Where do you work?',
+    a: 'JFKC serves clients across the US, UK, Europe, the GCC and India.',
+  },
 ];
 
 const FLOW_CSS = `
@@ -352,6 +375,8 @@ function CardMedia({ item }) {
       <img
         src={`/videos/marketing/${item.image}.webp`}
         alt={item.alt}
+        loading="lazy"
+        decoding="async"
         className="aspect-[16/10] w-full shrink-0 object-cover"
       />
     );
@@ -463,15 +488,15 @@ export default function MarketingPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="Digital Marketing, Website & Brand Building | JFKC"
-        description="A brand, a site, and a growth engine built by strategists, designers, and writers, with AI speeding up content, testing, and lead handling."
+        title="Digital Marketing, SEO & Website Creation | JFKC"
+        description="Website creation, SEO, paid campaigns, social media, branding and lead generation from strategists, designers and writers. Book a free consultation."
         path="/digital-marketing-web-brand"
         breadcrumbLabel="Digital Marketing"
-        jsonLd={pillarServiceSchema({
+        jsonLd={[pillarServiceSchema({
           name: 'Digital Marketing, Website Creation & Brand Building',
           description: 'A brand, a site, and a growth engine built by strategists, designers, and writers, with AI speeding up content, testing, and lead handling.',
           path: '/digital-marketing-web-brand',
-        })}
+        }), faqSchemaFromItems(FAQ)]}
       />
       <style>{FLOW_CSS}</style>
 
@@ -632,6 +657,18 @@ export default function MarketingPillar() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-white/70">Clients across the US, UK, Europe, the GCC and India.</p>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <h2 className="text-3xl font-semibold">Questions</h2>
+        <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          {FAQ.map((item) => (
+            <details key={item.q} className="group py-4">
+              <summary className="cursor-pointer text-base font-semibold">{item.q}</summary>
+              <p className="mt-2 text-sm leading-relaxed text-white/65">{item.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <section className="px-4 py-16 text-center sm:px-6">

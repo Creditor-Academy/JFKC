@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { aboutPageSchema } from '../data/schema';
 import SEO from '../components/SEO';
 import { DarkCta, DarkHero } from '../components/site/DarkPage';
 
@@ -19,9 +20,10 @@ export default function About() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="About JF Knowledge Centre | AI Adoption"
-        description="JF Knowledge Centre is an AI adoption and technology company. The work sits in four pillars, and a person reviews it."
+        title="About JF Knowledge Centre (JFKC) | AI Adoption"
+        description="About JF Knowledge Centre (JFKC), an AI adoption and technology company with four pillars: eLearning, bookkeeping, staffing and payroll, digital marketing."
         path="/about"
+        jsonLd={aboutPageSchema("About JF Knowledge Centre (JFKC), an AI adoption and technology company with four pillars: eLearning, bookkeeping, staffing and payroll, digital marketing.")}
         breadcrumbLabel="About"
       />
       <DarkHero
@@ -39,7 +41,7 @@ export default function About() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {pillars.map(([title, body, to, image, alt]) => (
             <article key={title} className="overflow-hidden rounded-2xl border border-white/10 bg-[#111]">
-              <img src={image} alt={alt} className="aspect-[16/10] w-full object-cover" />
+              <img src={image} alt={alt} width={1280} height={854} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
               <div className="p-5">
                 <h3 className="text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">{body}</p>

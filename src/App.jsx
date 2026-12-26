@@ -14,23 +14,35 @@ const Career = lazy(() => import('./pages/Career'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const UaeGcc = lazy(() => import('./pages/UaeGcc'));
 const PillarPage = lazy(() => import('./pages/PillarPage'));
 const ElearningPillar = lazy(() => import('./pages/ElearningPillar'));
 const BookkeepingPillar = lazy(() => import('./pages/BookkeepingPillar'));
 const StaffingPillar = lazy(() => import('./pages/StaffingPillar'));
 const MarketingPillar = lazy(() => import('./pages/MarketingPillar'));
+const BookkeepingCountry = lazy(() => import('./pages/BookkeepingCountry'));
 
 const E = '/elearning-digital-innovation';
 const BOOKS = '/bookkeeping-accounting-cpa';
 const STAFF = '/staff-augmentation-payroll';
 const BRAND = '/digital-marketing-web-brand';
 
+// The server config 301s these too. They stay here so an old link still opens
+// the right page when the server sends the app shell instead.
 const PAGE_REDIRECTS = {
   '/products': E,
   '/training-modules': E,
   '/training-delivery': E,
   '/immersive-learning': E,
   '/learning-technology': E,
+  '/product_detail/*': E,
+  '/training_module_detail/*': E,
+  '/service_detail/*': '/services',
+  '/samplevideos_detail/*': '/elearning-portfolio',
+  '/about-us': '/about',
+  '/about-us-menu/*': '/about',
+  '/term_conditions/*': '/terms',
+  '/careers/*': '/career',
 };
 
 const BLOG_REDIRECTS = {
@@ -122,7 +134,7 @@ export function AppShell() {
       <Navbar />
       <Suspense
         fallback={
-          <div className="min-h-[50vh]" role="status" aria-live="polite">
+          <div className="min-h-screen bg-[#0B0B0C]" role="status" aria-live="polite">
             <span className="sr-only">Loading page</span>
           </div>
         }
@@ -131,6 +143,9 @@ export function AppShell() {
           <Route path="/" element={<Home />} />
           <Route path="/elearning-digital-innovation" element={<ElearningPillar />} />
           <Route path="/bookkeeping-accounting-cpa" element={<BookkeepingPillar />} />
+          <Route path="/bookkeeping-services-uae" element={<BookkeepingCountry country="uae" />} />
+          <Route path="/bookkeeping-services-us" element={<BookkeepingCountry country="us" />} />
+          <Route path="/bookkeeping-services-uk" element={<BookkeepingCountry country="uk" />} />
           <Route path="/staff-augmentation-payroll" element={<StaffingPillar />} />
           <Route path="/digital-marketing-web-brand" element={<MarketingPillar />} />
           <Route path="/about" element={<About />} />
@@ -138,6 +153,7 @@ export function AppShell() {
           <Route path="/career" element={<Career />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/uae-gcc" element={<UaeGcc />} />
           <Route path="/elearning-portfolio" element={<Portfolio />} />
           <Route path="/portfolio" element={<RedirectTo to="/elearning-portfolio" />} />
           <Route path="/portfolio/:slug" element={<RedirectTo to="/elearning-portfolio" />} />
@@ -148,7 +164,6 @@ export function AppShell() {
           {Object.entries(PAGE_REDIRECTS).map(([from, to]) => (
             <Route key={from} path={from} element={<RedirectTo to={to} />} />
           ))}
-          <Route path="/product_detail/*" element={<RedirectTo to={E} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

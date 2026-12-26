@@ -223,12 +223,39 @@ const FAQ = [
   },
 ];
 
+const JOURNAL_LINKS = [
+  {
+    to: '/blog/custom-e-learning-solutions-align-training-with-business-goals',
+    label: 'Custom E-Learning Solutions: How to Build Training Around Your Business Goals',
+  },
+  {
+    to: '/blog/custom-e-learning-vs-off-the-shelf-training',
+    label: 'Custom E-Learning vs. Off-the-Shelf Training: Which Is Right for Your Business?',
+  },
+  {
+    to: '/blog/customize-off-the-shelf-elearning',
+    label: 'How to Customize Off-the-Shelf eLearning Courses for Your Team',
+  },
+  {
+    to: '/blog/elearning-localization-guide',
+    label: 'eLearning Localization: Translating Training for Global Teams',
+  },
+  {
+    to: '/blog/how-to-choose-an-elearning-development-company',
+    label: 'How to Choose an eLearning Development Company: 12 Questions to Ask',
+  },
+  {
+    to: '/blog/convert-classroom-training-to-elearning',
+    label: 'How to Convert Classroom Training to eLearning: A Step-by-Step Guide',
+  },
+];
+
 export default function ElearningPillar() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
         title="Custom eLearning Development & Content Creation | JFKC"
-        description="Custom eLearning development and content creation for teams worldwide. Learning built by people and accelerated by AI. JFKC’s 15–20 instructional designers set the goals and sign off every course."
+        description="Custom eLearning development: gamification, microlearning, VILT and localization, LMS-ready in SCORM or xAPI. Instructional designers sign off every course."
         path="/elearning-digital-innovation"
         breadcrumbLabel="E-learning"
         jsonLd={[

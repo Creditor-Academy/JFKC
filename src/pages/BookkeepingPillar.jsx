@@ -3,6 +3,7 @@ import { AiMini, AiStyles, useDrawnOnce } from '../components/bookkeeping/InHous
 import SEO from '../components/SEO';
 import { faqSchemaFromItems, pillarServiceSchema } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
+import { bookkeepingCountryList } from '../data/bookkeepingCountries';
 
 const SERVICES = [
   {
@@ -118,13 +119,40 @@ const FAQ = [
   },
 ];
 
+const JOURNAL_LINKS = [
+  {
+    to: '/blog/cpa-services-for-small-businesses',
+    label: 'CPA Services for Small Businesses: A Practical Guide to Better Financial Management',
+  },
+  {
+    to: '/blog/delayed-financial-reporting-ca-ai',
+    label: 'Problem vs. Solution: Delayed Financial Visibility vs. Timely CA + AI Reporting',
+  },
+  {
+    to: '/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight',
+    label: 'How the JFKC Hybrid Model Works: AI Efficiency + Chartered Accountant Oversight',
+  },
+  {
+    to: '/blog/ca-ai-bookkeeping-international-business',
+    label: 'Problem vs. Solution: Why International Businesses Are Moving to CA + AI Bookkeeping',
+  },
+  {
+    to: '/blog/month-end-close-checklist',
+    label: 'Month-End Close Checklist for Small Businesses',
+  },
+  {
+    to: '/blog/outsourced-bookkeeping-what-to-expect',
+    label: 'Outsourced Bookkeeping: What Small Businesses Should Expect',
+  },
+];
+
 export default function BookkeepingPillar() {
   const [stepsRef, drawn] = useDrawnOnce();
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
         title="Outsourced Bookkeeping, Accounting & CPA Services | JFKC"
-        description="Outsourced bookkeeping for businesses and accounting firms in the US, UK and GCC. JFKC’s 20–25 accounting and CPA professionals review every entry. AI reads documents and drafts reports."
+        description="Outsourced bookkeeping, AP and AR, reconciliations and CPA support for businesses and accounting firms in the US, UK and GCC. Accountants review every entry."
         path="/bookkeeping-accounting-cpa"
         breadcrumbLabel="Bookkeeping"
         jsonLd={[
@@ -207,6 +235,19 @@ export default function BookkeepingPillar() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-white/70">Clients across the US, UK, Europe, the GCC and India. Leading cloud accounting platforms, plus AI document capture and reconciliation.</p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <h2 className="text-3xl font-semibold">Bookkeeping by region</h2>
+        <p className="mt-3 max-w-2xl text-white/60">The same reviewed bookkeeping service, described for the records and reporting that businesses in each region ask about.</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          {bookkeepingCountryList.map((item) => (
+            <li key={item.path} className="rounded-2xl border border-white/10 bg-[#111] p-5">
+              <Link to={item.path} className="text-lg font-semibold text-[#F97316]">{item.title.replace(' | JFKC', '')}</Link>
+              <p className="mt-2 text-sm leading-relaxed text-white/65">{item.description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">

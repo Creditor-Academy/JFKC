@@ -2865,9 +2865,9 @@ export const blogs = [
     image: delayedReportingBanner,
     imageAlt:
       'Problem vs Solution: delayed financial visibility compared with timely CA and AI reporting',
-    metaTitle: 'Delayed Financial Reporting: Why and How to Fix | JFKC',
+    metaTitle: 'Delayed Financial Reporting: Causes and How AI + CA Help',
     metaDescription:
-      'Why finance reports take so long, how delays affect decisions, and how a CA + AI model can help. Book a free consultation with JFKC.',
+      'Why financial reporting gets delayed for advisory firms and SMBs, and how AI with chartered accountant oversight shortens period close.',
     metaKeywords:
       'delayed financial reporting, financial visibility, CA and AI reporting, AI financial reporting, timely financial reporting, international accounting, financial reporting automation, bookkeeping delays, cash flow reporting, real-time financial insights, outsourced accounting, financial reporting for global businesses',
     cta: 'Talk to JF Knowledge Centre',

@@ -8,9 +8,9 @@ export const seo = {
     path: '/',
   },
   about: {
-    title: 'About JF Knowledge Centre (JFKC) | AI Adoption',
+    title: 'About JF Knowledge Centre | AI Drafts, Experts Review',
     description:
-      'About JF Knowledge Centre (JFKC), an AI adoption and technology company with four pillars: eLearning, bookkeeping, staffing and payroll, digital marketing.',
+      'Meet JF Knowledge Centre: AI drafts, specialists review. E-learning, bookkeeping, staffing and marketing for the US, UK, Europe, GCC and India.',
     keywords:
       'about JF Knowledge Centre, JF Knowledge Centre, e-learning company, learning solutions, digital education, corporate learning',
     path: '/about',

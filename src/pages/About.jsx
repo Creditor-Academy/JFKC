@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { seo } from '../data/seo';
 import { aboutPageSchema } from '../data/schema';
 import SEO from '../components/SEO';
 import { DarkCta, DarkHero } from '../components/site/DarkPage';
@@ -20,10 +21,8 @@ export default function About() {
   return (
     <main className="bg-[#0B0B0C] text-white">
       <SEO
-        title="About JF Knowledge Centre (JFKC) | AI Adoption"
-        description="About JF Knowledge Centre (JFKC), an AI adoption and technology company with four pillars: eLearning, bookkeeping, staffing and payroll, digital marketing."
-        path="/about"
-        jsonLd={aboutPageSchema("About JF Knowledge Centre (JFKC), an AI adoption and technology company with four pillars: eLearning, bookkeeping, staffing and payroll, digital marketing.")}
+        {...seo.about}
+        jsonLd={aboutPageSchema(seo.about.description)}
         breadcrumbLabel="About"
       />
       <DarkHero

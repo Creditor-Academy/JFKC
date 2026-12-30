@@ -17,7 +17,7 @@ const preloadRoute = () => {
   if (path === '/digital-marketing-web-brand') return import('./pages/MarketingPillar.jsx')
   if (path === '/uae-gcc') return import('./pages/UaeGcc.jsx')
   if (path === '/about') return import('./pages/About.jsx')
-  if (path === '/contact') return import('./pages/Contact.jsx')
+  if (path === '/contact' || path === '/contact-us') return import('./pages/Contact.jsx')
   if (path === '/career' || path === '/careers' || path.startsWith('/careers/')) return import('./pages/Career.jsx')
   if (path === '/privacy') return import('./pages/Privacy.jsx')
   if (path === '/terms' || path === '/term_conditions' || path.startsWith('/term_conditions/')) return import('./pages/Terms.jsx')
@@ -33,7 +33,7 @@ const preloadRoute = () => {
     }
     return import('./pages/NotFound.jsx')
   }
-  if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/') || path.startsWith('/training_module_detail/')) {
+  if (path === '/products' || path === '/training-modules' || path === '/training-delivery' || path === '/immersive-learning' || path === '/learning-technology' || path.startsWith('/product_detail/') || path.startsWith('/training_module_detail/') || path.startsWith('/training_delivery_detail/') || path.startsWith('/immersive_learning_detail/') || path.startsWith('/Learning_technologies/detail/')) {
     return import('./pages/ElearningPillar.jsx')
   }
   if (path === '/about-us' || path.startsWith('/about-us-menu/')) return import('./pages/About.jsx')

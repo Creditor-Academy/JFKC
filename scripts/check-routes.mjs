@@ -144,6 +144,12 @@ const legacyCases = [
   ['/services/cpa-bookkeeping', '/bookkeeping-accounting-cpa'],
   ['/services/recruitment-staffing?ref=1', '/staff-augmentation-payroll?ref=1'],
   ['/services/digital-marketing/', '/digital-marketing-web-brand'],
+  ['/services/vilt', '/elearning-digital-innovation'],
+  ['/services/learning-strategy/', '/elearning-digital-innovation'],
+  ['/services/staffing-and-recruitment?ref=1', '/staff-augmentation-payroll?ref=1'],
+  ['/services/cpa-services', '/bookkeeping-accounting-cpa'],
+  ['/services/digital-marketing-services/', '/digital-marketing-web-brand'],
+  ['/services/it-assets', '/'],
 ]
 
 const notFoundCases = [
@@ -262,8 +268,13 @@ const main = async () => {
 
     const unknownSlug = await request(port, '/blog/not-a-real-post')
     const unknownSlashed = await request(port, '/blog/not-a-real-post/')
-    if (unknownSlug.status !== 200) fail(`/blog/not-a-real-post status ${unknownSlug.status}, want 200`)
-    if (unknownSlashed.status !== 200) fail(`/blog/not-a-real-post/ status ${unknownSlashed.status}, want 200`)
+    if (unknownSlug.status !== 404) fail(`/blog/not-a-real-post status ${unknownSlug.status}, want 404`)
+    if (unknownSlashed.status !== 404) fail(`/blog/not-a-real-post/ status ${unknownSlashed.status}, want 404`)
+    for (const requestPath of ['/portfolio/not-a-real-sector', '/services/not-a-real-service', '/portfolio/not-a-real-sector/', '/services/not-a-real-service/']) {
+      const res = await request(port, requestPath)
+      if (res.status !== 404) fail(`${requestPath} status ${res.status}, want 404`)
+      report.push(`${requestPath} ${res.status}`)
+    }
     report.push(`/blog/not-a-real-post ${unknownSlug.status}`)
     report.push(`/blog/not-a-real-post/ ${unknownSlashed.status}`)
 

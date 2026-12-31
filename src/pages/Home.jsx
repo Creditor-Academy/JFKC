@@ -68,10 +68,26 @@ const Home = () => (
         <p className="mt-3 text-sm text-white">US, UK, Europe, GCC and India.</p>
       </div>
     </section>
-    <StockPhoto name="band-team" alt="A diverse team collaborating around a wooden table" priority className="aspect-[21/9] w-full rounded-none" sizes="100vw" />
+    <StockPhoto name="band-team" alt="A diverse team collaborating around a wooden table" className="aspect-[21/9] w-full rounded-none" sizes="100vw" />
 
     <AiAtWork />
 
+
+    <section aria-labelledby="home-guides-heading" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <h2 id="home-guides-heading" className="text-2xl font-semibold tracking-tight text-white">Guides from the journal</h2>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">Practical notes on e-learning, bookkeeping and staffing, including pages for teams in the UAE and GCC.</p>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/blog/custom-e-learning-vs-off-the-shelf-training">Custom e-learning vs off-the-shelf training</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/blog/customize-off-the-shelf-elearning">How to customize off-the-shelf eLearning courses</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/blog/how-to-choose-an-elearning-development-company">How to choose an eLearning development company</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/blog/convert-classroom-training-to-elearning">How to convert classroom training to eLearning</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/blog/elearning-localization-guide">eLearning localization for global teams</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/blog/month-end-close-checklist">Month-end close checklist for small businesses</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/blog/outsourced-bookkeeping-what-to-expect">Outsourced bookkeeping: what to expect</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/uae-gcc">Training, bookkeeping and staffing for the UAE and GCC</Link></li>
+        <li><Link className="text-sm font-medium text-[#FDBA74] underline-offset-2 hover:underline" to="/staff-augmentation-payroll">Staff augmentation and payroll</Link></li>
+      </ul>
+    </section>
     <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
       <GoalPlanner />
     </section>

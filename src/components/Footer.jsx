@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo.webp';
 import { industries } from '../data/industries';
 import { PILLARS } from '../data/pillars';
 import { email, linkedIn, offices, phones } from '../data/site';
@@ -11,7 +10,7 @@ const Footer = () => {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <div className="inline-flex rounded-xl bg-white px-3 py-2">
-            <img src={logo} alt="JF Knowledge Centre" className="h-10 w-auto" width={180} height={40} />
+            <img src="/logo-400.webp" alt="JF Knowledge Centre" className="h-10 w-auto" width={180} height={40} />
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">
             A technology-driven AI adoption company. Four pillars. A person checks the work.
@@ -56,13 +55,13 @@ const Footer = () => {
               United States: {offices.us.lines.join(', ')}. {offices.us.hoursNote}.
             </p>
             <p>
-              <a href={`tel:${phones.indiaTel}`} className="block hover:text-[#FDBA74]" onClick={() => track('phone_click', { tel: phones.indiaTel, section: 'footer' })}>
+              <a href={`tel:${phones.indiaTel}`} className="block py-1.5 hover:text-[#FDBA74]" onClick={() => track('phone_click', { tel: phones.indiaTel, section: 'footer' })}>
                 India & WhatsApp {phones.indiaDisplay}
               </a>
-              <a href={`tel:${phones.usTel}`} className="block hover:text-[#FDBA74]" onClick={() => track('phone_click', { tel: phones.usTel, section: 'footer' })}>
+              <a href={`tel:${phones.usTel}`} className="block py-1.5 hover:text-[#FDBA74]" onClick={() => track('phone_click', { tel: phones.usTel, section: 'footer' })}>
                 US {phones.usDisplay}
               </a>
-              <a href={`mailto:${email}`} className="block hover:text-[#FDBA74]" onClick={() => track('email_click', { section: 'footer' })}>
+              <a href={`mailto:${email}`} className="block py-1.5 hover:text-[#FDBA74]" onClick={() => track('email_click', { section: 'footer' })}>
                 {email}
               </a>
             </p>

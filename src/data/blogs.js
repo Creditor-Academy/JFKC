@@ -192,6 +192,10 @@ export const blogs = [
         label: 'Talk to our team',
         href: '/contact',
       },
+      {
+        type: 'p',
+        text: 'If you are moving a live session online, see [How to Convert Classroom Training to eLearning: A Step-by-Step Guide](/blog/convert-classroom-training-to-elearning). If you are choosing a partner to build that course, see [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company).',
+      },
     ],
   },
   {
@@ -488,6 +492,10 @@ export const blogs = [
             a: 'They should, as long as the course is published in a standard package format that your platform supports. Confirm the format and how completions are tracked before development starts, and test one module in your platform early.',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'If part of the new course can start from ready-made material, see [How to Customize Off-the-Shelf eLearning Courses for Your Team](/blog/customize-off-the-shelf-elearning).',
       },
     ],
   },
@@ -1023,6 +1031,10 @@ export const blogs = [
             a: 'The owner, an in-house bookkeeper or an outside bookkeeping and accounting team can prepare it. Ideally someone other than the preparer reviews and signs off the results.',
           },
         ],
+      },
+      {
+        type: 'p',
+        text: 'If someone outside the business prepares the close, see [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect).',
       },
     ],
   },
@@ -2442,6 +2454,30 @@ export const blogs = [
         type: 'p',
         text: 'For many businesses, a combination of both approaches can provide a practical balance between cost, speed and relevance. Before making a decision, assess your learning objectives, employee needs, content requirements, budget and expected outcomes.',
       },
+      { type: 'h2', text: 'Off the Shelf eLearning, Courses, Modules and Libraries' },
+      {
+        type: 'p',
+        text: 'Off the shelf eLearning is ready-made online training that a business can license and assign without building the course from scratch. The same idea appears as off the shelf eLearning courses, off the shelf training courses, off the shelf eLearning modules and an off the shelf learning library. A course is usually one complete topic. A module is a shorter part of a course. A library is a catalogue of many ready-made courses that learners can browse.',
+      },
+      {
+        type: 'p',
+        text: 'Off the shelf eLearning content and off the shelf training content usually mean the lessons, videos, quizzes and downloads inside those ready-made courses. They suit common subjects, such as general workplace skills, where the same explanation works for many organisations. They are less suitable when learners need your own systems, products, policies or local procedures.',
+      },
+      { type: 'h2', text: 'Ready-Made Libraries and Filming Your Own Courses' },
+      {
+        type: 'p',
+        text: 'Teams that need on-demand training videos, and do not want a long selection process, usually compare three options. They can license a ready-made library, film or build their own courses, or combine the two. A ready-made library is quicker to start and covers shared topics. Filming or building your own courses takes longer, but the examples, screens and language can match the work people actually do. A common middle path is to use ready-made courses for general topics and add short custom modules for company-specific steps.',
+      },
+      { type: 'h2', text: 'Off-the-Shelf Learning Library or Custom Safety and Compliance Training' },
+      {
+        type: 'p',
+        text: 'A small business choosing safety training often weighs an off the shelf course library against building its own material. A library can introduce shared hazards, general duties and common emergency steps. Custom safety training is more useful when the site layout, equipment, permits or emergency contacts are specific to that workplace. The same split applies to compliance: buy ready-made content for widely shared rules, and build or adapt content where the procedure, system or local requirement is your own.',
+      },
+      {
+        type: 'p',
+        text: 'If you already have ready-made courses and need them to fit your team, see [How to Customize Off-the-Shelf eLearning Courses for Your Team](/blog/customize-off-the-shelf-elearning). For courses that will be used in more than one country, see [eLearning Localization: Translating Training for Global Teams](/blog/elearning-localization-guide).',
+      },
+
       { type: 'h2', text: 'Frequently Asked Questions' },
       {
         type: 'faq',
@@ -3284,6 +3320,10 @@ export const blogs = [
       {
         type: 'p',
         text: 'Read next: [Month-End Close Checklist for Small Businesses](/blog/month-end-close-checklist) and [How the JFKC Hybrid Model Works: AI Efficiency + Chartered Accountant Oversight](/blog/jfkc-hybrid-model-ai-chartered-accountant-oversight).',
+      },
+      {
+        type: 'p',
+        text: 'For what an outside bookkeeping arrangement usually includes, see [Outsourced Bookkeeping: What Small Businesses Should Expect](/blog/outsourced-bookkeeping-what-to-expect).',
       },
     ],
   },

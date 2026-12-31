@@ -12,10 +12,8 @@ import path from 'node:path'
 // - `/route/` 301s to `/route` when that prerendered file (or another real
 //   file) exists, which matches the canonical. `/` is left as it is.
 // - A slashless route is rewritten to its prerendered file.
-// - One unknown slug under /blog, /services, or /portfolio still boots the
-//   app. Every other miss is a 404 with dist/404.html.
-
-const DYNAMIC_SLUG = /^\/(?:blog|portfolio|services)\/[^/]+\/?$/
+// - Unknown URLs, including unknown slugs under /blog, /services, or /portfolio,
+//   are a 404 with dist/404.html.
 
 // Exact paths, plus at least one extra character under the old prefixes.
 // `/about-us/` and `/product_detail` alone are not in this list.
@@ -47,6 +45,11 @@ const LEGACY_REDIRECTS = [
   [/^\/services\/cpa-bookkeeping\/?$/, '/bookkeeping-accounting-cpa'],
   [/^\/services\/recruitment-staffing\/?$/, '/staff-augmentation-payroll'],
   [/^\/services\/digital-marketing\/?$/, '/digital-marketing-web-brand'],
+  [/^\/services\/(?:e-learning|mobile-optimization|learning-strategy|learning-consultancy|leadership-courses|sales-enablers|service-execution|blended-product-training|gamification-ar-vr-ilt|micro-learning-nuggets|data-annotation-services|localization-services|vilt|content-creation-instructional-design)\/?$/, '/elearning-digital-innovation'],
+  [/^\/services\/(?:staffing-and-augmentation|staffing-and-recruitment)\/?$/, '/staff-augmentation-payroll'],
+  [/^\/services\/cpa-services\/?$/, '/bookkeeping-accounting-cpa'],
+  [/^\/services\/digital-marketing-services\/?$/, '/digital-marketing-web-brand'],
+  [/^\/services\/it-assets\/?$/, '/'],
 ]
 
 const legacyTarget = (pathname) => {
@@ -173,12 +176,8 @@ export function previewPrerenderedRoutes() {
           return next()
         }
 
-        // Unknown single-segment slugs still boot the app so the page can
-        // redirect in the browser. Deeper paths and every other miss are 404.
-        if (DYNAMIC_SLUG.test(pathname) && asFile(distDir, 'index.html')) {
-          req.url = `/index.html${search}`
-          return next()
-        }
+        // Unknown single-segment slugs under /blog, /services, or /portfolio
+        // are real 404s, same as every other miss.
 
         const ext = path.posix.extname(bare)
         if (ext && ext !== '.html') {

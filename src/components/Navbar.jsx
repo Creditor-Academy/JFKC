@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import logo from '../assets/logo.webp';
 import { PILLARS } from '../data/pillars';
 import { track } from '../lib/track';
 
@@ -21,7 +20,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#05050c]/80 text-white backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         <Link to="/" className="shrink-0" aria-label="JF Knowledge Centre home">
-          <img src={logo} alt="JF Knowledge Centre" className="h-9 w-auto rounded-md bg-white px-2 py-1 sm:h-10" width={180} height={40} />
+          <img src="/logo-400.webp" alt="JF Knowledge Centre" className="h-9 w-auto rounded-md bg-white px-2 py-1 sm:h-10" width={180} height={40} />
         </Link>
 
         <nav className="ml-4 hidden items-center gap-1 xl:flex" aria-label="Primary">

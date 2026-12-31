@@ -70,6 +70,7 @@ const RELATED = [
   { to: '/elearning-digital-innovation', label: 'E-learning, Digital Innovation & Content Creation' },
   { to: '/bookkeeping-accounting-cpa', label: 'Bookkeeping, Accounting & CPA Services' },
   { to: '/elearning-portfolio', label: 'E-learning portfolio' },
+  { to: '/bookkeeping-services-uae', label: 'Bookkeeping services in Dubai and the UAE' },
   { to: '/blog/elearning-localization-guide', label: 'eLearning Localization: Translating Training for Global Teams' },
   { to: '/blog/outsourced-bookkeeping-what-to-expect', label: 'Outsourced Bookkeeping: What Small Businesses Should Expect' },
   { to: '/blog/ca-ai-bookkeeping-international-business', label: 'Why International Businesses Are Moving to CA + AI Bookkeeping' },
@@ -164,6 +165,9 @@ export default function UaeGcc() {
           Clean, reconciled books and monthly reports for owner-managed businesses, startups and accounting practices. AI reads documents and matches transactions; accounting professionals review the entries and stand behind the reports. More on the <Link className="font-semibold text-[#F97316] hover:text-[#FDBA74]" to="/bookkeeping-accounting-cpa">bookkeeping, accounting and CPA page</Link>.
         </p>
         <CardGrid items={BOOKKEEPING} />
+        <p className="mt-8 max-w-3xl leading-relaxed text-white/70">
+          For businesses in Dubai, Abu Dhabi and Sharjah, see our page on <Link className="font-semibold text-[#F97316] hover:text-[#FDBA74]" to="/bookkeeping-services-uae">bookkeeping services in the UAE</Link>, including records for VAT and corporate tax.
+        </p>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6">

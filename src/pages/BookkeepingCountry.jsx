@@ -26,6 +26,12 @@ export default function BookkeepingCountry({ country }) {
         path={page.path}
         breadcrumbLabel={page.label}
         jsonLd={jsonLd}
+        preloadImage={{
+          href: `/photos/${page.photo}-960.avif`,
+          type: 'image/avif',
+          srcSet: `/photos/${page.photo}-640.avif 640w, /photos/${page.photo}-960.avif 960w, /photos/${page.photo}-1280.avif 1280w`,
+          sizes: '(min-width: 1024px) 50vw, 100vw',
+        }}
       />
 
       <section className="bg-[#0B0B0C]">

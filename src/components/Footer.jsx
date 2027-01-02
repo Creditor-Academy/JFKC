@@ -17,7 +17,7 @@ const Footer = () => {
           </p>
           <a
             href={linkedIn}
-            className="mt-4 inline-flex text-sm font-semibold text-white hover:text-[#FDBA74]"
+            className="mt-4 inline-flex min-h-6 items-center py-1 text-sm font-semibold text-white hover:text-[#FDBA74]"
           >
             LinkedIn
           </a>
@@ -27,7 +27,7 @@ const Footer = () => {
           <ul className="mt-4 space-y-2 text-sm text-white/80">
             {PILLARS.map((pillar) => (
               <li key={pillar.slug}>
-                <Link className="hover:text-[#FDBA74]" to={pillar.to}>
+                <Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to={pillar.to}>
                   {pillar.name}
                 </Link>
               </li>
@@ -37,12 +37,12 @@ const Footer = () => {
         <div>
           <h2 className="text-sm font-semibold tracking-wide text-white">Company</h2>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
-            <li><Link className="hover:text-[#FDBA74]" to="/elearning-portfolio">Portfolio</Link></li>
-            <li><Link className="hover:text-[#FDBA74]" to="/about">About</Link></li>
-            <li><Link className="hover:text-[#FDBA74]" to="/blog">Journal</Link></li>
-            <li><Link className="hover:text-[#FDBA74]" to="/contact">Contact</Link></li>
-            <li><Link className="hover:text-[#FDBA74]" to="/uae-gcc">UAE &amp; GCC</Link></li>
-            <li><Link className="hover:text-[#FDBA74]" to="/career">Careers</Link></li>
+            <li><Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to="/elearning-portfolio">Portfolio</Link></li>
+            <li><Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to="/about">About</Link></li>
+            <li><Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to="/blog">Journal</Link></li>
+            <li><Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to="/contact">Contact</Link></li>
+            <li><Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to="/uae-gcc">UAE &amp; GCC</Link></li>
+            <li><Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to="/career">Careers</Link></li>
           </ul>
         </div>
         <div>
@@ -73,7 +73,7 @@ const Footer = () => {
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/80">
           {industries.map((item) => (
             <li key={item.slug}>
-              <Link className="hover:text-[#FDBA74]" to={`/portfolio/${item.slug}`}>{item.name}</Link>
+              <Link className="inline-flex min-h-6 items-center py-1 hover:text-[#FDBA74]" to={`/portfolio/${item.slug}`}>{item.name}</Link>
             </li>
           ))}
         </ul>
@@ -82,9 +82,9 @@ const Footer = () => {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 JF Knowledge Centre. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link to="/privacy" className="hover:text-white">Privacy</Link>
-            <Link to="/terms" className="hover:text-white">Terms</Link>
-            <a href="/sitemap.xml" className="hover:text-white">Sitemap</a>
+            <Link to="/privacy" className="inline-flex min-h-6 items-center py-1 hover:text-white">Privacy</Link>
+            <Link to="/terms" className="inline-flex min-h-6 items-center py-1 hover:text-white">Terms</Link>
+            <a href="/sitemap.xml" className="inline-flex min-h-6 items-center py-1 hover:text-white">Sitemap</a>
             <a
               href={phones.whatsapp}
               className="rounded-full bg-[#25D366] px-3 py-1.5 font-semibold text-[#0A0A12]"

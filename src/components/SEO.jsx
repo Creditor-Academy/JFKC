@@ -16,6 +16,7 @@ const SEO = ({
   breadcrumbLabel,
   noindex = false,
   ogType = 'website',
+  preloadImage = null,
 }) => {
   const resolvedTitle = title || 'JF Knowledge Centre';
   const canonical = `https://jfknowledge.com${path.startsWith('/') ? path : `/${path}`}`;
@@ -26,6 +27,17 @@ const SEO = ({
 
   return (
     <>
+      {preloadImage ? (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage.href}
+          type={preloadImage.type}
+          imageSrcSet={preloadImage.srcSet}
+          imageSizes={preloadImage.sizes}
+          fetchPriority="high"
+        />
+      ) : null}
       <title>{resolvedTitle}</title>
       {description ? <meta name="description" content={description} /> : null}
       {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}

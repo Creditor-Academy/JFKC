@@ -81,6 +81,8 @@ export const portfolioItems = [
       'Scored assessment',
     ],
     thumbnail: '/elearning-portfolio/oil-gas/thumbnail.png',
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
     video: '/elearning-portfolio/oil-gas/walkthrough.mp4',
   },
 ];

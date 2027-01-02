@@ -54,6 +54,7 @@ export const bookkeepingCountries = {
       { q: 'How do we share documents securely?', a: 'We agree a secure way to share invoices, statements and approvals during set-up, so documents are not passed around by chat or personal email.' },
     ],
     related: [
+      ['/uae-gcc', 'E-learning, course localization and bookkeeping for UAE and GCC businesses'],
       ['/blog/delayed-financial-reporting-ca-ai', 'Delayed financial reporting: causes and fixes'],
       ['/blog/ca-ai-bookkeeping-international-business', 'CA and AI bookkeeping for international businesses'],
     ],

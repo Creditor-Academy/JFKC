@@ -84,6 +84,11 @@ export default function BookkeepingCountry({ country }) {
             ))}
           </ul>
           <p className="mt-6 text-sm leading-relaxed text-white/60">{page.hoursNote}</p>
+          {page.path === '/bookkeeping-services-uae' && (
+            <p className="mt-4 text-sm leading-relaxed text-white/70">
+              Need staff training as well? See our <Link to="/uae-gcc" className="font-semibold text-[#F97316]">e-learning and business support across the UAE and GCC</Link>.
+            </p>
+          )}
         </div>
       </section>
 

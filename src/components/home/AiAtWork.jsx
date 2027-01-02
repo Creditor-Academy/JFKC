@@ -57,7 +57,7 @@ export function AiAtWork() {
         <div className="work-bento mt-8">
           {CARDS.map((card) => (
             <article key={card.key} className="work-card">
-              <StockPhoto name={card.photo} alt={card.alt} priority className={`aspect-[16/10] w-full shrink-0 rounded-none ${card.position}`} sizes="(min-width: 768px) 40vw, 100vw" />
+              <StockPhoto name={card.photo} alt={card.alt} className={`aspect-[16/10] w-full shrink-0 rounded-none ${card.position}`} sizes="(min-width: 768px) 40vw, 100vw" />
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-semibold tracking-[0.16em] text-[#F97316] uppercase">{card.eyebrow}</p>
                 <h3 className="mt-2 text-lg font-semibold text-white">{card.title}</h3>

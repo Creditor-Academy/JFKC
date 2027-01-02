@@ -19,7 +19,6 @@ function PillarBox({ pillar, compact = false }) {
           <StockPhoto
             name={PHOTOS[pillar.slug]}
             alt=""
-            priority
             className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none"
             sizes={compact ? '45vw' : '220px'}
           />
@@ -76,7 +75,7 @@ export function PillarRing() {
             <div className="solid-reflect">
               {PILLARS.map((pillar) => (
                 <div key={`${pillar.slug}-r`} className="solid-reflect-col">
-                  <StockPhoto name={PHOTOS[pillar.slug]} alt="" priority className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="180px" />
+                  <StockPhoto name={PHOTOS[pillar.slug]} alt="" className="!absolute !inset-0 !aspect-auto h-full w-full rounded-none" sizes="180px" />
                 </div>
               ))}
             </div>

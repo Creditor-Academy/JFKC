@@ -1070,3 +1070,29 @@ code {
     animation: none;
   }
 }
+
+/* Orange buttons and links: white text on #F97316 is about 2.8:1.
+   Darken only those controls to #C2410C (about 5.2:1 with white) and keep the same orange look.
+   Decorative orange shapes are not links or buttons, so they stay #F97316. */
+a[class*="bg-[#F97316]"],
+button[class*="bg-[#F97316]"],
+span[class*="bg-[#F97316]"][class*="text-white"] {
+  background-color: #C2410C;
+}
+a[class*="bg-[#F97316]"]:hover,
+button[class*="bg-[#F97316]"]:hover,
+a[class*="group-hover:bg-[#EA580C]"]:hover,
+.group:hover span[class*="group-hover:bg-[#EA580C]"] {
+  background-color: #9A3412;
+}
+
+/* Blog buttons use Tailwind orange-600 (#F54900), white text about 3.6:1.
+   Darken those controls to the same #C2410C used for the #F97316 buttons. */
+a[class*="bg-orange-600"],
+button[class*="bg-orange-600"] {
+  background-color: #C2410C;
+}
+a[class*="bg-orange-600"]:hover,
+button[class*="bg-orange-600"]:hover {
+  background-color: #9A3412;
+}

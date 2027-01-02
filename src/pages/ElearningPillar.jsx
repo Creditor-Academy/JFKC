@@ -23,6 +23,7 @@ const SERVICES = [
       title: 'VILT showcase',
       line: 'A live virtual classroom with a facilitator, a presenter and learners on the call.',
       src: '/videos/elearning/vilt.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/vilt.jpg',
     },
   },
@@ -36,6 +37,7 @@ const SERVICES = [
       title: 'Security Squad: Spot the Threat',
       line: 'A sample game where learners spot security threats, score points and move through levels.',
       src: '/videos/elearning/gamification.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/gamification.jpg',
     },
   },
@@ -49,6 +51,7 @@ const SERVICES = [
       title: 'The STAR Framework',
       line: 'A short avatar nugget that teaches one skill: answering a question with the STAR framework.',
       src: '/videos/elearning/microlearning.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/microlearning.jpg',
     },
   },
@@ -62,6 +65,7 @@ const SERVICES = [
       title: 'Site safety',
       line: 'Learners make on-the-floor safety decisions and see the consequences of each choice.',
       src: '/videos/elearning/site-safety.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/site-safety.jpg',
     },
   },
@@ -75,6 +79,7 @@ const SERVICES = [
       title: '3D equipment model',
       line: 'A trainee inspects a 3D equipment model in a headset before touching the real thing.',
       src: '/videos/elearning/arvr.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/arvr.jpg',
       loop: true,
     },
@@ -89,6 +94,7 @@ const SERVICES = [
       title: 'Data privacy',
       line: 'A hand-drawn style explainer that turns policy into simple visual stories.',
       src: '/videos/elearning/whiteboard-data-privacy.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/whiteboard-data-privacy.jpg',
     },
   },
@@ -102,6 +108,7 @@ const SERVICES = [
       title: 'Leading with Data',
       line: 'Hotspots, drag-and-drop, a live slider-driven chart, a branching conversation with a trust score, a timeline builder and a personalized results screen.',
       src: '/videos/elearning/leading-with-data.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/leading-with-data.jpg',
     },
   },
@@ -115,6 +122,7 @@ const SERVICES = [
       title: 'Localized avatar lesson',
       line: 'The same avatar lesson, localized for a new audience.',
       src: '/videos/elearning/localization.mp4',
+      uploadDate: '2026-12-14',
       poster: '/videos/elearning/localization.jpg',
       loop: true,
     },
@@ -133,6 +141,7 @@ const videoLd = {
       description: item.video.line,
       contentUrl: `${SITE_ORIGIN}${item.video.src}`,
       thumbnailUrl: `${SITE_ORIGIN}${item.video.poster}`,
+      ...(item.video.uploadDate ? { uploadDate: item.video.uploadDate } : {}),
     },
   })),
 };
@@ -165,6 +174,7 @@ function CardMedia({ item }) {
         className="absolute inset-0 h-full w-full object-cover"
         poster={item.video.poster}
         preload="none"
+        loading="lazy"
         playsInline
         loop={Boolean(item.video.loop)}
         controls={started}

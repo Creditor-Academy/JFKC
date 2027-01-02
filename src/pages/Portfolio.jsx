@@ -6,11 +6,11 @@ import { seo } from '../data/seo';
 import { industries } from '../data/industries';
 import { portfolioItems } from '../data/portfolio';
 
-function CoursePicture({ item, className }) {
+function CoursePicture({ item, className, alt = ''}) {
   return (
     <picture className="block w-full">
       {item.thumbnailAvif ? <source srcSet={item.thumbnailAvif} type="image/avif" /> : null}
-      <img src={item.thumbnail} alt="" className={className} loading="lazy" decoding="async" />
+      <img src={item.thumbnail} alt={alt} className={className} loading="lazy" decoding="async" />
     </picture>
   );
 }
@@ -65,7 +65,7 @@ export default function Portfolio() {
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {portfolioItems.map((item) => (
             <article key={item.title} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141418] transition-colors hover:border-[#F97316]/40">
-              <CoursePicture item={item} className="aspect-video w-full object-cover" />
+              <CoursePicture item={item} alt={`Thumbnail for the ${item.title} sample course`} className="aspect-video w-full object-cover" />
               <div className="flex flex-1 flex-col p-5">
                 <ul className="flex flex-wrap gap-2">
                   {item.badges.map((badge) => (

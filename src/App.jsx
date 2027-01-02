@@ -60,6 +60,26 @@ const SERVICE_REDIRECTS = {
   'cpa-bookkeeping': BOOKS,
   'recruitment-staffing': STAFF,
   'digital-marketing': BRAND,
+  // Older /services/<slug> pages from the September 2026 site.
+  'e-learning': E,
+  'mobile-optimization': E,
+  'learning-strategy': E,
+  'learning-consultancy': E,
+  'leadership-courses': E,
+  'sales-enablers': E,
+  'service-execution': E,
+  'blended-product-training': E,
+  'gamification-ar-vr-ilt': E,
+  'micro-learning-nuggets': E,
+  'data-annotation-services': E,
+  'localization-services': E,
+  'vilt': E,
+  'content-creation-instructional-design': E,
+  'staffing-and-augmentation': STAFF,
+  'staffing-and-recruitment': STAFF,
+  'cpa-services': BOOKS,
+  'digital-marketing-services': BRAND,
+  'it-assets': '/',
 };
 
 function RedirectTo({ to }) {

@@ -284,3 +284,11 @@ export const aboutPageSchema = (description) =>
 
 export const contactPageSchema = (description) =>
   pageSchema('ContactPage', 'Contact JF Knowledge Centre', '/contact', description);
+
+export const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: organizationSchema.name,
+  alternateName: 'JFKC',
+  url: `${SITE_ORIGIN}/`,
+};

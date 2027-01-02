@@ -10,7 +10,7 @@ function CoursePicture({ item, className, alt = ''}) {
   return (
     <picture className="block w-full">
       {item.thumbnailAvif ? <source srcSet={item.thumbnailAvif} type="image/avif" /> : null}
-      <img src={item.thumbnail} alt={alt} className={className} loading="lazy" decoding="async" />
+      <img src={item.thumbnail} alt={alt} width={item.thumbnailWidth || 1000} height={item.thumbnailHeight || 562} className={className} loading="lazy" decoding="async" />
     </picture>
   );
 }

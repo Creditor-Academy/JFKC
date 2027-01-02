@@ -207,6 +207,8 @@ export const blogs = [
     date: 'December 23, 2026',
     readTime: '6 min',
     image: chooseCompanyBanner,
+    imageWidth: 1600,
+    imageHeight: 1000,
     imageAlt: 'A team meeting around a table, on the banner for How to Choose an eLearning Development Company',
     metaTitle: 'How to Choose an eLearning Development Company | JFKC',
     metaDescription: 'Hiring a partner to build custom eLearning? 12 questions to ask about process, design, LMS compatibility, accessibility, pricing and ownership.',
@@ -345,6 +347,8 @@ export const blogs = [
     date: 'December 23, 2026',
     readTime: '6 min',
     image: classroomToElearningBanner,
+    imageWidth: 1600,
+    imageHeight: 1000,
     imageAlt: 'A learner with headphones at a laptop, on the banner for How to Convert Classroom Training to eLearning',
     metaTitle: 'How to Convert Classroom Training to eLearning | JFKC',
     metaDescription: 'Moving instructor-led training online? An 8-step guide to auditing your material, redesigning for self-paced learning, and testing before launch.',
@@ -497,6 +501,10 @@ export const blogs = [
         type: 'p',
         text: 'If part of the new course can start from ready-made material, see [How to Customize Off-the-Shelf eLearning Courses for Your Team](/blog/customize-off-the-shelf-elearning).',
       },
+      {
+        type: 'p',
+        text: 'After a course is converted, learners still need follow-up so the new material is remembered. See [Why Training Is Forgotten (and What Helps It Stick)](/blog/why-training-is-forgotten).',
+      },
     ],
   },
   {
@@ -510,6 +518,8 @@ export const blogs = [
     date: 'December 17, 2026',
     readTime: '6 min',
     image: outsourcedBookkeepingBanner,
+    imageWidth: 1600,
+    imageHeight: 1000,
     imageAlt:
       'Outsourced Bookkeeping: What Small Businesses Should Expect — JF Knowledge Centre',
     metaTitle: 'Outsourced Bookkeeping Services: What to Expect | JFKC',
@@ -683,6 +693,8 @@ export const blogs = [
     date: 'December 17, 2026',
     readTime: '6 min',
     image: elearningLocalizationBanner,
+    imageWidth: 1600,
+    imageHeight: 1000,
     imageAlt:
       'eLearning Localization: Translating Training for Global Teams — JF Knowledge Centre',
     metaTitle: 'eLearning Localization: Translating for Global Teams | JFKC',
@@ -855,6 +867,8 @@ export const blogs = [
     date: 'December 17, 2026',
     readTime: '6 min',
     image: monthEndCloseBanner,
+    imageWidth: 1600,
+    imageHeight: 1000,
     imageAlt: 'Month-End Close Checklist for Small Businesses — JF Knowledge Centre',
     metaTitle: 'Month-End Close Checklist for Small Businesses | JFKC',
     metaDescription:
@@ -1049,6 +1063,8 @@ export const blogs = [
     date: 'December 17, 2026',
     readTime: '6 min',
     image: customizeShelfBanner,
+    imageWidth: 1600,
+    imageHeight: 1000,
     imageAlt:
       'How to Customize Off-the-Shelf eLearning Courses for Your Team — JF Knowledge Centre',
     metaTitle: 'How to Customize Off-the-Shelf eLearning Courses | JFKC',
@@ -2051,6 +2067,10 @@ export const blogs = [
       {
         type: 'p',
         text: 'Read next: [How to Convert Classroom Training to eLearning: A Step-by-Step Guide](/blog/convert-classroom-training-to-elearning) and [How to Choose an eLearning Development Company: 12 Questions to Ask](/blog/how-to-choose-an-elearning-development-company).',
+      },
+      {
+        type: 'p',
+        text: 'For what helps training stay with learners after the course ends, see [Why Training Is Forgotten (and What Helps It Stick)](/blog/why-training-is-forgotten).',
       },
     ],
   },

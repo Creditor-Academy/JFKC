@@ -26,6 +26,8 @@ export default function Blog() {
               <img
                 src={post.image}
                 alt={post.imageAlt || post.title}
+                width={post.imageWidth || 1200}
+                height={post.imageHeight || 630}
                 className="aspect-[1200/630] w-full bg-[#0B0B0C] object-contain"
               />
               <div className="flex flex-1 flex-col p-6">

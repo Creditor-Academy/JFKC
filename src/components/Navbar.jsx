@@ -52,7 +52,7 @@ const Navbar = () => {
 
       {open ? (
         <div className="border-t border-white/10 bg-[#05050c] px-4 py-4 xl:hidden">
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-2">
             {PILLARS.map((pillar) => (
               <Link key={pillar.slug} to={pillar.to} className="rounded-xl px-3 py-3 font-semibold hover:bg-white/10">{pillar.name}</Link>
             ))}

@@ -259,6 +259,10 @@ const JOURNAL_LINKS = [
     to: '/blog/convert-classroom-training-to-elearning',
     label: 'How to Convert Classroom Training to eLearning: A Step-by-Step Guide',
   },
+  {
+    to: '/blog/why-training-is-forgotten',
+    label: 'Why Training Is Forgotten (and What Helps It Stick)',
+  },
 ];
 
 export default function ElearningPillar() {

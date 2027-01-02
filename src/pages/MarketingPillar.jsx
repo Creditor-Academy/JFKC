@@ -56,6 +56,8 @@ const SERVICES = [
     title: 'Brand building and copywriting',
     body: 'Positioning, messaging, tone of voice, identity guidelines and the copy that carries them across site, ads and sales material.',
     image: 'brand',
+    imageWidth: 960,
+    imageHeight: 1200,
     alt: 'Color swatches and brand sketches on a desk',
   },
   {
@@ -375,6 +377,8 @@ function CardMedia({ item }) {
       <img
         src={`/videos/marketing/${item.image}.webp`}
         alt={item.alt}
+        width={item.imageWidth || 960}
+        height={item.imageHeight || 640}
         loading="lazy"
         decoding="async"
         className="aspect-[16/10] w-full shrink-0 object-cover"

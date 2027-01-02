@@ -81,6 +81,8 @@ export default function IndustryDetail() {
                 <img
                   src={sample.thumbnail}
                   alt={`Opening screen of the sample course ${sample.title}`}
+                  width={1000}
+                  height={562}
                   loading="lazy"
                   className="w-full rounded-xl border border-white/10"
                 />

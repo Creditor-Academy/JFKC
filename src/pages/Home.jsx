@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
-import { organizationSchema } from '../data/schema';
+import { organizationSchema, websiteSchema } from '../data/schema';
 import { StockPhoto } from '../components/visuals/StockPhoto';
 import { GoalPlanner } from '../components/ai/GoalPlanner';
 import { PillarRing } from '../components/home/PillarRing';
@@ -60,7 +60,16 @@ function StatOrb({ low, high, label }) {
 
 const Home = () => (
   <main className="bg-[#0B0B0C] text-white">
-    <SEO {...seo.home} jsonLd={organizationSchema} />
+    <SEO
+      {...seo.home}
+      jsonLd={[organizationSchema, websiteSchema]}
+      preloadImage={{
+        href: '/photos/hero-team-960.avif',
+        type: 'image/avif',
+        srcSet: '/photos/hero-team-640.avif 640w, /photos/hero-team-960.avif 960w, /photos/hero-team-1280.avif 1280w, /photos/hero-team-1920.avif 1920w',
+        sizes: '(min-width: 1024px) 50vw, 100vw',
+      }}
+    />
     <section className="bg-[#0B0B0C]">
       <div className="mx-auto grid min-h-[88vh] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
         <div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { seo } from '../data/seo';
@@ -14,28 +14,44 @@ const TEAM = [
   { low: 15, high: 20, label: 'Talent acquisition specialists' },
 ];
 
+// The page text always holds the final range. Counting up is only an effect on
+// top, started after the page is live and the circle is on screen, so the text
+// React writes first is the same as the text in the prerendered HTML.
 function StatOrb({ low, high, label }) {
-  const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const [value, setValue] = useState(reduce ? low : 0);
-  const [settled, setSettled] = useState(reduce);
+  const orb = useRef(null);
+  const [counting, setCounting] = useState(null);
 
   useEffect(() => {
-    if (reduce) return undefined;
-    let current = 0;
-    const timer = window.setInterval(() => {
-      current += 1;
-      setValue(current);
-      if (current >= low) {
-        window.clearInterval(timer);
-        setSettled(true);
-      }
-    }, 45);
-    return () => window.clearInterval(timer);
-  }, [low, reduce]);
+    const node = orb.current;
+    if (!node || !('IntersectionObserver' in window)) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    let timer;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      let current = 0;
+      setCounting(current);
+      timer = window.setInterval(() => {
+        current += 1;
+        if (current >= low) {
+          window.clearInterval(timer);
+          setCounting(null);
+          return;
+        }
+        setCounting(current);
+      }, 45);
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [low]);
 
   return (
     <li className="flex w-36 flex-col items-center">
-      <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[#F97316] bg-[#0B0B0C] text-xl font-semibold text-white" aria-hidden="true">{settled ? `${low}–${high}` : value}</div>
+      <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[#F97316] bg-[#0B0B0C] text-xl font-semibold text-white" ref={orb} aria-hidden="true">{counting ?? `${low}–${high}`}</div>
       <p className="mt-3 text-center text-xs font-medium text-white" aria-hidden="true">{label}</p>
       <p className="sr-only">{low}–{high} {label}, working with AI.</p>
     </li>
